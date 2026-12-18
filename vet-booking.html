@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/lost.css">
   <link rel="stylesheet" href="assets/css/vets.css">
@@ -35,10 +36,18 @@
         <div id="vb-clinic"></div>
         <div class="field" role="group" aria-labelledby="vb-svc-label" aria-describedby="err-services">
           <span id="vb-svc-label">Dịch vụ cần khám <span class="muted">(chọn được nhiều)</span></span>
-          <div class="svc-grid" id="vb-services"></div>
+          <!-- Tích dịch vụ nào thì chi tiết (giá, thời gian, chuẩn bị, quy trình) mở ngay dưới dịch vụ đó -->
+          <div class="svc-list" id="vb-services"></div>
           <p class="f-err" id="err-services" aria-live="polite"></p>
-          <span class="muted">Cơ sở sẽ xác nhận lại dịch vụ khi liên hệ bạn.</span>
         </div>
+        <!-- Tạm tính: chỉ hiện khi đã tích ít nhất 1 dịch vụ -->
+        <div class="vb-est" id="vb-est" hidden>
+          <p class="vb-est__head">Tạm tính <span id="vb-est-tag"></span></p>
+          <dl class="vb-est__list" id="vb-est-list"></dl>
+          <p class="vb-est__total" aria-live="polite"><span>Tổng dự kiến</span><strong id="vb-est-total"></strong></p>
+          <p class="vb-est__note" id="vb-est-note"></p>
+        </div>
+        <span class="muted">Cơ sở sẽ xác nhận lại dịch vụ khi liên hệ bạn.</span>
       </fieldset>
 
       <!-- Bước 2 -->
@@ -135,6 +144,7 @@
         <div class="vb-pv-clinic"><strong id="pv-clinic"></strong><span class="muted" id="pv-address"></span></div>
         <dl>
           <dt>Dịch vụ</dt><dd id="pv-services"></dd>
+          <dt>Tạm tính</dt><dd id="pv-est"></dd>
           <dt>Thú cưng</dt><dd id="pv-pet"></dd>
           <dt>Thời gian</dt><dd id="pv-time"></dd>
           <dt>Liên hệ</dt><dd id="pv-contact"></dd>
