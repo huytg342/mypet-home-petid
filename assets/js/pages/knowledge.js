@@ -150,6 +150,7 @@ if ($('[data-kt="list"]')) {
 
   const grid = $('#kt-grid');
   const more = $('#kt-more');
+  layoutToggle($('#kt-view'), grid, 'kien-thuc');   // nút Lưới / Hàng dọc cạnh số bài viết (layout.js)
   function render() {
     const list = ARTICLES.filter(matches);
     const title = pageTitle();

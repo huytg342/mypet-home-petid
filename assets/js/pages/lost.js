@@ -39,11 +39,14 @@ if ($('#lost-page')) {
   $$('#f-area, #f-radius, #f-time').forEach((s) => s.addEventListener('change', () =>
     showToast('Lọc theo khu vực, bán kính, thời gian cần vị trí thật từ backend.')));
 
+  // Kiểu xem: Lưới / Hàng dọc (layoutToggle() trong layout.js lưu + đổi kiểu thẻ) hoặc Bản đồ
+  const paintLayout = layoutToggle($('#view-toggle'), $('#lost-grid'), 'that-lac');
   $('#view-toggle').addEventListener('click', (e) => {
     const b = e.target.closest('.seg__btn');
     if (!b) return;
     state.view = b.dataset.view;
-    $$('#view-toggle .seg__btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#view-toggle [data-view="map"]').setAttribute('aria-pressed', String(state.view === 'map'));
+    paintLayout(state.view === 'list');   // đang xem bản đồ → bỏ đánh dấu Lưới / Hàng
     $('#lost-grid').hidden = state.view !== 'list';
     $('#lost-map').hidden = state.view !== 'map';
   });
@@ -85,7 +88,7 @@ if ($('#report-form')) {
     $('#btn-next').hidden = i === steps.length - 1;
     $('#btn-submit').hidden = i !== steps.length - 1;
     const firstField = $('input, select, textarea', steps[i]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: UIPrefs.scroll() });
     if (firstField) firstField.focus({ preventScroll: true });
   }
 
@@ -236,7 +239,7 @@ if ($('#found-form')) {
     $('#btn-back').hidden = i === 0;
     $('#btn-next').hidden = i === steps.length - 1;
     $('#btn-submit').hidden = i !== steps.length - 1;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: UIPrefs.scroll() });
   }
   function stepValid() {
     const bad = $$('[required]', steps[current]).find((f) => !f.checkValidity());

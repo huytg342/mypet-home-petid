@@ -1,6 +1,6 @@
 /* =========================================================
    HỒ SƠ THÚ CƯNG – TƯƠNG TÁC (dùng cho 3 trang)
-   my-pets.html (danh sách) · pet-profile.html (hồ sơ 1 bé) · add-pet.html (tạo hồ sơ 5 bước)
+   my-pets.html (danh sách) · pet-profile.html (hồ sơ 1 bé) · add-pet.html (tạo hồ sơ 3 bước)
    Header/footer, $, esc, showToast… lấy từ assets/js/core/layout.js.
    Dữ liệu dưới đây là mẫu: [placeholder] là chỗ chờ dữ liệu thật từ backend.
    1. Dữ liệu mẫu       3. Trang danh sách     5. Trang tạo hồ sơ
@@ -18,8 +18,9 @@ const PETS = [
 ];
 
 // kind: màu nhãn bên trái · due: mức gấp (màu nhãn hạn)
-const KIND = { TIÊM: ['#FFF1EC', '#B33A16'], GIUN: ['#FFF4E5', '#7A3E00'], MUA: ['#ECFAF4', '#05603C'], KHÁM: ['#E8EEF5', '#0E2E5C'] };
-const DUE = { urgent: ['#FFF1EC', '#B33A16'], soon: ['#FFF4E5', '#7A3E00'], ok: ['#ECFAF4', '#05603C'], later: ['#F2F6F9', '#3D4F68'] };
+// [nền, chữ] – dùng biến màu ở đầu style.css nên chế độ tối tự đổi theo
+const KIND = { TIÊM: ['var(--orange-bg)', 'var(--orange-text)'], GIUN: ['var(--warn-bg)', 'var(--warn-text)'], MUA: ['var(--mint)', 'var(--green-darker)'], KHÁM: ['var(--tint)', 'var(--navy)'] };
+const DUE = { urgent: ['var(--orange-bg)', 'var(--orange-text)'], soon: ['var(--warn-bg)', 'var(--warn-text)'], ok: ['var(--ok-bg)', 'var(--ok-darker)'], later: ['var(--surface-2)', 'var(--text-2)'] };
 const TODOS = [
   { id: 1, pet: 'milo', kind: 'TIÊM', title: 'Tiêm nhắc lại vắc xin dại', when: 'Hạn [ngày]', due: 'Còn 6 ngày', level: 'urgent', action: 'Đặt lịch', href: 'vet-booking.html?pet=milo' },
   { id: 2, pet: 'mochi', kind: 'GIUN', title: 'Tẩy giun định kỳ', when: 'Hạn [ngày]', due: 'Còn 12 ngày', level: 'soon', action: 'Ghi lại', href: 'pet-profile.html' },
@@ -201,32 +202,27 @@ if ($('[data-profile="detail"]')) {
     if (!a) return;
     e.preventDefault();
     selectTab($('#t-vac'));
-    $('#pet-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#pet-tabs').scrollIntoView({ behavior: UIPrefs.scroll(), block: 'start' });
   });
 
   setupTodos('milo');
 }
 
-/* ---------- 5. TRANG TẠO HỒ SƠ (5 bước) ---------- */
+/* ---------- 5. TRANG TẠO HỒ SƠ (3 bước: Thông tin → Sức khỏe → PetID) ---------- */
 if ($('[data-profile="add"]')) {
   const form = $('#pet-form');
   const steps = $$('.rstep', form);
   let current = 0;
 
-  // Thông tin người nuôi (bước 1): dùng chung với trang Tài khoản (account.html) qua Account trong layout.js.
-  // Lưu chỉ ghi đè 6 ô này, các ô khác của hồ sơ (ngày sinh, ảnh, liên hệ khẩn cấp…) giữ nguyên.
-  // Bản thật: lấy từ tài khoản (GET /api/me) và lưu lại bằng PATCH /api/me.
-  const OWNER_FIELDS = ['ownerName', 'ownerPhone', 'ownerEmail', 'ownerProvince', 'ownerWard', 'ownerStreet'];
-  function loadOwner() {
-    const saved = Account.get();
-    OWNER_FIELDS.forEach((k) => { if (saved[k]) form[k].value = saved[k]; });
+  // Chủ nuôi = tài khoản đang đăng nhập (Account trong layout.js), không hỏi lại trong form.
+  // Chưa đăng nhập → khối mời đăng nhập (login.html?next=add-pet.html quay lại đây).
+  // Bản thật: GET /api/me; hồ sơ bé gắn với tài khoản khi POST /api/pets.
+  if (!Account.loggedIn()) {
+    $('#pet-layout').hidden = true;
+    $('#pet-gate').hidden = false;
   }
-  function saveOwner() {
-    const data = {};
-    OWNER_FIELDS.forEach((k) => { data[k] = form[k].value.trim(); });
-    Account.save(data);
-  }
-  loadOwner();
+  const me = Account.get();
+  $('#owner-line').innerHTML = `<span>Chủ nuôi: <strong>${esc(me.ownerName || 'Chưa có tên')}</strong> · ${esc(me.ownerPhone || 'Chưa có số điện thoại')}</span><a href="account.html">Sửa trong Tài khoản</a>`;
 
   function showStep(i) {
     current = i;
@@ -239,7 +235,7 @@ if ($('[data-profile="add"]')) {
     $('#btn-next').hidden = i === steps.length - 1;
     $('#btn-submit').hidden = i !== steps.length - 1;
     $('#btn-skip').hidden = !steps[i].hasAttribute('data-skippable');   // bước có data-skippable (Sức khỏe) bỏ qua được
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: UIPrefs.scroll() });
     paint();
   }
   function stepValid() {
@@ -250,7 +246,6 @@ if ($('[data-profile="add"]')) {
   }
   $('#btn-next').addEventListener('click', () => {
     if (!stepValid()) return;
-    if (steps[current].id === 'owner-step') saveOwner();
     showStep(current + 1);
   });
   $('#btn-skip').addEventListener('click', () => showStep(current + 1));

@@ -110,6 +110,7 @@ if ($('#shop-list')) {
     $('#shop-list').classList.add('list-layout--full');
     $('#sort-wrap').hidden = true;
   }
+  layoutToggle($('#list-view'), $('#list-grid'), 'petshop');   // nút Lưới / Hàng dọc ở thanh Sắp xếp (layout.js)
 
   // Thanh Danh mục: 5 mục + mũi tên kéo ra phần còn lại (quickExpand() trong layout.js). Bấm để lọc, bấm lại để bỏ
   const catBox = $('#list-cats');
@@ -223,7 +224,7 @@ if ($('#shop-list')) {
     if (!b) return;
     $$('#pager button[data-page]').forEach((x) => x.removeAttribute('aria-current'));
     b.setAttribute('aria-current', 'page');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: UIPrefs.scroll() });
   });
   paint();
 }

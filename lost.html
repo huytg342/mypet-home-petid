@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/lost.css">
 </head>
@@ -47,9 +48,11 @@
           <label class="field field--inline">Bán kính<select id="f-radius"><option>2 km</option><option selected>5 km</option><option>10 km</option></select></label>
           <label class="field field--inline">Thời gian<select id="f-time"><option>7 ngày qua</option><option>30 ngày qua</option><option>Tất cả</option></select></label>
           <span class="grow"></span>
-          <div class="seg" id="view-toggle" aria-label="Kiểu xem">
-            <button type="button" class="seg__btn" data-view="list" aria-pressed="true">Danh sách</button>
-            <button type="button" class="seg__btn" data-view="map" aria-pressed="false"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-pin"/></svg> Bản đồ</button>
+          <!-- Kiểu xem: Lưới / Hàng dọc (web nhớ lựa chọn, layoutToggle() trong layout.js) hoặc Bản đồ -->
+          <div class="seg seg--view" id="view-toggle" role="group" aria-label="Kiểu xem">
+            <button type="button" class="seg__btn" data-view="list" data-layout="luoi" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>Lưới</button>
+            <button type="button" class="seg__btn" data-view="list" data-layout="hang" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rows"/></svg>Hàng</button>
+            <button type="button" class="seg__btn" data-view="map" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>Bản đồ</button>
           </div>
         </div>
       </div>

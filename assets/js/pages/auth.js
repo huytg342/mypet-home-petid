@@ -184,7 +184,11 @@ if (PAGE === 'login') {
       return;
     }
     // DEMO người nuôi: mật khẩu nào cũng được → ghi "đã đăng nhập" (key giống Account trong layout.js),
-    // hồ sơ chưa có SĐT / email thì điền số / email vừa nhập, rồi chuyển sang trang Tài khoản.
+    // hồ sơ chưa có SĐT / email thì điền số / email vừa nhập, rồi chuyển trang:
+    // có ?next=… (VD từ nút "Nộp đơn nhận nuôi") thì quay lại đúng trang đó, không thì sang trang Tài khoản.
+    // next chỉ nhận dạng "ten-trang.html?…" của chính MyPet → không ai lợi dụng link để đưa người dùng sang web lạ.
+    const next = new URLSearchParams(location.search).get('next') || '';
+    const goTo = /^[a-z0-9-]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : 'account.html';
     try {
       localStorage.setItem('mypet_session', '1');
       const owner = JSON.parse(localStorage.getItem('mypet_owner')) || {};
@@ -194,7 +198,7 @@ if (PAGE === 'login') {
         localStorage.setItem('mypet_owner', JSON.stringify(owner));
       }
     } catch (err) { /* trình duyệt chặn lưu: bỏ qua */ }
-    location.href = 'account.html';
+    location.href = goTo;
   });
   paint();
 }

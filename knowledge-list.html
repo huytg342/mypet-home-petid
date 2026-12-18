@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/knowledge.css">
 </head>
@@ -27,7 +28,14 @@
       <span class="eyebrow">KIẾN THỨC</span>
       <h1 class="page-title" id="kt-title">Tất cả bài viết</h1>
     </div>
-    <p class="muted" id="kt-count" aria-live="polite"></p>
+    <div class="kt-list-tools">
+      <p class="muted" id="kt-count" aria-live="polite"></p>
+      <!-- Kiểu xem Lưới / Hàng dọc: web nhớ lựa chọn (layoutToggle() trong layout.js) -->
+      <div class="seg seg--view" id="kt-view" role="group" aria-label="Kiểu xem">
+        <button type="button" class="seg__btn" data-layout="luoi" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>Lưới</button>
+        <button type="button" class="seg__btn" data-layout="hang" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rows"/></svg>Hàng</button>
+      </div>
+    </div>
   </div>
 
   <!-- Chủ đề: kiểu thanh lối tắt ở trang chủ (JS tạo từ KT_TOPICS), không có tiêu đề hiện ra (aria-label "Chủ đề").

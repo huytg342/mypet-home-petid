@@ -53,7 +53,7 @@ const MEGA_MENUS = {
   congdong: {
     type: 'cards',
     cards: [
-      { title: 'Nhận nuôi', desc: 'Thú cưng đang cần chủ mới quanh bạn.', cta: 'Tìm bé' },
+      { title: 'Nhận nuôi', desc: 'Thú cưng đang cần chủ mới quanh bạn.', cta: 'Tìm bé', href: 'adopt.html' },
       { title: 'Thất lạc & tìm thấy', desc: 'Báo mất hoặc báo tìm thấy, kèm vị trí.', cta: 'Xem tin', href: 'lost.html' },
       { title: 'Chiến dịch cộng đồng', desc: 'Cùng chung tay vì quyền lợi động vật.', cta: 'Tham gia' },
       { title: 'Đại sứ MyPet', desc: 'Những người lan tỏa việc nuôi có trách nhiệm.', cta: 'Gặp đại sứ', href: 'ambassadors.html' }
@@ -80,11 +80,13 @@ const MEGA_MENUS = {
    inpatient     có chỗ lưu trú cho thú cưng (nội trú / khách sạn thú cưng)
    rating        điểm đánh giá thật – chỉ hiện khi khác null
    serviceGroups bảng dịch vụ theo nhóm ở trang chi tiết
+   prices        bảng giá cho form đặt lịch: { 'id dịch vụ': [giá thấp nhất, giá cao nhất] } (đồng),
+                 id lấy ở FILTER_OPTIONS.services. null = cơ sở chưa gửi bảng giá → form ghi "chưa cập nhật giá"
    x, y          vị trí trên BẢN ĐỒ MINH HỌA (%), không phải tọa độ thật */
 const CLINIC_EMPTY = {
   type: null, phone: null, services: [], species: null, rating: null, reviewCount: null, distanceKm: null,
   hours: null, emergency247: null, inpatient: null, verified: null, intro: null, doctors: null, equipment: null,
-  serviceGroups: null, emergencyNote: null, website: null, social: null, sample: false, x: null, y: null
+  serviceGroups: null, emergencyNote: null, website: null, social: null, prices: null, sample: false, x: null, y: null
 };
 
 const CLINICS = [
@@ -113,6 +115,7 @@ const CLINICS = [
       { group: 'Chẩn đoán', items: ['Xét nghiệm máu', 'Siêu âm'] }
     ],
     emergencyNote: 'Ngoài giờ mở cửa vẫn nhận ca cấp cứu. Gọi trước để bác sĩ trực chuẩn bị.',
+    prices: { 'kham-tong-quat': [100000, 150000], 'tiem-phong': [150000, 350000], 'xet-nghiem': [200000, 600000] },   // GIÁ MẪU
     x: 52, y: 56 },
   { id: 6, sample: true, name: '[Phòng khám thú y mẫu B]', type: 'phong-kham', province: 'Hà Nội', district: 'Hai Bà Trưng',
     address: '[Số nhà, tên đường], Hai Bà Trưng, Hà Nội',
@@ -128,6 +131,7 @@ const CLINICS = [
       { group: 'Chăm sóc & lưu trú', items: ['Tắm, cắt tỉa lông', 'Lưu trú theo ngày'] }
     ],
     emergencyNote: 'Không nhận cấp cứu ngoài giờ. Ngoài giờ, hãy tìm cơ sở có nhãn Cấp cứu 24/7.',
+    prices: { 'kham-tong-quat': [120000, 180000], 'tiem-phong': [180000, 400000], 'spa': [150000, 400000] },        // GIÁ MẪU
     x: 62, y: 70 }
 ].map((c) => ({ ...CLINIC_EMPTY, ...c }));
 
@@ -145,6 +149,40 @@ const FILTER_OPTIONS = {
   species: [{ id: 'cho', label: 'Chó' }, { id: 'meo', label: 'Mèo' }, { id: 'thu-nho', label: 'Thú nhỏ khác' }],
   distances: [1, 3, 5, 10],
   provinces: ['Hà Nội', 'TP. Hồ Chí Minh', 'Đà Nẵng']
+};
+
+/* Chi tiết từng dịch vụ – hiện khi người nuôi tích dịch vụ trong form đặt lịch (vet-booking.html).
+   Quy trình + chuẩn bị là phần CHUNG cho mọi cơ sở; giá thì riêng từng cơ sở (CLINICS[].prices).
+   NỘI DUNG NHÁP: bác sĩ MyPet cần duyệt lại trước khi đưa lên bản thật.
+   time      thời gian dự kiến · prep: cần chuẩn bị gì · steps: các bước
+   unit      đơn vị tính giá (VD 'mũi' → "150.000đ / mũi"), bỏ trống = tính theo lượt
+   afterExam true = không báo giá trước, form ghi "Báo giá sau khi khám" */
+const SERVICE_GUIDE = {
+  'kham-tong-quat': {
+    time: '~30 phút',
+    prep: 'Mang sổ tiêm hoặc sổ khám cũ, thuốc bé đang dùng (nếu có).',
+    steps: ['Cân, đo nhiệt độ', 'Bác sĩ hỏi tình trạng, thói quen ăn uống, bệnh sử', 'Khám tai, mắt, răng, da lông, nghe tim phổi', 'Tư vấn, kê đơn nếu cần (thuốc tính riêng)']
+  },
+  'tiem-phong': {
+    time: '~20 phút', unit: 'mũi',
+    prep: 'Mang sổ tiêm. Bé cần khỏe; nếu bé đang ốm, bỏ ăn hoặc sốt, hãy báo cơ sở để dời lịch.',
+    steps: ['Khám nhanh, đo nhiệt độ để chắc bé đủ khỏe', 'Bác sĩ tư vấn loại vaccine hợp với tuổi và lịch tiêm', 'Tiêm và ghi vào sổ tiêm', 'Ở lại theo dõi một lúc, cơ sở hẹn lịch mũi tiếp theo']
+  },
+  'phau-thuat': {
+    time: 'Tùy ca', afterExam: true,
+    prep: 'Bác sĩ khám và xét nghiệm trước mổ. Cơ sở sẽ dặn thời gian cho bé nhịn ăn, uống.',
+    steps: ['Khám, xét nghiệm trước mổ', 'Báo giá, ký cam kết phẫu thuật', 'Gây mê, phẫu thuật', 'Theo dõi hồi tỉnh, hướng dẫn chăm sóc, hẹn tái khám']
+  },
+  'xet-nghiem': {
+    time: '~30–60 phút',
+    prep: 'Hỏi cơ sở trước xem bé có cần nhịn ăn không (một số xét nghiệm máu, siêu âm bụng cần).',
+    steps: ['Bác sĩ khám, chỉ định loại xét nghiệm cần làm', 'Lấy mẫu máu / nước tiểu hoặc siêu âm', 'Chờ kết quả (có loại phải hẹn hôm sau)', 'Bác sĩ đọc kết quả, tư vấn hướng điều trị']
+  },
+  'spa': {
+    time: '~1–2 tiếng',
+    prep: 'Báo trước nếu bé sợ nước, hay cắn, hoặc đang có bệnh ngoài da.',
+    steps: ['Kiểm tra da lông trước khi làm', 'Tắm, sấy, chải lông', 'Cắt tỉa lông, cắt móng, vệ sinh tai', 'Báo lại tình trạng da lông cho bạn']
+  }
 };
 
 /* ---------- Thú cưng thất lạc (chưa có dữ liệu thật) ---------- */

@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- Bản thử: banner phủ kín màn hình + chuyển cảnh bằng GSAP (assets/js/pages/home-fullscreen.js).
-       Bật trước khi vẽ trang để không bị nháy. Máy bật "giảm chuyển động" thì giữ trang như cũ. -->
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('home-fs');</script>
+       Bật trước khi vẽ trang để không bị nháy. Máy hoặc Tài khoản › Cài đặt chung bật "giảm chuyển động" thì giữ trang như cũ. -->
+  <script>if (document.documentElement.dataset.motion !== 'giam' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('home-fs');</script>
 </head>
 <body data-page="home">
 
@@ -75,8 +76,10 @@
   </section>
 
   <!-- ============================ LỐI TẮT ============================ -->
+  <!-- Lối tắt: home.js vẽ lại theo Tài khoản › Cài đặt chung (3–5 mục chọn từ UIPrefs.SHORTCUTS trong prefs.js).
+       5 link dưới đây là bản mặc định, chỉ dùng khi trình duyệt tắt JavaScript. -->
   <section class="container quick-wrap" aria-label="Lối tắt">
-    <div class="quick">
+    <div class="quick" id="home-quick">
       <a class="quick__item" href="vet-booking.html"><span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>Đặt lịch khám thú y</a>
       <a class="quick__item" href="vets.html"><span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>Cơ sở thú y</a>
       <a class="quick__item" href="lost.html"><span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Tìm thú cưng thất lạc</a>
@@ -86,11 +89,13 @@
   </section>
   </div><!-- /.first-screen -->
 
-  <!-- Phần nội dung còn lại. Bản thử GSAP: khối này cùng thanh lối tắt hiện lên phủ chỗ banner -->
+  <!-- Phần nội dung còn lại. Bản thử GSAP: khối này cùng thanh lối tắt hiện lên phủ chỗ banner.
+       5 khối có data-home-block: người dùng ẩn / đổi thứ tự ở Tài khoản › Cài đặt chung › Trang chủ (home.js xếp lại).
+       Thêm khối mới cho phép tùy chỉnh: gắn data-home-block="…" + thêm 1 dòng vào HOME_BLOCKS trong prefs.js -->
   <div class="home-rest" id="home-rest">
 
   <!-- ========================= CƠ SỞ THÚ Y ========================= -->
-  <section class="container section" id="vets">
+  <section class="container section" id="vets" data-home-block="thu-y">
     <div class="section-head">
       <div>
         <span class="eyebrow">THÚ Y</span>
@@ -148,7 +153,7 @@
   </section>
 
   <!-- ========================== THẤT LẠC ========================== -->
-  <section class="container section" id="lost">
+  <section class="container section" id="lost" data-home-block="that-lac">
     <div class="lost">
       <div class="lost__intro">
         <span class="eyebrow eyebrow--orange">THẤT LẠC &amp; TÌM THẤY</span>
@@ -162,7 +167,7 @@
   </section>
 
   <!-- ======================= HỒ SƠ THÚ CƯNG ======================= -->
-  <section class="profile-cta">
+  <section class="profile-cta" data-home-block="khai-bao">
     <div class="container profile-cta__inner">
       <div class="profile-cta__text">
         <span class="eyebrow">HỒ SƠ THÚ CƯNG</span>
@@ -226,14 +231,14 @@
   </section>
 
   <!-- ========================== CỘNG ĐỒNG ========================== -->
-  <section class="container section">
+  <section class="container section" data-home-block="cong-dong">
     <span class="eyebrow">CỘNG ĐỒNG</span>
     <h2 class="section-title">Cùng nhau vì thú cưng</h2>
     <div class="card-grid card-grid--3">
       <article class="card card--padded">
         <h3>Nhận nuôi</h3>
         <p class="grow">Những bé đang cần chủ mới quanh bạn. Hồ sơ sức khỏe đi theo bé khi chuyển chủ.</p>
-        <a class="link-strong" href="#">Xem các bé →</a>
+        <a class="link-strong" href="adopt.html">Xem các bé →</a>
       </article>
       <article class="card card--padded card--dark">
         <span class="eyebrow eyebrow--light">CHIẾN DỊCH</span>
@@ -254,7 +259,7 @@
   </section>
 
   <!-- ========================== BÀI VIẾT ========================== -->
-  <section class="container section" id="blog">
+  <section class="container section" id="blog" data-home-block="bai-viet">
     <div class="section-head">
       <div>
         <span class="eyebrow">KIẾN THỨC</span>
@@ -264,6 +269,12 @@
     </div>
     <div class="card-grid" id="post-list"></div>
   </section>
+
+  <!-- Link vào Tài khoản › Cài đặt chung › Trang chủ. Chỉ hiện khi đã đăng nhập (home.js).
+       Các khối data-home-block luôn được xếp TRƯỚC link này. -->
+  <div class="container home-tune" id="home-tune" hidden>
+    <a href="account.html?muc=cai-dat-chung#trang-chu"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg>Tùy chỉnh trang chủ</a>
+  </div>
 
   <!-- ========================== CTA ========================== -->
   <section class="container section section--tight">

@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/petshop.css">
 </head>
@@ -52,6 +53,12 @@
           <button type="button" class="seg__btn" aria-pressed="false">Bán chạy</button>
           <button type="button" class="seg__btn" aria-pressed="false">Giá thấp → cao</button>
           <button type="button" class="seg__btn" aria-pressed="false">Giá cao → thấp</button>
+        </div>
+        <span class="grow"></span>
+        <!-- Kiểu xem Lưới / Hàng dọc: web nhớ lựa chọn (layoutToggle() trong layout.js) -->
+        <div class="seg seg--view" id="list-view" role="group" aria-label="Kiểu xem">
+          <button type="button" class="seg__btn" data-layout="luoi" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>Lưới</button>
+          <button type="button" class="seg__btn" data-layout="hang" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rows"/></svg>Hàng</button>
         </div>
       </div>
       <div class="active-filters" id="active-filters"></div>

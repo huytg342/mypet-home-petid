@@ -1,8 +1,28 @@
 /* =========================================================
    MYPET – TƯƠNG TÁC RIÊNG CỦA TRANG CHỦ (index.html)
    Header, footer, giỏ hàng, tìm kiếm… nằm ở assets/js/core/layout.js (dùng chung).
-   4. Banner tự chạy   5. Cơ sở thú y + bộ lọc   6. Thất lạc, bài viết, hồ sơ mẫu
+   3. Bố cục theo Cài đặt chung   4. Banner tự chạy   5. Cơ sở thú y + bộ lọc   6. Thất lạc, bài viết, hồ sơ mẫu
    ========================================================= */
+
+/* ---------- 3. BỐ CỤC THEO CÀI ĐẶT (Tài khoản › Cài đặt chung › Trang chủ) ----------
+   Danh sách khối + lối tắt nằm ở prefs.js (UIPrefs.HOME_BLOCKS, UIPrefs.SHORTCUTS); người dùng chọn ở account.html.
+   Banner luôn ở đầu; các khối data-home-block xếp theo thứ tự đã chọn, đứng trước link "Tùy chỉnh trang chủ"
+   và khối "Gia nhập cộng đồng" (luôn ở cuối). Chạy trước home-fullscreen.js nên không bị nháy. */
+(() => {
+  const p = UIPrefs.get();
+  const rest = $('#home-rest');
+  const tune = $('#home-tune');
+  p.homeOrder.forEach((id) => {
+    const block = $(`[data-home-block="${id}"]`, rest);
+    if (!block) return;
+    rest.insertBefore(block, tune);
+    block.hidden = p.homeHidden.includes(id);
+  });
+  $('.quick-wrap').hidden = p.quickOff;
+  $('#home-quick').innerHTML = p.shortcuts.map((id) => UIPrefs.SHORTCUTS.find((s) => s.id === id))
+    .map((s) => `<a class="quick__item" href="${s.href}"><span class="quick__icon">${icon(s.icon)}</span>${esc(s.label)}</a>`).join('');
+  tune.hidden = !Account.loggedIn();   // trang Cài đặt chung cần đăng nhập
+})();
 
 /* ---------- 4. BANNER TỰ CHẠY ---------- */
 // Đo chiều cao header để màn hình đầu tiên vừa khít (CSS dùng biến --header-h)
@@ -16,7 +36,8 @@ let elapsed = 0;
 let lastTime = null;
 let pausedByHover = false;
 let pausedByFocus = false;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Máy hoặc Tài khoản › Cài đặt chung bật "giảm chuyển động" → banner đứng yên (hỏi lại mỗi lần, đổi là có tác dụng ngay)
+const reduceMotion = () => UIPrefs.reduced();
 
 function goTo(index) {
   current = (index + slides.length) % slides.length;
@@ -43,7 +64,7 @@ function tick(time) {
   if (lastTime === null) lastTime = time;
   const delta = time - lastTime;
   lastTime = time;
-  const paused = reduceMotion || pausedByHover || pausedByFocus || document.hidden;
+  const paused = reduceMotion() || pausedByHover || pausedByFocus || document.hidden;
   if (!paused) {
     elapsed += delta;
     if (elapsed >= SLIDE_MS) goTo(current + 1);

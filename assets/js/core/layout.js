@@ -86,7 +86,7 @@ function circleRail(box, items, { labelledby = '' } = {}) {
   }
   const slide = (dir) => track.scrollBy({
     left: dir * Math.max(track.clientWidth * 0.8, 200),
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'   // người dùng tắt hiệu ứng: nhảy ngay
+    behavior: UIPrefs.scroll()   // máy / Cài đặt chung bật "giảm chuyển động": nhảy ngay (prefs.js)
   });
   prev.addEventListener('click', () => slide(-1));
   next.addEventListener('click', () => slide(1));
@@ -95,11 +95,35 @@ function circleRail(box, items, { labelledby = '' } = {}) {
   update();
 }
 
+// Nút Lưới / Hàng dọc ở trang danh sách (Petshop, Thú y, Nhận nuôi, Thất lạc, Kiến thức).
+// Web nhớ lựa chọn RIÊNG cho từng trang (UIPrefs.views trong prefs.js; "Khôi phục mặc định" đưa về Lưới).
+// Chọn Hàng → khung thẻ có class .is-rows; kiểu 1 thẻ = 1 hàng ngang viết trong CSS riêng của từng trang.
+//   seg:  nhóm nút .seg chứa 2 nút [data-layout="luoi"] và [data-layout="hang"]
+//   grid: khung chứa các thẻ
+//   key:  tên trang để lưu lựa chọn, VD 'petshop'
+// Trả về paint(listShown): trang có thêm nút Bản đồ (Thú y, Thất lạc) gọi paint(false) khi đang xem bản đồ
+// → bỏ đánh dấu cả 2 nút Lưới / Hàng.
+function layoutToggle(seg, grid, key) {
+  function paint(listShown = true) {
+    const v = UIPrefs.view(key);
+    grid.classList.toggle('is-rows', v === 'hang');
+    $$('[data-layout]', seg).forEach((b) => b.setAttribute('aria-pressed', String(listShown && b.dataset.layout === v)));
+  }
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-layout]');
+    if (!b) return;
+    UIPrefs.setView(key, b.dataset.layout);
+    paint();
+  });
+  paint();
+  return paint;
+}
+
 // Tài khoản người nuôi – bản demo lưu trong trình duyệt (localStorage), chưa có máy chủ.
 //   mypet_session = '1'  → đang đăng nhập. Vào bằng login.html (SĐT/email + mật khẩu bất kỳ)
 //                          hoặc thêm ?dangnhap=1 vào link bất kỳ; ?dangnhap=0 để đăng xuất.
 //   mypet_owner = {...}  → thông tin người nuôi, DÙNG CHUNG: hồ sơ (account.html) sửa ở đây,
-//                          bước 1 tạo hồ sơ thú cưng, form Đại sứ, form Đặt lịch đọc lại để điền sẵn.
+//                          form tạo hồ sơ thú cưng (dòng "Chủ nuôi"), form Đại sứ, form Đặt lịch đọc lại để điền sẵn.
 // BACKEND: loggedIn() → kiểm tra phiên đăng nhập; get() → GET /api/me; save() → PATCH /api/me.
 const Account = {
   SESSION: 'mypet_session',
@@ -178,6 +202,7 @@ function accountHeaderHTML() {
           <a href="my-pets.html">Thú cưng của tôi</a>
           <a href="#" data-demo="Lịch hẹn thú y: mục này sẽ làm sau trong trang Tài khoản.">Lịch hẹn thú y</a>
           <a href="#" data-demo="Đơn hàng Petshop: mục này sẽ làm sau trong trang Tài khoản.">Đơn hàng Petshop</a>
+          <a href="account.html?muc=cai-dat-chung">Cài đặt chung</a>
           <hr>
           <button type="button" class="dropdown__item" data-logout>Đăng xuất</button>
         </div>
@@ -204,6 +229,26 @@ const SPRITE_HTML = `
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h.01M12 10h.01M16 10h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h18M7 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- i-heart: viền rỗng; đặt CSS --icon-fill: currentColor để tô kín (VD nút "Đã lưu" ở adopt.css) -->
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="fill: var(--icon-fill, none)"/></symbol>
+  <!-- Chế độ màu Sáng / Tối / Theo máy (trang Tài khoản › Cài đặt chung) -->
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+  <!-- Kiểu xem Lưới / Hàng dọc ở trang danh sách; "Tùy chỉnh trang chủ" (thanh trượt); tay nắm kéo thả (6 chấm) -->
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="5" height="5" rx="1"/><rect x="3.5" y="14.5" width="5" height="5" rx="1"/><path d="M12 6h8.5M12 8.5h5M12 16h8.5M12 18.5h5"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+</svg>
 `;
 
 const HEADER_HTML = `
@@ -212,8 +257,7 @@ const HEADER_HTML = `
   <!-- Tầng 1: logo, tìm kiếm, tài khoản -->
   <div class="container header-top">
     <a class="logo" href="index.html" aria-label="MyPet – Trang chủ">
-      <svg class="logo__icon" aria-hidden="true"><use href="#i-paw"/>  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h.01M12 10h.01M16 10h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h18M7 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
+      <svg class="logo__icon" aria-hidden="true"><use href="#i-paw"/></svg>
       <span class="logo__text">
         <span class="logo__name">MyPet</span>
         <span class="logo__tagline">Vì thú cưng hạnh phúc hơn</span>

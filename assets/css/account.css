@@ -1,85 +1,187 @@
 /* =========================================================
-   TÀI KHOẢN – account.html (mục "Thông tin cá nhân")
+   TÀI KHOẢN – account.html (mục "Thông tin cá nhân" + "Đơn nhận nuôi" + "Cài đặt chung")
    Dùng cùng style.css (.panel, .btn, .field, .check, .avatar-me) + lost.css (.grid-2, .switch-row, .hint).
-   1. Bố cục 2 cột   2. Menu trái   3. Các ô thông tin   4. Form   5. Quét QR   6. Màn hình nhỏ
+   1. Bố cục 2 cột   2. Menu trái   3. Các ô thông tin   4. Form   5. Quét QR   7. Đơn nhận nuôi   8. Cài đặt chung
+   6. Màn hình nhỏ (để cuối)
    ========================================================= */
 
 /* ---------- 1. BỐ CỤC: menu trái 260px + nội dung giãn hết phần còn lại bên phải ---------- */
 .acc { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
 .acc-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.acc-title { font-size: 30px; line-height: 1.15; letter-spacing: -.01em; }
+.acc-title { font-size: calc(30px * var(--fs)); line-height: 1.15; letter-spacing: -.01em; }
 .acc-head .muted { margin-top: 6px; }
-.req { color: #B42318; }
+.req { color: var(--danger); }
 .acc-gate { padding: 32px; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.acc-gate code { padding: 1px 6px; border-radius: 6px; background: #F2F6F9; font-size: 13px; }
+.acc-gate code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); font-size: calc(13px * var(--fs)); }
 
 /* ---------- 2. MENU TRÁI (dính khi cuộn) ---------- */
 .acc-side { position: sticky; top: calc(var(--header-h, 126px) + 16px); padding: 20px 12px 12px; display: flex; flex-direction: column; gap: 12px; }
 .acc-me { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 8px 14px; border-bottom: 1px solid var(--line); text-align: center; }
-.acc-me__text { display: flex; flex-direction: column; min-width: 0; font-size: 13px; color: var(--muted); }
-.acc-me__text strong { font-size: 17px; color: var(--navy); overflow-wrap: anywhere; }
-.avatar-me--xl { width: 88px; height: 88px; font-size: 34px; }
+.acc-me__text { display: flex; flex-direction: column; min-width: 0; font-size: calc(13px * var(--fs)); color: var(--muted); }
+.acc-me__text strong { font-size: calc(17px * var(--fs)); color: var(--navy); overflow-wrap: anywhere; }
+.avatar-me--xl { width: 88px; height: 88px; font-size: calc(34px * var(--fs)); }
 .avatar-me--xl .icon, .avatar-me--photo .icon { width: 45%; height: 45%; }   /* chưa có tên: icon người to theo ô */
 .acc-nav { display: flex; flex-direction: column; gap: 2px; }
 .acc-nav a, .acc-nav button {
   display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px;
   border: 0; border-radius: 10px; background: none; color: var(--text);
-  font: inherit; font-size: 15px; font-weight: 600; text-align: left; text-decoration: none;
+  font: inherit; font-size: calc(15px * var(--fs)); font-weight: 600; text-align: left; text-decoration: none;
 }
 .acc-nav a:hover, .acc-nav button:hover { background: var(--bg); }
 .acc-nav [aria-current="page"] { background: var(--mint); color: var(--green-darker); font-weight: 800; }
-.acc-nav .soon { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #F2F6F9; color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.acc-nav .soon { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: calc(11px * var(--fs)); font-weight: 700; white-space: nowrap; }
 .acc-nav hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 
 /* ---------- 3. CÁC Ô THÔNG TIN (xem) ---------- */
 .acc-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
 .acc-card__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.acc-card__head h2 { font-size: 18px; }
-.acc-card__note { font-size: 14px; color: var(--text-2); line-height: 1.5; margin-top: -6px; }
-.btn-edit { flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); color: var(--navy); font-size: 14px; font-weight: 700; }
+.acc-card__head h2 { font-size: calc(18px * var(--fs)); }
+.acc-card__note { font-size: calc(14px * var(--fs)); color: var(--text-2); line-height: 1.5; margin-top: -6px; }
+.btn-edit { flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--navy); font-size: calc(14px * var(--fs)); font-weight: 700; }
 .btn-edit:hover { border-color: var(--green-dark); color: var(--green-darker); }
-.acc-dl { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 16px; margin: 0; font-size: 15px; }
+.acc-dl { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 16px; margin: 0; font-size: calc(15px * var(--fs)); }
 .acc-dl dt { color: var(--muted); }
 .acc-dl dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
 .acc-empty { color: var(--muted); font-weight: 400; }
-.acc-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--green-darker); font-size: 13px; font-weight: 700; }
-.acc-tag { padding: 2px 8px; border-radius: 999px; background: var(--orange-bg); color: var(--orange-text); font-size: 12px; font-weight: 700; }
-.acc-link { padding: 0; border: 0; background: none; color: var(--green-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.acc-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--green-darker); font-size: calc(13px * var(--fs)); font-weight: 700; }
+.acc-tag { padding: 2px 8px; border-radius: 999px; background: var(--orange-bg); color: var(--orange-text); font-size: calc(12px * var(--fs)); font-weight: 700; }
+.acc-link { padding: 0; border: 0; background: none; color: var(--green-dark); font: inherit; font-size: calc(14px * var(--fs)); font-weight: 700; cursor: pointer; }
 .acc-link:hover { text-decoration: underline; }
 .acc-link--muted { color: var(--muted); }
 
 /* Ảnh đại diện: ô tròn + nút "Đổi ảnh" (ô chọn file ẩn bên trong, vẫn bấm / Tab tới được) */
 .acc-photo { display: flex; align-items: center; gap: 16px; }
-.avatar-me--photo { width: 72px; height: 72px; font-size: 28px; }
+.avatar-me--photo { width: 72px; height: 72px; font-size: calc(28px * var(--fs)); }
 .acc-photo__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .file-btn { position: relative; }
 .file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.file-btn:focus-within { outline: 3px solid #2F6FEB; outline-offset: 2px; border-radius: 6px; }
+.file-btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 
 /* ---------- 4. FORM (khi bấm Sửa) ---------- */
 .acc-form { display: flex; flex-direction: column; gap: 14px; }
 .fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .fld > .field { display: block; }   /* nhãn + dấu * trên cùng 1 dòng (.field mặc định xếp dọc) */
 .fld--half { max-width: calc(50% - 7px); }
-.inp { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--white); color: var(--text); font: inherit; font-size: 16px; }   /* ≥16px: iPhone không tự phóng to */
-.inp[aria-invalid="true"] { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
+.inp { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; font-size: calc(16px * var(--fs)); }   /* ≥16px: iPhone không tự phóng to */
+.inp[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
 .inp--otp { max-width: 200px; }
 .inp--otp:not(:placeholder-shown) { letter-spacing: .3em; }   /* đã gõ số thì giãn cách cho dễ đọc; chữ gợi ý "6 số" giữ bình thường */
-.f-err { margin: 0; font-size: 13px; font-weight: 600; color: #B42318; }
+.f-err { margin: 0; font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--danger); }
 .f-err:empty { display: none; }
 .radio-row { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; border: 0; }
-.radio-row legend { width: 100%; padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--text); }
+.radio-row legend { width: 100%; padding: 0; margin-bottom: 10px; font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--text); }
 .acc-form__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 /* Khung đổi số điện thoại (OTP) */
 .acc-sub { max-width: 520px; padding: 16px; border-radius: 14px; background: var(--bg); }
 .acc-sub form { display: flex; flex-direction: column; gap: 12px; }
-.acc-sub p { font-size: 14px; }
+.acc-sub p { font-size: calc(14px * var(--fs)); }
 
 /* ---------- 5. QUÉT QR PETID ---------- */
 .qr-opts { display: flex; flex-direction: column; gap: 14px; }
-.qr-preview { padding: 14px 16px; border-radius: 14px; background: var(--navy); color: #D6E2F0; font-size: 14px; line-height: 1.7; }
-.qr-preview__label { display: block; margin-bottom: 4px; color: #8FE3BE; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.qr-preview { padding: 14px 16px; border-radius: 14px; background: var(--navy-bg); color: #D6E2F0; font-size: calc(14px * var(--fs)); line-height: 1.7; }
+.qr-preview__label { display: block; margin-bottom: 4px; color: #8FE3BE; font-size: calc(12px * var(--fs)); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .qr-preview strong { color: var(--white); }
+
+/* ---------- 7. ĐƠN NHẬN NUÔI (account.html?muc=don-nhan-nuoi) ---------- */
+.apps { display: flex; flex-direction: column; gap: 14px; }
+.app-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.app-card.is-closed { background: var(--bg); }
+.app-card__top { display: flex; gap: 14px; align-items: flex-start; }
+.app-card__img { flex: none; width: 72px; height: 72px; border-radius: 12px; font-size: calc(12px * var(--fs)); }
+.app-card__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.app-card__info h2 { font-size: calc(19px * var(--fs)); }
+.app-card__info h2 a { color: var(--navy); }
+.app-card__info h2 .muted { font-size: calc(14px * var(--fs)); font-weight: 500; }
+/* Nhãn trạng thái đơn: vàng = chờ · xanh dương = đang trao đổi · xanh lá = được nhận / hoàn tất · xám = đã đóng */
+.app-badge { flex: none; padding: 4px 12px; border-radius: 999px; font-size: calc(13px * var(--fs)); font-weight: 700; white-space: nowrap; }
+.app-badge--cho-xem-xet { background: var(--amber-badge); color: var(--amber-text); }
+.app-badge--dang-trao-doi { background: var(--info-bg); color: var(--info-text); }
+.app-badge--duoc-chap-nhan { background: var(--mint-2); color: var(--green-darker); }
+.app-badge--da-hoan-tat { background: var(--btn); color: var(--white); }
+.app-badge--closed { background: var(--surface-2); color: var(--muted); }
+.app-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.app-track li { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 3px solid var(--line); font-size: calc(13.5px * var(--fs)); font-weight: 600; color: var(--muted); }
+.app-track span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--line); color: var(--text-2); font-size: calc(12px * var(--fs)); }
+.app-track li.is-done { border-color: var(--green-line-2); color: var(--green-darker); }
+.app-track li.is-done span { background: var(--mint-2); color: var(--green-darker); font-size: 0; }
+.app-track li.is-done span::after { content: "✓"; font-size: calc(13px * var(--fs)); font-weight: 800; }
+.app-track li[aria-current] { border-color: var(--green-dark); color: var(--navy); }
+.app-track li[aria-current] span { background: var(--btn); color: var(--white); }
+.app-next { padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: calc(14.5px * var(--fs)); color: var(--text-2); }
+.app-next strong { color: var(--navy); }
+.app-card__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.acc-link.app-demo { margin-left: auto; padding: 4px 12px; border: 1px dashed var(--line-2); border-radius: 999px; color: var(--muted); font-size: calc(13px * var(--fs)); font-weight: 600; }
+
+/* ---------- 8. CÀI ĐẶT CHUNG (account.html?muc=cai-dat-chung) ----------
+   Mỗi dòng: tên + gợi ý bên trái, nhóm nút chọn 1 trong 3 bên phải (màn hình hẹp: xuống dưới, giãn hết ngang).
+   Công tắc "Giảm chuyển động" dùng .switch-row của lost.css (giống mục Quét QR). */
+.ui-opt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.ui-opt__text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; }
+.ui-opt__label { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text); }
+.ui-opt__text em { font-style: normal; font-size: calc(13px * var(--fs)); color: var(--muted); }
+.ui-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+.ui-seg button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px;
+  border: 0; border-radius: 999px; background: none; color: var(--text-2);
+  font-size: calc(14px * var(--fs)); font-weight: 600; white-space: nowrap;
+}
+.ui-seg button:hover { background: var(--tint); color: var(--text); }
+.ui-seg button[aria-pressed="true"] { background: var(--surface); color: var(--green-darker); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--green), 0 1px 3px rgba(14, 46, 92, .12); }
+.acc-head--row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; }   /* tiêu đề + nút Khôi phục mặc định */
+
+/* Màu chủ đạo: 4 chấm tròn (màu chấm = --sw gắn trong account.html); chấm đang chọn có vòng ngoài + dấu ✓ */
+.ui-swatches { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.ui-swatch {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px; min-width: 84px; padding: 8px 6px;
+  border: 0; border-radius: 12px; background: none; color: var(--text-2); font-size: calc(13px * var(--fs)); font-weight: 600; line-height: 1.2;
+}
+.ui-swatch:hover { background: var(--surface-2); }
+.ui-swatch small { margin-top: -4px; font-size: calc(11.5px * var(--fs)); font-weight: 500; color: var(--muted); }
+.ui-swatch__dot { width: 36px; height: 36px; border-radius: 50%; background: var(--sw); display: grid; place-items: center; }
+.ui-swatch[aria-pressed="true"] { color: var(--text); font-weight: 800; }
+.ui-swatch[aria-pressed="true"] .ui-swatch__dot { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--sw); }
+.ui-swatch[aria-pressed="true"] .ui-swatch__dot::after { content: ""; width: 14px; height: 8px; border: solid var(--white); border-width: 0 0 3px 3px; transform: translateY(-2px) rotate(-45deg); }
+
+/* Trang chủ: danh sách khối (Banner, Lối tắt, 5 khối kéo thả được, Gia nhập cộng đồng). Dòng cố định nền xám nhạt.
+   Kéo thả: account.js mục 8b. Dòng đang kéo nổi lên (bóng đổ, viền màu chủ đạo) và bám theo chuột */
+#trang-chu { scroll-margin-top: calc(var(--header-h, 130px) + 16px); }   /* link "Tùy chỉnh trang chủ" cuộn tới đây, không bị header che */
+.hblocks { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; }
+.hblock { position: relative; display: flex; align-items: center; gap: 10px 12px; min-height: 58px; padding: 8px 16px 8px 8px; border-top: 1px solid var(--line-soft); background: var(--surface); }
+.hblock:first-child { border-top: 0; border-radius: 13px 13px 0 0; }
+.hblock:last-child { border-radius: 0 0 13px 13px; }
+.hblock--fixed { background: var(--surface-2); }
+.hblock[data-id] { cursor: grab; user-select: none; }
+.hblock__name { flex: 1; min-width: 0; font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text); }
+.hblock.is-off .hblock__name { color: var(--muted); font-weight: 600; }
+.hblock__note { font-size: calc(13px * var(--fs)); color: var(--muted); }
+.hblock__grip { flex: none; width: 36px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: grab; touch-action: none; }
+.hblock__grip:hover { background: var(--surface-2); color: var(--text); }
+.hblock__grip--none { visibility: hidden; }
+.hblocks.is-sorting, .hblocks.is-sorting * { cursor: grabbing; }
+.hblock.is-dragging { z-index: 2; border-radius: 12px; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.hblock.is-dragging .hblock__grip { color: var(--green-dark); }
+.hblock__show { align-items: center; min-width: 100px; }   /* rộng cố định: dòng "Ẩn" (chữ ngắn) không lệch so với dòng "Hiện" */
+.hblock__show span { font-weight: 600; }
+
+/* Lối tắt: chip chọn được (ô tick ẩn đi, chip đang chọn nền nhạt + viền màu chủ đạo + dấu ✓) */
+.hsc { margin: 4px 0 0; padding: 0; border: 0; min-width: 0; }
+.hsc legend { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; margin-bottom: 10px; font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text); }
+.hsc legend .muted { font-weight: 500; }
+.hsc__count { font-size: calc(13px * var(--fs)); color: var(--muted); }
+.hsc__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.hsc__chip { position: relative; }
+.hsc__chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.hsc__chip span {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: calc(14px * var(--fs)); font-weight: 600; white-space: nowrap;
+}
+.hsc__chip span .icon { color: var(--muted); }
+.hsc__chip input:checked + span { border-color: var(--green-dark); background: var(--mint); color: var(--green-darker); box-shadow: inset 0 0 0 1px var(--green-dark); }
+.hsc__chip input:checked + span .icon { color: var(--green-dark); }
+.hsc__chip input:checked + span::after { content: "✓"; font-weight: 800; }
+.hsc__chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hsc__msg { margin-top: 8px; font-size: calc(13.5px * var(--fs)); font-weight: 600; color: var(--warn-text); }
+.hsc__msg:empty { display: none; }
 
 /* ---------- 6. MÀN HÌNH NHỎ ---------- */
 /* ≤ 900px: 1 cột; menu trái thành thẻ ngang (ảnh + tên) + hàng tab vuốt ngang */
@@ -87,7 +189,7 @@
   .acc { grid-template-columns: minmax(0, 1fr); }
   .acc-side { position: static; padding: 14px; }
   .acc-me { flex-direction: row; text-align: left; padding: 0 0 12px; }
-  .avatar-me--xl { width: 56px; height: 56px; font-size: 22px; }
+  .avatar-me--xl { width: 56px; height: 56px; font-size: calc(22px * var(--fs)); }
   .acc-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
   .acc-nav::-webkit-scrollbar { display: none; }
   .acc-nav a, .acc-nav button { flex: none; white-space: nowrap; }
@@ -98,8 +200,21 @@
   .fld--half { max-width: none; }
 }
 @media (max-width: 600px) {
-  .acc-title { font-size: 26px; }
+  .acc-title { font-size: calc(26px * var(--fs)); }
   .acc-card { padding: 16px; }
   .acc-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .acc-dl dd { margin-bottom: 10px; }
+  .app-card { padding: 16px; }
+  .app-card__top { flex-wrap: wrap; }
+  .app-card__img { width: 56px; height: 56px; }
+  .app-card__info { flex-basis: calc(100% - 70px); }   /* 70 = ảnh 56 + khoảng cách 14 → nhãn trạng thái xuống dòng dưới tên */
+  .app-badge { margin-left: 70px; }
+  .app-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acc-link.app-demo { margin-left: 0; }
+  .ui-seg { display: flex; width: 100%; }
+  .ui-seg button { flex: 1; padding: 0 8px; }
+  .ui-swatch { min-width: 0; flex: 1; }
+  .hblock { padding: 8px 12px 8px 6px; gap: 8px; }
+  .hblock__show { min-width: 0; }
+  .hsc__chip span { white-space: normal; height: auto; min-height: 40px; padding: 6px 12px; }
 }

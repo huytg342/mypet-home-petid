@@ -17,13 +17,16 @@ mypet-home/
 ├── found-report.html     Thất lạc – người nhặt được khai báo (4 bước)
 ├── my-pets.html          Hồ sơ – danh sách thú cưng + việc sắp tới
 ├── pet-profile.html      Hồ sơ – hồ sơ 1 bé (5 tab + việc sắp tới)
-├── add-pet.html          Hồ sơ – tạo hồ sơ / đăng ký PetID (5 bước, bước 1 là thông tin người nuôi)
-├── account.html          Tài khoản – hồ sơ người dùng: mục "Thông tin cá nhân" (các mục khác ở menu trái: Sắp có)
+├── add-pet.html          Hồ sơ – tạo hồ sơ / đăng ký PetID (3 bước: Thông tin → Sức khỏe → PetID; chủ nuôi lấy từ tài khoản)
+├── account.html          Tài khoản – hồ sơ người dùng: mục "Thông tin cá nhân", mục "Đơn nhận nuôi" (?muc=don-nhan-nuoi), mục "Cài đặt chung" (?muc=cai-dat-chung); mục khác: Sắp có
 ├── login.html            Tài khoản – đăng nhập (Người nuôi / Đối tác)
 ├── register.html         Tài khoản – đăng ký người nuôi (SĐT → OTP → thông tin)
 ├── register-partner.html Tài khoản – đăng ký đối tác (phòng khám, spa, hotel)
 ├── forgot-password.html  Tài khoản – quên mật khẩu
 ├── ambassadors.html      Cộng đồng – Đại sứ MyPet (giới thiệu, danh sách đại sứ, giấy chứng nhận mẫu, form đăng ký)
+├── adopt.html            Cộng đồng – Nhận nuôi: danh sách bé cần chủ mới + bộ lọc
+├── adopt-detail.html     Cộng đồng – Nhận nuôi: chi tiết 1 bé (?id=…): chi phí, điều kiện bắt buộc, nút nộp đơn
+├── adopt-apply.html      Cộng đồng – Nhận nuôi: form nộp đơn 3 bước (?id=…), cần đăng nhập
 ├── knowledge.html        Kiến thức – trang chính (loài, dành cho bé, bài mới, hỏi đáp)
 ├── knowledge-list.html   Kiến thức – trang 1 loài / danh sách bài: thanh chủ đề (5 + nút mở thêm 3), lưới bài viết
 ├── article.html          Kiến thức – chi tiết 1 bài (?id=…): mục lục, sản phẩm liên quan, bài liên quan
@@ -37,9 +40,11 @@ mypet-home/
 │   │   ├── ambassador.css    Chỉ cho trang Đại sứ MyPet
 │   │   ├── knowledge.css     Chỉ cho 3 trang Kiến thức
 │   │   ├── account.css       Chỉ cho trang hồ sơ người dùng (account.html)
+│   │   ├── adopt.css         Chỉ cho 3 trang Nhận nuôi (nạp sau lost.css)
 │   │   └── auth.css          Chỉ cho 4 trang đăng nhập / đăng ký / quên mật khẩu
 │   ├── js/
 │   │   ├── core/             Dùng chung cho mọi trang
+│   │   │   ├── prefs.js      Cài đặt giao diện (Sáng / Tối, cỡ chữ, giảm chuyển động, màu chủ đạo, bố cục trang chủ, kiểu xem Lưới / Hàng) – nạp đầu tiên trong <head>
 │   │   │   ├── layout.js     Header, footer, icon, mega menu, giỏ hàng, tìm kiếm, đăng nhập giả lập (Account)
 │   │   │   └── clinic.js     Thẻ cơ sở thú y, giờ mở cửa, sắp xếp (trang chủ + 3 trang Thú y)
 │   │   ├── data/             Dữ liệu mẫu (sau này thay bằng API backend)
@@ -47,9 +52,10 @@ mypet-home/
 │   │   │   ├── shop-data.js  Sản phẩm, banner, danh mục Petshop
 │   │   │   ├── lost-data.js  Tin thất lạc
 │   │   │   ├── ambassador-data.js  Đại sứ, vai trò đại sứ
+│   │   │   ├── adopt-data.js Nhận nuôi: các bé (tin mẫu), điều kiện bắt buộc, trạng thái đơn, đơn của tài khoản (AdoptApps)
 │   │   │   └── knowledge-data.js   Kiến thức: loài, chủ đề, bài viết (POSTS + bài mẫu), hỏi đáp
 │   │   └── pages/            Tương tác riêng của từng khu
-│   │       ├── home.js       Trang chủ: banner, bộ lọc thú y, tab hồ sơ
+│   │       ├── home.js       Trang chủ: bố cục theo Cài đặt chung (thứ tự / ẩn khối, lối tắt), banner, bộ lọc thú y, tab hồ sơ
 │   │       ├── home-fullscreen.js  Trang chủ + Đại sứ (bản thử): banner phủ kín màn hình, chuyển cảnh bằng GSAP
 │   │       ├── petshop.js    3 trang Petshop
 │   │       ├── lost.js       4 trang Thất lạc
@@ -57,7 +63,8 @@ mypet-home/
 │   │       ├── profile.js    3 trang Hồ sơ (kèm dữ liệu mẫu)
 │   │       ├── ambassador.js Trang Đại sứ: lọc đại sứ, xem giấy chứng nhận cỡ lớn, form đăng ký
 │   │       ├── knowledge.js  3 trang Kiến thức (trang chính, danh sách, chi tiết bài)
-│   │       ├── account.js    Trang hồ sơ người dùng: các ô có nút Sửa, đổi SĐT bằng OTP, ảnh đại diện, quét QR
+│   │       ├── adopt.js      3 trang Nhận nuôi (danh sách, chi tiết, form nộp đơn)
+│   │       ├── account.js    Trang hồ sơ người dùng: các ô có nút Sửa, đổi SĐT bằng OTP, ảnh đại diện, quét QR, Đơn nhận nuôi, Cài đặt chung (kéo thả khối trang chủ)
 │   │       └── auth.js       4 trang đăng nhập / đăng ký (chạy riêng, không cần layout.js)
 │   └── images/
 │       └── banners/          3 ảnh banner trang chủ
@@ -74,6 +81,7 @@ mypet-home/
    Script riêng dùng lại hàm của `layout.js` (`$`, `esc`, `icon`, `showToast`, `Cart`,
    `quickExpand` = thanh lối tắt có mũi tên kéo ra (Chủ đề ở Kiến thức, Danh mục ở Petshop),
    `circleRail` = hàng ô tròn ảnh to trượt ngang (Kiến thức "Khám phá theo loài", Petshop "Mua theo thú cưng"),
+   `layoutToggle` = nút Lưới / Hàng ở 5 trang danh sách, nhớ lựa chọn riêng cho từng trang,
    `Account` = đăng nhập giả lập + thông tin người nuôi dùng chung, xem mục 5).
 3. **`<body data-page="...">`** cho biết đang ở khu nào:
    `home` (trang chủ), `petshop` (hiện nút Giỏ hàng, tô sáng mục Petshop), `lost` (tô sáng nút Báo mất), `profile` (tô sáng nút Hồ sơ thú cưng), `congdong` (tô sáng mục Cộng đồng), `thuy` (tô sáng mục Thú y), `kienthuc` (tô sáng mục Kiến thức).
@@ -82,12 +90,24 @@ mypet-home/
    chuyển sang trang Petshop khác số vẫn giữ. Bản thật thay bằng API giỏ hàng.
 5. **Đăng nhập (giả lập, chưa có máy chủ):** `Account` trong `layout.js`, lưu trong `localStorage`.
    - Vào trạng thái đã đăng nhập: ở `login.html` tab Người nuôi, nhập SĐT / email đúng định dạng + mật khẩu bất kỳ
-     → tự chuyển sang `account.html`; hoặc thêm `?dangnhap=1` vào link bất kỳ (`?dangnhap=0` = đăng xuất).
+     → tự chuyển sang `account.html` (link có `?next=ten-trang.html…` thì quay lại trang đó, VD từ nút "Nộp đơn nhận nuôi");
+     hoặc thêm `?dangnhap=1` vào link bất kỳ (`?dangnhap=0` = đăng xuất).
    - Đã đăng nhập: nút "Xin chào" trên header có ảnh / chữ cái đầu + tên gọi, bấm mở menu (Hồ sơ của tôi, Thú cưng của tôi,
-     Lịch hẹn, Đơn hàng, Đăng xuất); mục "Dành cho bé nhà bạn" ở Kiến thức hiện ra.
-   - Thông tin người nuôi (`mypet_owner`) **dùng chung**: sửa ở `account.html` thì bước 1 tạo hồ sơ thú cưng,
-     form Đại sứ, form Đặt lịch khám tự điền theo; ngược lại điền ở bước 1 tạo hồ sơ cũng hiện trong `account.html`.
-6. **Link chính:**
+     Lịch hẹn, Đơn hàng, Cài đặt chung, Đăng xuất); mục "Dành cho bé nhà bạn" ở Kiến thức hiện ra.
+   - Thông tin người nuôi (`mypet_owner`) **dùng chung**: sửa ở `account.html` thì form Đại sứ, form Đặt lịch khám tự điền theo,
+     form tạo hồ sơ thú cưng hiện dòng "Chủ nuôi: tên · SĐT" (form này cần đăng nhập, không hỏi lại thông tin người nuôi).
+6. **Cài đặt giao diện:** `assets/js/core/prefs.js` nạp **đầu tiên** trong `<head>` của cả 26 trang (trước file CSS),
+   đọc `localStorage` `mypet_ui` rồi gắn `data-theme` / `data-font` / `data-motion` / `data-accent` lên thẻ `<html>` trước khi vẽ trang
+   → mở trang ở chế độ Tối không bị nháy trắng. Trang mới nhớ thêm dòng `<script src="assets/js/core/prefs.js"></script>`
+   ngay trước `style.css`. **Quy ước khi viết CSS mới** (để chế độ Tối và cỡ chữ tự đúng):
+   - Màu: dùng biến ở đầu `style.css`, không viết mã màu thẳng. Nền thẻ / khung trắng → `--surface`;
+     nền nút xanh → `--btn`; nền navy → `--navy-bg`; nền cam đặc → `--orange-solid`.
+     `--white` chỉ dùng cho **chữ** trắng trên nền màu (và chỗ luôn trắng như núm công tắc, chấm trên ảnh banner).
+   - Màu chủ đạo: nhóm biến `--green…` / `--mint…` / `--btn` **đổi theo màu người dùng chọn** (Xanh biển / Tím / Hồng).
+     Nhãn trạng thái phải luôn xanh lá (Sẵn sàng, Đã chấp nhận, dấu ✓…) → thêm class vào danh sách "giữ màu xanh"
+     ở mục 1c của `style.css`, hoặc dùng thẳng biến `--ok…`.
+   - Cỡ chữ: viết `font-size: calc(14px * var(--fs));` thay cho `font-size: 14px;`.
+7. **Link chính:**
 
 | Bấm ở | Đi tới |
 |---|---|
@@ -115,6 +135,13 @@ mypet-home/
 | "Đặt lịch khám" ở hồ sơ thú cưng, việc sắp tới | `vet-booking.html?pet=milo` (chọn sẵn bé) |
 | "Gặp đại sứ" (trang chủ), mega menu Cộng đồng › Đại sứ MyPet | `ambassadors.html` |
 | "Đăng ký đại sứ" (trang chủ) | `ambassadors.html#dang-ky` (cuộn tới form) |
+| "Xem các bé →" (trang chủ), mega menu Cộng đồng › Nhận nuôi | `adopt.html` (`?loai=cho` / `meo` / `khac`, `&khu-vuc=…` = chọn sẵn bộ lọc) |
+| Thẻ 1 bé (trang Nhận nuôi) | `adopt-detail.html?id=…` |
+| "Nộp đơn nhận nuôi" (trang chi tiết) | `adopt-apply.html?id=…`; chưa đăng nhập → `login.html?next=…` rồi quay lại form |
+| "Xem đơn của tôi" (sau khi gửi đơn), menu trái trang Tài khoản › Đơn nhận nuôi | `account.html?muc=don-nhan-nuoi` |
+| "Cài đặt chung" (menu "Xin chào", menu trái trang Tài khoản) | `account.html?muc=cai-dat-chung` |
+| "Tùy chỉnh trang chủ" (cuối trang chủ, chỉ hiện khi đã đăng nhập) | `account.html?muc=cai-dat-chung#trang-chu` |
+| "Xem trang chủ →" (thẻ Trang chủ trong Cài đặt chung) | `index.html` |
 | Mục **Kiến thức** trên menu (mọi trang, không mở mega menu), lối tắt "Kiến thức nuôi thú cưng", "Xem tất cả bài viết" (trang chủ), footer "Kiến thức chăm sóc" | `knowledge.html` |
 | Ảnh loài Chó / Mèo / Chim / Bò sát / Thú nhỏ / Cá cảnh (trang Kiến thức) | `knowledge-list.html?loai=…&nhom=…&chu-de=…` (chọn sẵn bộ lọc) |
 | "Đọc tiếp" (bài viết ở trang chủ), thẻ bài viết | `article.html?id=…` |
@@ -127,6 +154,14 @@ mypet-home/
 | Muốn sửa | Mở file | Tìm |
 |---|---|---|
 | Màu thương hiệu, bo góc, đổ bóng | `assets/css/style.css` | phần `:root` ở đầu file |
+| Bảng màu chế độ Tối | `assets/css/style.css` | `html[data-theme="dark"]` (mục 1b) |
+| Mức cỡ chữ Nhỏ / Lớn | `assets/css/style.css` | `html[data-font="nho"]`, `html[data-font="lon"]` (`--fs`) |
+| Các lựa chọn trong "Cài đặt chung" | `account.html` + `assets/js/pages/account.js` (mục 8) | khối `data-muc="cai-dat-chung"`, nút `data-ui-set` |
+| Mặc định khi chưa chọn gì (đang: Sáng, Vừa, không giảm chuyển động, Xanh MyPet, 5 lối tắt đầu, đủ 5 khối, Lưới) | `assets/js/core/prefs.js` | `DEFAULTS` |
+| Mã màu của Xanh biển / Tím / Hồng (Sáng + Tối) | `assets/css/style.css` | mục 1c `html[data-accent="…"]` |
+| Nhãn luôn giữ màu xanh lá khi đổi màu chủ đạo | `assets/css/style.css` | mục 1c, danh sách bắt đầu bằng `.cert, .badge--green` |
+| Các khối trang chủ được kéo thả / ẩn, các lối tắt được chọn (tối thiểu 3, tối đa 5) | `assets/js/core/prefs.js` (danh sách) + `index.html` (`data-home-block`) | `HOME_BLOCKS`, `SHORTCUTS`, `SHORTCUT_MIN`, `SHORTCUT_MAX` |
+| Kiểu xem **Hàng** của từng trang danh sách | CSS của trang đó (`petshop.css`, `vets.css`, `adopt.css`, `lost.css`, `knowledge.css`) | `.is-rows` |
 | Độ rộng trang (đang full màn hình) | `assets/css/style.css` | `--container` (đổi thành `1280px` để có lề 2 bên) và `--gutter` |
 | Chữ trên banner, tiêu đề các section | `index.html` | tìm theo chữ đang hiện |
 | Các mục trong mega menu | `assets/js/data/data.js` | `MEGA_MENUS` |
@@ -134,6 +169,8 @@ mypet-home/
 | Lựa chọn bộ lọc thú y (dịch vụ, loài, khoảng cách, tỉnh) | `assets/js/data/data.js` | `FILTER_OPTIONS` |
 | Thẻ cơ sở thú y (trang chủ + trang Thú y) | `assets/js/core/clinic.js` | `clinicCard` |
 | Khung giờ đặt lịch, thú cưng mẫu | `assets/js/pages/vets.js` | `SLOTS`, `MY_PETS_SAMPLE` |
+| Giá dịch vụ của từng cơ sở (form đặt lịch) | `assets/js/data/data.js` | `prices` trong `CLINICS` (`{ 'kham-tong-quat': [thấp, cao] }`) |
+| Thời gian, cần chuẩn bị, các bước của từng dịch vụ (nội dung nháp, cần bác sĩ duyệt) | `assets/js/data/data.js` | `SERVICE_GUIDE` (`unit` = tính theo mũi…, `afterExam` = báo giá sau khám) |
 | Thời gian mỗi slide banner | `assets/js/pages/home.js` | `SLIDE_MS = 5000` |
 | Tốc độ chuyển banner ⇄ nội dung (bản thử GSAP) | `assets/js/pages/home-fullscreen.js` | `DURATION`, `FADE`, `RISE` |
 | Menu, header, footer (mọi trang) | `assets/js/core/layout.js` | `HEADER_HTML`, `FOOTER_HTML` |
@@ -150,18 +187,38 @@ mypet-home/
 | Menu tài khoản trên header (khi đã đăng nhập) | `assets/js/core/layout.js` | `accountHeaderHTML` |
 | Các ô thông tin cá nhân: dòng hiện, báo lỗi | `assets/js/pages/account.js` | `CARDS` |
 | Mặc định quét QR (ẩn SĐT, hiện khu vực, ẩn họ tên đầy đủ) | `assets/js/pages/account.js` | `QR_DEFAULT` |
+| Các bé nhận nuôi (tin mẫu), bên cho nuôi | `assets/js/data/adopt-data.js` | `ADOPT_PETS`, `ADOPT_POSTERS` |
+| Câu điều kiện bắt buộc (hiện trên tin + câu người xin tự tick) | `assets/js/data/adopt-data.js` | `REQ` (`text`, `self`); mỗi bé chọn trong `reqs` |
+| Các bước của đơn nhận nuôi + dòng "Tiếp theo" | `assets/js/data/adopt-data.js` | `ADOPT_APP_STEPS` |
+| Câu hỏi trong form nộp đơn | `adopt-apply.html` | khối `.q` (`data-msg` = bắt buộc + câu báo lỗi) |
+| Thêm 1 mục vào trang Tài khoản | `account.html` + `assets/js/pages/account.js` | khối `data-muc="…"` + `MUC` |
 
 ## Những gì đã chạy được (frontend)
 
 - **Header:** bấm từng mục để mở mega menu, bấm ra ngoài hoặc nhấn `Esc` để đóng; menu **Hỗ trợ 24/7**.
+- **Cài đặt chung (`account.html?muc=cai-dat-chung`):** vào từ menu "Xin chào" › Cài đặt chung hoặc menu trái trang Tài khoản.
+  Thẻ Giao diện: **Chế độ màu** Sáng / Tối / Theo máy (theo chế độ sáng tối của điện thoại, máy tính; máy đổi là trang đổi theo),
+  **Cỡ chữ** Nhỏ / Vừa / Lớn (×0,9 / ×1 / ×1,125; ô nhập luôn ≥ 16px), **Giảm chuyển động** (tắt hiệu ứng trượt, mờ dần,
+  banner tự chạy, cuộn mượt). Bấm là đổi ngay, lưu trong trình duyệt, áp cho mọi trang (kể cả trang đăng nhập / đăng ký)
+  và các tab đang mở. Riêng banner phủ màn hình (trang chủ, Đại sứ) đổi theo "Giảm chuyển động" khi tải lại trang.
+  Giấy chứng nhận Đại sứ giữ màu giấy kem ở chế độ Tối. Chưa đăng nhập thì chưa có chỗ chỉnh (vẫn theo cài đặt đã lưu).
+  **Màu chủ đạo** Xanh MyPet / Xanh biển / Tím / Hồng: đổi màu logo, nút bấm, đường link, mục đang chọn (có bảng màu riêng
+  cho chế độ Tối); nhãn trạng thái (Sẵn sàng, Đã chấp nhận…) và giấy chứng nhận Đại sứ vẫn xanh lá.
+  Thẻ **Trang chủ:** bấm giữ một khối rồi kéo lên / xuống để đổi thứ tự (chuột: kéo ở bất kỳ đâu trên dòng;
+  điện thoại: kéo ở nút 6 chấm bên trái; bàn phím: Tab tới nút 6 chấm rồi bấm ↑ ↓), công tắc Hiện / Ẩn từng khối.
+  Banner luôn ở đầu, "Lối tắt" luôn ngay dưới banner (chỉ bật / tắt được), "Gia nhập cộng đồng + chân trang" luôn ở cuối.
+  Chọn 3–5 lối tắt (chọn quá 5 hoặc bỏ dưới 3 sẽ báo và không cho). Nút **Khôi phục mặc định** (hỏi lại trước khi xóa)
+  đưa mọi lựa chọn về như ban đầu.
+- **Lưới / Hàng** ở 5 trang danh sách (Petshop, Thú y, Nhận nuôi, Thất lạc, danh sách Kiến thức): Hàng = mỗi thẻ một dòng,
+  ảnh bên trái. Mỗi trang nhớ lựa chọn riêng. Ở Thú y và Thất lạc, nút Bản đồ vẫn nằm cùng nhóm.
 - **Banner trang chủ phủ kín màn hình (bản thử, dùng GSAP + Observer từ CDN):** đang ở banner mà cuộn / vuốt xuống
   (hoặc phím ↓ PageDown Space) thì nội dung hiện ngay tại chỗ banner (mờ → rõ 0,3 giây, nhích lên 40px trong 0,5 giây),
   banner được gỡ khỏi trang nên cuộn lên không lộ một phần banner. Ở đầu trang mà cuộn / vuốt lên tiếp (phím ↑ PageUp Home)
-  thì banner hiện lại. Không tải được GSAP hoặc máy bật "giảm chuyển động" → trang như cũ: header + banner + lối tắt
+  thì banner hiện lại. Không tải được GSAP hoặc máy / menu tài khoản bật "giảm chuyển động" → trang như cũ: header + banner + lối tắt
   vừa đúng 1 màn hình. Trang Đại sứ (`ambassadors.html`) dùng chung hiệu ứng này (thanh số liệu thay cho thanh lối tắt).
   **Gỡ bản thử ở 1 trang:** xóa script nhỏ trong `<head>` và 3 thẻ `<script>` GSAP / `home-fullscreen.js` ở cuối trang đó.
 - **Banner:** tự chuyển sau 5 giây, thanh gạch chạy đầy dần, bấm gạch để nhảy slide, rê chuột vào thì dừng.
-  Tự dừng nếu máy bật chế độ giảm chuyển động hoặc khi tab bị ẩn.
+  Tự dừng nếu máy hoặc menu tài khoản bật chế độ giảm chuyển động, hoặc khi tab bị ẩn.
 - **Cơ sở thú y (trang chủ):** chip lọc nhanh + **Bộ lọc** (khu vực, khoảng cách, dịch vụ, loài, giờ mở cửa…).
   Lọc thật trên dữ liệu trong `data.js`; số bộ lọc đang bật hiện trên nút; hiện 4 cơ sở + nút "Xem tất cả".
 - **Dịch vụ thú y (`vets.html`):** bộ lọc cột trái lọc ngay khi bấm (điện thoại: bảng trượt từ dưới lên, nút "Xem N kết quả"),
@@ -173,6 +230,10 @@ mypet-home/
   lịch 7 ngày tô đậm hôm nay, bảng dịch vụ theo nhóm, nút Chỉ đường mở Google Maps. Mục Đánh giá chỉ hiện khi có đánh giá thật.
 - **Đặt lịch (`vet-booking.html`):** 4 bước có báo lỗi đỏ dưới ô, khung giờ tự khóa ngoài giờ mở cửa / giờ đã qua,
   điền sẵn họ tên + SĐT từ hồ sơ người nuôi, nút gửi bị khóa khi đang gửi, màn hình xác nhận có mã yêu cầu + trạng thái "Chờ xác nhận".
+  Bước 1: tích dịch vụ nào thì khung chi tiết mở ngay dưới dịch vụ đó (giá ở cơ sở đang chọn, thời gian, cần chuẩn bị gì,
+  các bước); bỏ tích là đóng. Ô **Tạm tính** cộng giá các dịch vụ đã tích (hiện cả ở cột xem trước và màn hình đã gửi).
+  Phẫu thuật luôn ghi "Báo giá sau khi khám". Chưa chọn cơ sở → "Chọn cơ sở để xem giá"; cơ sở chưa gửi bảng giá
+  (4 cơ sở PetHealth hiện tại) → "Cơ sở chưa cập nhật giá". Chỉ 2 cơ sở mẫu có giá, kèm nhãn "Giá mẫu".
 - **Hồ sơ mẫu:** bấm tab Tổng quan / Sức khỏe / Lịch sử (dùng được cả phím mũi tên).
 - **Tài khoản (`account.html`, mục Thông tin cá nhân):** menu trái (ảnh, tên, SĐT + các mục; mục chưa làm ghi "Sắp có";
   màn hình ≤ 900px thành hàng tab vuốt ngang). 5 ô: Thông tin cơ bản (ảnh đại diện, họ tên, ngày sinh, giới tính),
@@ -181,6 +242,23 @@ mypet-home/
   Bấm **Sửa** → chỉ ô đó thành form, Lưu / Hủy (`Esc` = Hủy), báo lỗi đỏ dưới ô; lưu xong tên / ảnh trên header đổi theo.
   Đổi SĐT phải qua mã OTP (demo: 6 số bất kỳ, "Gửi lại mã" sau 60 giây). Ảnh đại diện được cắt vuông, thu về 192px rồi lưu.
   Chưa đăng nhập → hiện khối "Bạn chưa đăng nhập" + nút Đăng nhập. Không thu số CCCD.
+- **Nhận nuôi – phía người xin (`adopt.html`, `adopt-detail.html`, `adopt-apply.html`, `account.html?muc=don-nhan-nuoi`):**
+  danh sách lọc theo loài, khu vực (ghi lên link) + "Bộ lọc" (tuổi, giới tính, sức khỏe, hợp với trẻ / chó / mèo, không phí);
+  mặc định chỉ hiện bé "Sẵn sàng tìm chủ". Trang chi tiết: ảnh bên trái (nhãn trạng thái ở góc ảnh); bên phải là 6 tab
+  **Tổng quan** (tên, loài, khu vực, tiêm / triệt sản / PetID, bên cho nuôi) · Chi phí hằng tháng · Y tế (kèm phí hỗ trợ) ·
+  Vệ sinh & sinh hoạt · Sức khỏe & tính cách · Câu chuyện (phím ← → chuyển tab); dưới các tab là khối cố định
+  Nộp đơn / Lưu (♡) / Chia sẻ / số người đã nộp. Máy tính: cả khung vừa 1 màn hình dưới header (ảnh co theo chiều cao,
+  màn thấp < 700px tự thu gọn; tab dài thì cuộn trong vùng tab); không đủ chỗ cho 6 tab thì hàng tab cuộn ngang, mép mờ.
+  Bên dưới: quy trình 5 bước. Không còn khung "Điều kiện bắt buộc" ở trang này (vẫn hiện + chặn cứng ở bước 1 form).
+  Điện thoại có nút "Nộp đơn" dính đáy màn hình. Nút nộp đơn đổi theo tình huống: bé chưa sẵn sàng → khóa;
+  đã nộp → "Xem đơn của bạn"; chưa đăng nhập → sang `login.html` rồi quay lại form.
+  Form 3 bước (Bạn & tài chính → Chỗ ở & chăm sóc → Cam kết & gửi) **chặn cứng**: chưa tick đủ điều kiện bắt buộc / chưa trả lời câu bắt buộc thì không sang bước sau
+  (báo lỗi đỏ, con trỏ nhảy tới câu đầu tiên bị thiếu); câu an toàn đổi theo loài (mèo → lưới, chó → cổng rào);
+  đi thuê → thêm ô "chủ nhà đã đồng ý"; bé chưa triệt sản → thêm cam kết triệt sản; điền sẵn từ hồ sơ người dùng;
+  bước 3 gom phần không bắt buộc (kinh nghiệm, PetID, lời nhắn…) + cam kết + tóm tắt để xem lại. **Phí hỗ trợ** chỉ là mức bên cho nuôi đề xuất, hai bên tự thỏa thuận, MyPet không thu hộ.
+  Gửi xong có mã đơn `NN-…`; trang Tài khoản › Đơn nhận nuôi có thanh 4 bước (Chờ xem xét → Đang trao đổi →
+  Được chấp nhận → Đã hoàn tất), Rút đơn, và nút "Demo: sang bước tiếp" (vì chưa làm phía bên cho nuôi).
+  Mỗi bé chỉ nộp 1 đơn (rút rồi thì nộp lại được). Tin và tên bên cho nuôi `[ … ]` là dữ liệu mẫu.
 - **Form nhận tin:** kiểm tra định dạng email và ô đồng ý.
 - **Petshop:** banner đổi slide, "Mua theo thú cưng" là hàng ô tròn ảnh to trượt ngang (giống Kiến thức), đồng hồ Flash sale,
   tab "Gợi ý hôm nay" + Xem thêm. Bấm 1 loài → trang của loài đó ("Mua sắm cho chó"): thanh Danh mục riêng của loài

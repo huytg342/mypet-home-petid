@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/lost.css">
   <link rel="stylesheet" href="assets/css/vets.css">
@@ -69,7 +70,8 @@
 
     <!-- ============ KẾT QUẢ ============ -->
     <section class="vresults" id="vresults" aria-labelledby="page-title">
-      <!-- Dòng mỏng: số kết quả + từ khóa đang tìm + nút Bộ lọc (điện thoại) + Danh sách / Bản đồ -->
+      <!-- Dòng mỏng: số kết quả + từ khóa đang tìm + nút Bộ lọc (điện thoại) + Lưới / Hàng / Bản đồ
+           (Lưới / Hàng: web nhớ lựa chọn, layoutToggle() trong layout.js) -->
       <div class="vres-head">
         <p class="vres-count" id="vres-count" aria-live="polite"></p>
         <span id="vres-q"></span>
@@ -78,9 +80,10 @@
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg>
           Bộ lọc <span class="chip__count" id="vres-filter-count" hidden></span>
         </button>
-        <div class="seg" id="vres-view" role="group" aria-label="Kiểu xem">
-          <button type="button" class="seg__btn" data-view="list" aria-pressed="true">Danh sách</button>
-          <button type="button" class="seg__btn" data-view="map" aria-pressed="false">Bản đồ</button>
+        <div class="seg seg--view" id="vres-view" role="group" aria-label="Kiểu xem">
+          <button type="button" class="seg__btn" data-view="list" data-layout="luoi" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>Lưới</button>
+          <button type="button" class="seg__btn" data-view="list" data-layout="hang" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rows"/></svg>Hàng</button>
+          <button type="button" class="seg__btn" data-view="map" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>Bản đồ</button>
         </div>
       </div>
 
