@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nộp đơn nhận nuôi – MyPet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lost.css">
+  <link rel="stylesheet" href="assets/css/adopt.css">
+</head>
+<body data-page="congdong">
+
+<!-- Header + footer dùng chung: assets/js/core/layout.js tự chèn -->
+<div id="site-header"></div>
+
+<main id="main" class="container page-main adopt-page" data-adopt="apply">
+  <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> › <a href="adopt.html">Nhận nuôi</a> › <a href="adopt.html" id="ap-crumb-pet">…</a> › <span aria-current="page">Nộp đơn</span></nav>
+
+  <!-- Không nộp được (chưa đăng nhập / không có bé / bé chưa sẵn sàng / đã nộp rồi): JS điền nội dung -->
+  <section class="panel a-gate" id="ap-gate" hidden></section>
+
+  <div class="report-layout" id="ap-page" hidden>
+    <form class="panel report" id="ap-form" novalidate>
+      <h1 class="report__title" id="ap-title">Nộp đơn nhận nuôi</h1>
+      <ol class="stepper stepper--green stepper--3" id="ap-stepper">
+        <li><span>1</span>Bạn &amp; tài chính</li><li><span>2</span>Chỗ ở &amp; chăm sóc</li><li><span>3</span>Cam kết &amp; gửi</li>
+      </ol>
+      <p class="muted">Ô có dấu <b class="req">*</b> là bắt buộc. Khai đúng hoàn cảnh thực tế, kể cả khi bạn ở trọ hay còn là sinh viên.</p>
+
+      <!-- ========== BƯỚC 1: Bạn & tài chính ========== -->
+      <fieldset class="rstep" data-step="0">
+        <legend>Bạn &amp; khả năng tài chính</legend>
+
+        <!-- Tự kiểm tra điều kiện bắt buộc: CHẶN CỨNG – chưa tick đủ thì không sang bước 2 được -->
+        <div class="q selfcheck" data-msg="Bạn cần đáp ứng đủ các điều kiện bắt buộc mới nộp đơn được.">
+          <p class="selfcheck__title" id="sc-title">Tự kiểm tra điều kiện bắt buộc <b class="req">*</b></p>
+          <div class="selfcheck__list" id="sc-list" role="group" aria-labelledby="sc-title"></div>
+          <p class="selfcheck__note">Chưa đáp ứng được điều nào? Bé có thể chưa hợp với bạn lúc này. <a href="adopt.html">Xem các bé khác →</a></p>
+          <p class="f-err"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="q" data-msg="Vui lòng nhập họ và tên.">
+            <label class="field"><span class="lbl">Họ và tên <b class="req">*</b></span><input name="fullName" autocomplete="name" placeholder="VD: Nguyễn Văn An"></label>
+            <p class="f-err"></p>
+          </div>
+          <div class="q" data-check="year" data-msg="Vui lòng nhập năm sinh." data-bad="Năm sinh gồm 4 chữ số, VD: 1995.">
+            <label class="field"><span class="lbl">Năm sinh <b class="req">*</b></span><input name="birthYear" inputmode="numeric" maxlength="4" placeholder="VD: 1995"></label>
+            <p class="f-err"></p>
+          </div>
+          <div class="q" data-check="phone" data-msg="Vui lòng nhập số điện thoại." data-bad="Số điện thoại cần 10 chữ số, bắt đầu bằng 0.">
+            <label class="field"><span class="lbl">Số điện thoại / Zalo <b class="req">*</b></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678"></label>
+            <p class="f-err"></p>
+          </div>
+          <div class="q" data-msg="Vui lòng nhập tỉnh / thành phố.">
+            <label class="field"><span class="lbl">Tỉnh / Thành phố <b class="req">*</b></span><input name="province" autocomplete="address-level1" placeholder="VD: Hà Nội"></label>
+            <p class="f-err"></p>
+          </div>
+          <div class="q" data-msg="Vui lòng nhập phường / xã.">
+            <label class="field"><span class="lbl">Phường / Xã <b class="req">*</b></span><input name="ward" placeholder="VD: Phường Cầu Giấy"></label>
+            <p class="f-err"></p>
+          </div>
+        </div>
+        <p class="muted" id="ap-prefill" hidden>Đã điền sẵn từ hồ sơ của bạn. Bạn có thể sửa cho đúng hiện tại.</p>
+
+        <fieldset class="q" data-msg="Chọn công việc hiện tại của bạn.">
+          <legend class="lbl">Công việc hiện tại <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="job" value="Đang đi làm"><span>Đang đi làm</span></label>
+            <label class="opt"><input type="radio" name="job" value="Sinh viên"><span>Sinh viên</span></label>
+            <label class="opt"><input type="radio" name="job" value="Làm tự do"><span>Làm tự do</span></label>
+            <label class="opt"><input type="radio" name="job" value="Khác"><span>Khác</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <fieldset class="q" data-msg="Chọn mức bạn có thể chi mỗi tháng.">
+          <legend class="lbl">Bạn có thể chi cho bé mỗi tháng khoảng <b class="req">*</b> <span class="muted" id="ap-cost-hint"></span></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="budget" value="Dưới 300.000đ"><span>Dưới 300.000đ</span></label>
+            <label class="opt"><input type="radio" name="budget" value="300.000–500.000đ"><span>300.000–500.000đ</span></label>
+            <label class="opt"><input type="radio" name="budget" value="500.000đ–1 triệu"><span>500.000đ–1 triệu</span></label>
+            <label class="opt"><input type="radio" name="budget" value="Trên 1 triệu"><span>Trên 1 triệu</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <fieldset class="q" data-msg="Chọn 1 câu trả lời.">
+          <legend class="lbl">Khi bé ốm, chi phí khám chữa có thể 1–3 triệu đồng một lần. Bạn: <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="vetBudget" value="Chi trả được"><span>Chi trả được</span></label>
+            <label class="opt"><input type="radio" name="vetBudget" value="Cần cân nhắc thêm"><span>Cần cân nhắc thêm</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+      </fieldset>
+
+      <!-- ========== BƯỚC 2: Chỗ ở & chăm sóc ========== -->
+      <fieldset class="rstep" data-step="1" hidden>
+        <legend>Chỗ ở &amp; chăm sóc</legend>
+        <fieldset class="q" data-msg="Chọn loại nhà bạn đang ở.">
+          <legend class="lbl">Loại nhà <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="home" value="Nhà riêng"><span>Nhà riêng</span></label>
+            <label class="opt"><input type="radio" name="home" value="Chung cư"><span>Chung cư</span></label>
+            <label class="opt"><input type="radio" name="home" value="Phòng trọ"><span>Phòng trọ</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <fieldset class="q" data-msg="Chọn tình trạng nhà ở.">
+          <legend class="lbl">Bạn ở nhà <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="owner" value="Chính chủ"><span>Chính chủ</span></label>
+            <label class="opt"><input type="radio" name="owner" value="Đi thuê"><span>Đi thuê</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <!-- Chỉ hiện khi chọn "Đi thuê" -->
+        <div class="q" id="ap-landlord" data-msg="Cần chủ nhà / ban quản lý đồng ý trước khi nhận nuôi." hidden>
+          <label class="check check--a"><input type="checkbox" name="landlordOk"><span>Chủ nhà / ban quản lý đã đồng ý cho tôi nuôi thú cưng <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <div class="q" data-msg="Cần mọi người ở cùng đồng ý trước khi đón bé.">
+          <label class="check check--a"><input type="checkbox" name="familyOk"><span>Tất cả thành viên gia đình / người ở cùng đã đồng ý đón bé <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <!-- Câu hỏi an toàn đổi theo loài (JS điền chữ): mèo → lưới; chó → cổng / sân rào; khác → chuồng -->
+        <fieldset class="q" data-msg="Chọn 1 câu trả lời về biện pháp an toàn.">
+          <legend class="lbl"><span id="ap-safety-q">Biện pháp an toàn</span> <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="safety" value="Đã có"><span>Đã có</span></label>
+            <label class="opt"><input type="radio" name="safety" value="Sẽ làm xong trước khi nhận bé"><span>Sẽ làm xong trước khi nhận bé</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <fieldset class="q" data-msg="Chọn 1 khoảng thời gian.">
+          <legend class="lbl">Mỗi ngày bé sẽ ở nhà một mình khoảng <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="alone" value="Dưới 4 giờ"><span>Dưới 4 giờ</span></label>
+            <label class="opt"><input type="radio" name="alone" value="4–8 giờ"><span>4–8 giờ</span></label>
+            <label class="opt"><input type="radio" name="alone" value="Trên 8 giờ"><span>Trên 8 giờ</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <fieldset class="q" data-msg="Chọn cách bạn sẽ lo cho bé khi vắng nhà.">
+          <legend class="lbl">Khi bạn đi công tác / du lịch / về quê, bé sẽ được <b class="req">*</b></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="away" value="Người nhà trông"><span>Người nhà trông</span></label>
+            <label class="opt"><input type="radio" name="away" value="Gửi pet hotel"><span>Gửi pet hotel</span></label>
+            <label class="opt"><input type="radio" name="away" value="Mang theo"><span>Mang theo</span></label>
+            <label class="opt"><input type="radio" name="away" value="Khác"><span>Khác</span></label>
+          </div>
+          <p class="f-err"></p>
+        </fieldset>
+        <div class="q" data-min="20" data-msg="Vui lòng chia sẻ cách bạn sẽ xử lý." data-bad="Bạn viết thêm một chút (ít nhất 20 ký tự) để bên cho nuôi hiểu cách bạn chăm bé.">
+          <label class="field"><span class="lbl">Khi bé đi vệ sinh sai chỗ hoặc nghịch phá đồ, bạn sẽ làm gì? <b class="req">*</b></span>
+            <textarea name="behavior" rows="3" placeholder="VD: Dọn sạch mùi chỗ cũ, đặt thêm khay cát, khen thưởng khi bé làm đúng; cất đồ dễ vỡ, mua đồ chơi cào cắn…"></textarea></label>
+          <p class="f-err"></p>
+        </div>
+        <div class="q q--opt">
+          <span class="lbl">Ảnh / video góc nuôi <span class="muted">(khuyến nghị, tối đa 3)</span></span>
+          <label class="upload upload--sm">
+            <input type="file" id="ap-media" accept="image/*,video/*" multiple>
+            <strong>+ Chọn ảnh hoặc video</strong>
+            <span class="muted">Góc sinh hoạt, khay vệ sinh, lưới ban công / hàng rào</span>
+          </label>
+          <ul class="media-list" id="ap-media-list"></ul>
+        </div>
+      </fieldset>
+
+      <!-- ========== BƯỚC 3: Cam kết & gửi (phần thêm không bắt buộc → cam kết → xem lại đơn) ========== -->
+      <fieldset class="rstep" data-step="2" hidden>
+        <legend>Cam kết &amp; gửi đơn</legend>
+        <h3 class="a-h3">Thêm để hồ sơ đáng tin hơn <span class="muted">(không bắt buộc)</span></h3>
+        <fieldset class="q q--opt">
+          <legend class="lbl">Bạn đã từng nuôi thú cưng chưa?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="experience" value="Chưa từng"><span>Chưa từng</span></label>
+            <label class="opt"><input type="radio" name="experience" value="Đã từng nuôi"><span>Đã từng nuôi</span></label>
+            <label class="opt"><input type="radio" name="experience" value="Đang nuôi"><span>Đang nuôi</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span class="lbl">Các bé đã / đang nuôi hiện thế nào?</span>
+          <textarea name="pastPets" rows="2" placeholder="VD: Mèo nuôi 6 năm, mất năm 2024 vì tuổi già"></textarea></label>
+        <div class="q q--opt" id="ap-petid-wrap">
+          <span class="lbl">Đính kèm hồ sơ PetID của bé đang nuôi <span class="muted">(bên cho nuôi xem được sổ tiêm)</span></span>
+          <div class="opts" id="ap-petids"></div>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span class="lbl">Link Facebook / Zalo cá nhân</span><input name="social" type="url" inputmode="url" placeholder="https://facebook.com/…"></label>
+        </div>
+        <label class="field"><span class="lbl">Lời nhắn cho bên cho nuôi</span>
+          <textarea name="message" rows="3" placeholder="Vì sao bạn muốn đón bé?"></textarea></label>
+
+        <h3 class="a-h3">Cam kết</h3>
+        <div class="q" data-msg="Cần đồng ý cam kết này để nộp đơn.">
+          <label class="check check--a"><input type="checkbox" name="c1"><span>Tôi cam kết nuôi dưỡng, chăm sóc y tế đầy đủ; không bỏ rơi, không buôn bán, không tự ý cho lại người khác khi chưa trao đổi với bên cho nuôi. <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <!-- Chỉ hiện khi bé chưa triệt sản -->
+        <div class="q" id="ap-neuter" data-msg="Cần đồng ý cam kết này để nộp đơn." hidden>
+          <label class="check check--a"><input type="checkbox" name="c2"><span>Tôi cam kết triệt sản cho bé đúng độ tuổi bác sĩ thú y khuyến nghị. <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <div class="q" data-msg="Cần đồng ý cam kết này để nộp đơn.">
+          <label class="check check--a"><input type="checkbox" name="c3"><span>Tôi đồng ý giữ liên lạc và cập nhật ảnh, tình hình của bé định kỳ trong 3 tháng đầu. <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <div class="q" data-msg="Cần đồng ý để bên cho nuôi xem được đơn của bạn.">
+          <label class="check check--a"><input type="checkbox" name="consent"><span>Tôi đồng ý cho <strong id="ap-poster">bên cho nuôi</strong> xem thông tin trong đơn này để xét duyệt. MyPet không công khai đơn cho người khác. <b class="req">*</b></span></label>
+          <p class="f-err"></p>
+        </div>
+        <p class="hint" id="ap-fee-note"></p>
+        <div class="ap-summary">
+          <h3 class="a-h3">Xem lại đơn</h3>
+          <dl class="info-dl" id="ap-summary"></dl>
+        </div>
+      </fieldset>
+
+      <div class="report__nav">
+        <button type="button" class="btn btn--outline" id="ap-back" hidden>← Quay lại</button>
+        <span class="grow"></span>
+        <button type="button" class="btn btn--primary" id="ap-next">Tiếp tục →</button>
+        <button type="submit" class="btn btn--primary" id="ap-submit" hidden>Gửi đơn</button>
+      </div>
+    </form>
+
+    <!-- Màn hình sau khi gửi -->
+    <section class="panel report-done" id="ap-done" hidden tabindex="-1" aria-labelledby="ap-done-title"></section>
+
+    <!-- Bé đang xin nhận nuôi (dính bên phải khi cuộn) -->
+    <aside class="report-aside" aria-label="Bé bạn đang nộp đơn">
+      <div class="panel preview" id="ap-pet"></div>
+    </aside>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data/data.js"></script>
+<script src="assets/js/core/layout.js"></script>
+<script src="assets/js/data/adopt-data.js"></script>
+<script src="assets/js/pages/adopt.js"></script>
+</body>
+</html>

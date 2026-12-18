@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận nuôi thú cưng – MyPet</title>
+  <meta name="description" content="Những bé chó, mèo và thú cưng khác đang cần chủ mới. Hồ sơ sức khỏe PetID đi theo bé khi chuyển chủ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lost.css">
+  <link rel="stylesheet" href="assets/css/adopt.css">
+</head>
+<body data-page="congdong">
+
+<!-- Header + footer dùng chung: assets/js/core/layout.js tự chèn -->
+<div id="site-header"></div>
+
+<main id="main" class="page-main adopt-page" data-adopt="list">
+  <section class="ahero">
+    <div class="container ahero__inner">
+      <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> › <span>Cộng đồng</span> › <span aria-current="page">Nhận nuôi</span></nav>
+      <div class="ahero__row">
+        <div class="ahero__text">
+          <span class="eyebrow">NHẬN NUÔI</span>
+          <h1>Đón một bé về nhà</h1>
+          <p>Hồ sơ sức khỏe PetID đi theo bé khi chuyển chủ. Mọi chi phí và điều kiện được ghi rõ trên từng tin trước khi bạn nộp đơn.</p>
+        </div>
+        <a class="btn btn--outline" href="#" data-demo="Đăng tin cho nuôi (phía bên cho nuôi) sẽ làm ở giai đoạn sau.">Đăng tin cho nuôi</a>
+      </div>
+      <!-- 5 giai đoạn của quy trình (chi tiết ở trang từng bé) -->
+      <ol class="aflow" aria-label="Quy trình nhận nuôi">
+        <li><span>1</span>Xem tin</li><li><span>2</span>Nộp đơn</li><li><span>3</span>Trao đổi</li><li><span>4</span>Bàn giao + PetID</li><li><span>5</span>Cập nhật 3 tháng</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="container adopt-list">
+    <!-- Bộ lọc: loài + khu vực luôn hiện; "Bộ lọc" mở thêm độ tuổi, giới tính, sức khỏe, tính cách, phí -->
+    <div class="panel lfilter">
+      <div class="lfilter__row">
+        <div class="seg" id="f-species" role="group" aria-label="Loài">
+          <button type="button" class="seg__btn" data-species="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="seg__btn" data-species="cho" aria-pressed="false">Chó</button>
+          <button type="button" class="seg__btn" data-species="meo" aria-pressed="false">Mèo</button>
+          <button type="button" class="seg__btn" data-species="khac" aria-pressed="false">Khác</button>
+        </div>
+        <label class="field field--inline">Khu vực<select id="f-area"><option value="">Tất cả</option><option>Hà Nội</option><option>TP. Hồ Chí Minh</option><option>Đà Nẵng</option></select></label>
+        <button type="button" class="chip chip--outline" id="f-more" aria-expanded="false" aria-controls="f-panel"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg>Bộ lọc<span class="chip__count" id="f-count" hidden></span></button>
+        <span class="grow"></span>
+        <label class="check"><input type="checkbox" id="f-all-status">Hiện cả bé đang điều trị / đã có chủ</label>
+      </div>
+      <div class="afilter-panel" id="f-panel" hidden>
+        <fieldset class="filter-group"><legend class="filter-group__title">Độ tuổi</legend>
+          <label class="check"><input type="checkbox" name="age" value="non">Dưới 1 tuổi</label>
+          <label class="check"><input type="checkbox" name="age" value="lon">1–7 tuổi</label>
+          <label class="check"><input type="checkbox" name="age" value="gia">Trên 7 tuổi</label>
+        </fieldset>
+        <fieldset class="filter-group"><legend class="filter-group__title">Giới tính</legend>
+          <label class="check"><input type="checkbox" name="sex" value="Đực">Đực</label>
+          <label class="check"><input type="checkbox" name="sex" value="Cái">Cái</label>
+        </fieldset>
+        <fieldset class="filter-group"><legend class="filter-group__title">Sức khỏe</legend>
+          <label class="check"><input type="checkbox" name="health" value="vaccinated">Đã tiêm phòng</label>
+          <label class="check"><input type="checkbox" name="health" value="neutered">Đã triệt sản</label>
+          <label class="check"><input type="checkbox" name="health" value="petid">Có hồ sơ PetID</label>
+        </fieldset>
+        <fieldset class="filter-group"><legend class="filter-group__title">Hợp với</legend>
+          <label class="check"><input type="checkbox" name="fit" value="kids">Trẻ nhỏ</label>
+          <label class="check"><input type="checkbox" name="fit" value="dogs">Chó khác</label>
+          <label class="check"><input type="checkbox" name="fit" value="cats">Mèo khác</label>
+        </fieldset>
+        <fieldset class="filter-group"><legend class="filter-group__title">Phí hỗ trợ</legend>
+          <label class="check"><input type="checkbox" name="fee" value="free">Không có phí hỗ trợ</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="a-row">
+      <p class="muted" id="a-count" aria-live="polite"></p>
+      <button type="button" class="a-link" id="f-clear" hidden>Xóa bộ lọc</button>
+      <span class="grow"></span>
+      <!-- Kiểu xem Lưới / Hàng dọc: web nhớ lựa chọn (layoutToggle() trong layout.js) -->
+      <div class="seg seg--view" id="a-view" role="group" aria-label="Kiểu xem">
+        <button type="button" class="seg__btn" data-layout="luoi" aria-pressed="true"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>Lưới</button>
+        <button type="button" class="seg__btn" data-layout="hang" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rows"/></svg>Hàng</button>
+      </div>
+    </div>
+    <div class="agrid" id="a-grid"></div>
+    <p class="hint"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg> <span>Bản demo: các tin trên là tin mẫu để xem thử giao diện. Tin thật chỉ hiện khu vực (phường, tỉnh), địa chỉ chi tiết chỉ chia sẻ khi hai bên đã hẹn bàn giao.</span></p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data/data.js"></script>
+<script src="assets/js/core/layout.js"></script>
+<script src="assets/js/data/adopt-data.js"></script>
+<script src="assets/js/pages/adopt.js"></script>
+</body>
+</html>

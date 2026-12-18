@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận nuôi – MyPet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lost.css">
+  <link rel="stylesheet" href="assets/css/adopt.css">
+</head>
+<body data-page="congdong">
+
+<!-- Header + footer dùng chung: assets/js/core/layout.js tự chèn -->
+<div id="site-header"></div>
+
+<!-- JS (adopt.js, phần 3) đổ nội dung theo ?id=… -->
+<main id="main" class="container page-main adopt-page" data-adopt="detail">
+  <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> › <a href="adopt.html">Nhận nuôi</a> › <span aria-current="page" id="d-crumb">…</span></nav>
+
+  <!-- Không có bé với id này -->
+  <section class="empty-state" id="d-missing" hidden>
+    <strong>Không tìm thấy tin nhận nuôi này</strong>
+    <p class="muted">Tin có thể đã bị gỡ hoặc đường link bị sai.</p>
+    <a class="btn btn--primary btn--sm" href="adopt.html">Xem các bé đang chờ nhận nuôi</a>
+  </section>
+
+  <div class="adetail-wrap" id="d-page" hidden>
+    <!-- 1. Ảnh (trái) + cột phải: hàng tab ở trên · nội dung tab · khối Nộp đơn / Lưu / Chia sẻ cố định ở dưới -->
+    <section class="panel adetail" aria-labelledby="d-title">
+      <h1 class="visually-hidden" id="d-title">Nhận nuôi</h1>
+      <div class="agallery" id="d-gallery"></div>
+      <div class="ainfo">
+        <!-- Hàng tab: đổi chữ trên tab ở đây. Nội dung từng tab do adopt.js (phần 3) điền theo dữ liệu của bé.
+             Phím ← → chuyển tab; Home / End = tab đầu / cuối. -->
+        <div class="atabs" role="tablist" aria-label="Thông tin về bé">
+          <button type="button" role="tab" id="tab-tong-quan" aria-controls="tp-tong-quan" aria-selected="true">Tổng quan</button>
+          <button type="button" role="tab" id="tab-chi-phi" aria-controls="tp-chi-phi" aria-selected="false" tabindex="-1">Chi phí hằng tháng</button>
+          <button type="button" role="tab" id="tab-y-te" aria-controls="tp-y-te" aria-selected="false" tabindex="-1">Y tế</button>
+          <button type="button" role="tab" id="tab-ve-sinh" aria-controls="tp-ve-sinh" aria-selected="false" tabindex="-1">Vệ sinh &amp; sinh hoạt</button>
+          <button type="button" role="tab" id="tab-tinh-cach" aria-controls="tp-tinh-cach" aria-selected="false" tabindex="-1">Sức khỏe &amp; tính cách</button>
+          <button type="button" role="tab" id="tab-cau-chuyen" aria-controls="tp-cau-chuyen" aria-selected="false" tabindex="-1">Câu chuyện</button>
+        </div>
+        <!-- Máy tính: khung vừa 1 màn hình, khối Nộp đơn ghim ở đáy nên không nhảy khi đổi tab; tab dài thì cuộn trong vùng này -->
+        <div class="atab-panels">
+          <div class="atab-panel is-on" role="tabpanel" id="tp-tong-quan" aria-labelledby="tab-tong-quan" tabindex="0"></div>
+          <div class="atab-panel" role="tabpanel" id="tp-chi-phi" aria-labelledby="tab-chi-phi" tabindex="0"></div>
+          <div class="atab-panel" role="tabpanel" id="tp-y-te" aria-labelledby="tab-y-te" tabindex="0"></div>
+          <div class="atab-panel" role="tabpanel" id="tp-ve-sinh" aria-labelledby="tab-ve-sinh" tabindex="0"></div>
+          <div class="atab-panel" role="tabpanel" id="tp-tinh-cach" aria-labelledby="tab-tinh-cach" tabindex="0"></div>
+          <div class="atab-panel" role="tabpanel" id="tp-cau-chuyen" aria-labelledby="tab-cau-chuyen" tabindex="0"></div>
+        </div>
+        <!-- Khối cố định: tab nào cũng hiện -->
+        <div class="adock" id="d-dock"></div>
+      </div>
+    </section>
+
+    <!-- 2. Quy trình nhận nuôi (5 giai đoạn) + hướng dẫn cho người xin -->
+    <section class="panel a-sec" aria-labelledby="h-flow">
+      <h2 id="h-flow">Quy trình nhận nuôi trên MyPet</h2>
+      <ol class="flow">
+        <li><span>1</span><strong>Xem tin &amp; tự cân nhắc</strong><em>Đọc kỹ chi phí, nhu cầu chăm sóc và điều kiện bắt buộc.</em></li>
+        <li><span>2</span><strong>Nộp đơn</strong><em>Điền thông tin chỗ ở, kế hoạch chăm sóc và cam kết.</em></li>
+        <li><span>3</span><strong>Trao đổi &amp; phỏng vấn</strong><em>Bên cho nuôi nhắn tin, gọi video, xem chỗ ở của bạn.</em></li>
+        <li><span>4</span><strong>Bàn giao &amp; nhận PetID</strong><em>Hồ sơ PetID (sổ tiêm, lịch sử khám) chuyển sang tài khoản của bạn.</em></li>
+        <li><span>5</span><strong>Cập nhật sau nhận nuôi</strong><em>Gửi ảnh, tình hình của bé ở mốc 7 ngày, 1 tháng, 3 tháng.</em></li>
+      </ol>
+      <details class="tips">
+        <summary>5 điều nên làm trước khi nộp đơn</summary>
+        <ol>
+          <li><strong>Tự cân nhắc:</strong> đọc kỹ chi phí, nhu cầu vệ sinh / vận động và điều kiện bắt buộc để chắc mình theo được lâu dài.</li>
+          <li><strong>Chuẩn bị minh chứng:</strong> hỏi trước gia đình / chủ trọ; chụp sẵn ảnh góc nuôi, lưới an toàn hoặc hàng rào.</li>
+          <li><strong>Khai trung thực:</strong> kể cả khi bạn ở trọ hay còn là sinh viên. Giấu thông tin dễ bị loại khi trao đổi.</li>
+          <li><strong>Hợp tác khi trao đổi:</strong> trả lời thẳng thắn, gửi thêm ảnh / video nếu được hỏi, thống nhất rõ lịch bàn giao.</li>
+          <li><strong>Giữ liên lạc sau khi đón bé:</strong> cập nhật đúng hẹn trong 3 tháng đầu. Nếu không thể nuôi tiếp, báo lại bên cho nuôi thay vì bỏ rơi hay tự cho người khác.</li>
+        </ol>
+      </details>
+    </section>
+  </div>
+
+  <!-- Điện thoại: nút nộp đơn dính ở đáy màn hình -->
+  <div class="cta-bar" id="d-cta-bar" hidden></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data/data.js"></script>
+<script src="assets/js/core/layout.js"></script>
+<script src="assets/js/data/adopt-data.js"></script>
+<script src="assets/js/pages/adopt.js"></script>
+</body>
+</html>
