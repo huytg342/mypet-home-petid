@@ -98,8 +98,10 @@ function renderDetail() {
 function matrixRow(pet) {
   const assignment = draft.assignments[pet.id];
   return `<tr data-pet-row="${esc(pet.id)}">
-    <td><div class="member-row-pet-toggle"><div class="member-pet"><span class="member-pet__avatar" style="background:${esc(pet.backgroundColor)}">${esc(pet.name.slice(0, 1))}</span><div><strong>${esc(pet.name)}</strong><span>${esc(pet.breed)}</span></div></div>
-      <label class="members-mini-check"><input type="checkbox" data-assigned ${assignment.assigned ? 'checked' : ''}> Được chia sẻ</label></div></td>
+    <td><div class="member-row-pet-toggle">
+      <input type="checkbox" data-assigned aria-label="Chia sẻ hồ sơ ${esc(pet.name)}" ${assignment.assigned ? 'checked' : ''}>
+      <div class="member-pet"><span class="member-pet__avatar" style="background:${esc(pet.backgroundColor)}">${esc(pet.name.slice(0, 1))}</span><div><strong>${esc(pet.name)}</strong><span>${esc(pet.breed)}</span></div></div>
+    </div></td>
     ${['view', 'create', 'update', 'delete'].map((key) =>
       `<td><input type="checkbox" data-permission="${key}" aria-label="${permissionLabel(key)} ${esc(pet.name)}" ${assignment.permissions[key] ? 'checked' : ''} ${assignment.assigned ? '' : 'disabled'}></td>`).join('')}
     <td class="member-row-actions"><button type="button" data-row-all="all">Tất cả</button><button type="button" data-row-all="none">Bỏ hết</button></td>
