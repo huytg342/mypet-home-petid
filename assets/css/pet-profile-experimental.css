@@ -26,7 +26,6 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-pet-item__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .exp-pet-item__top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .exp-pet-item__meta { display: block; margin-top: 2px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.exp-pet-item__owner { display: block; margin-top: 4px; overflow: hidden; color: var(--green-darker); font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .exp-pet-item__id { display: block; margin-top: 5px; overflow: hidden; color: var(--text-2); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .exp-status { padding: 4px 7px; background: var(--mint); color: var(--green-darker); }
 .exp-status--lost { background: var(--orange-bg); color: var(--orange-text); }
@@ -39,7 +38,8 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-detail__name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .exp-detail__petid { display: block; max-width: 520px; margin-top: 8px; overflow: hidden; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .exp-detail__access { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
-.exp-ownership-badge, .exp-sharing-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text-2); font-size: 11px; }
+.exp-ownership-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text-2); font-size: 11px; }
+.exp-ownership-badge .icon { margin: 0; transform: translateY(-.5px); }
 .exp-ownership-badge { border-color: var(--green-line-2); background: var(--mint-soft); color: var(--green-darker); }
 .exp-ownership-badge strong { font-weight: 800; }
 .exp-detail__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
@@ -92,9 +92,9 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-timeline article { position: relative; display: flex; gap: 12px; padding: 9px 0; }
 .exp-timeline article:not(:last-child)::before { content: ""; position: absolute; left: 4px; top: 22px; bottom: -5px; width: 1px; background: var(--line-2); }
 .exp-timeline__dot { position: relative; z-index: 1; flex: none; width: 9px; height: 9px; margin-top: 5px; border: 2px solid var(--green-dark); border-radius: 50%; background: var(--surface); }
-.exp-timeline strong, .exp-timeline span { display: block; }
+.exp-timeline__copy strong, .exp-timeline__copy span { display: block; }
 .exp-timeline strong { color: var(--navy); font-size: 13px; }
-.exp-timeline span { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.exp-timeline__copy span { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .exp-table th, .exp-table td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); text-align: left; }
 .exp-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
@@ -102,19 +102,20 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-contact { display: grid; gap: 0; padding: 5px 18px; }
 .exp-contact article { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
 .exp-contact article:last-child { padding-bottom: 0; border-bottom: 0; }
-.exp-contact__avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tint); color: var(--navy) !important; font-size: 10px !important; font-weight: 800; }
+.exp-contact__avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin: 0 !important; border-radius: 50%; background: var(--tint); color: var(--navy) !important; font-size: 10px !important; font-weight: 800; }
 .exp-contact strong { display: block; }
 .exp-contact span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
 .exp-contact a { display: block; margin-top: 2px; font-size: 12px; }
 .exp-activity { display: grid; padding: 4px 18px; }
 .exp-activity article { display: flex; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
 .exp-activity article:last-child { border-bottom: 0; }
-.exp-activity__type { display: grid; place-items: center; flex: none; width: 46px; height: 38px; border-radius: 10px; background: var(--tint); color: var(--navy); font-size: 9px; font-weight: 800; }
+.exp-activity__type { display: grid; place-items: center; flex: none; width: 46px; height: 38px; margin: 0; border-radius: 10px; background: var(--tint); color: var(--navy); font-size: 9px; font-weight: 800; line-height: 1; }
 .exp-activity__type--health, .exp-activity__type--vaccine { background: var(--mint); color: var(--green-darker); }
 .exp-activity__type--adoption-post { background: var(--orange-bg); color: var(--orange-text); }
-.exp-activity strong, .exp-activity span { display: block; }
+.exp-activity__copy { display: block; min-width: 0; }
+.exp-activity__copy strong, .exp-activity__copy span { display: block; }
 .exp-activity strong { color: var(--navy); font-size: 13px; }
-.exp-activity span { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.exp-activity__copy span { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .exp-empty { display: grid; min-height: 570px; place-items: center; padding: 40px; color: var(--muted); text-align: center; }
 .exp-empty strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 18px; }
 .exp-dialog { width: min(520px, calc(100% - 28px)); padding: 0; border: 0; border-radius: 18px; color: var(--text); box-shadow: var(--shadow-lg); }

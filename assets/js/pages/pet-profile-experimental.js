@@ -176,7 +176,6 @@ class PetMasterList {
               <span class="exp-pet-item__body">
                 <span class="exp-pet-item__top"><strong>${esc(pet.name)}</strong>${this.status(pet)}</span>
                 <span class="exp-pet-item__meta">${esc(PET_SPECIES_LABELS[pet.species])} · ${esc(pet.breed)}</span>
-                <span class="exp-pet-item__owner">${ownerSummary(pet)}</span>
                 <span class="exp-pet-item__id">${esc(pet.petId)}</span>
               </span>
             </button>`).join('') : '<div class="exp-empty"><div><strong>Không có thú cưng phù hợp</strong>Đổi từ khóa hoặc bộ lọc để tìm lại.</div></div>'}
@@ -280,7 +279,7 @@ class PetDetailPanel {
               <div class="exp-section__head"><h3>Nhắc mốc sức khỏe</h3><span>${pet.vaccinations.length} mục</span></div>
               <div class="exp-timeline">
                 ${pet.vaccinations.slice(0, 3).map((item) => `
-                  <article><span class="exp-timeline__dot"></span><div><strong>${esc(item.name)}</strong><span>${formatDate(item.nextDate)} · ${esc(item.clinic)}</span></div></article>`).join('')}
+                  <article><span class="exp-timeline__dot"></span><div class="exp-timeline__copy"><strong>${esc(item.name)}</strong><span>${formatDate(item.nextDate)} · ${esc(item.clinic)}</span></div></article>`).join('')}
               </div>
             </section>
             <section class="exp-section exp-section--form">
@@ -347,7 +346,7 @@ class PetDetailPanel {
                 ${PetDemoData.history(pet.id).map((item) => `
                   <article>
                     <span class="exp-activity__type exp-activity__type--${esc(item.type)}">${historyIcon(item.type)}</span>
-                    <div><strong>${esc(item.title)}</strong><span>${formatDate(item.date)} · ${esc(item.detail)}</span></div>
+                    <div class="exp-activity__copy"><strong>${esc(item.title)}</strong><span>${formatDate(item.date)} · ${esc(item.detail)}</span></div>
                   </article>`).join('')}
               </div>
             </section>
@@ -374,13 +373,6 @@ function formatWeight(value) {
 
 function historyIcon(type) {
   return { adoption: 'NHẬN', petid: 'PETID', health: 'KHÁM', vaccine: 'TIÊM', 'adoption-post': 'TIN', transfer: 'CHỦ' }[type] || 'MỚI';
-}
-
-function ownerSummary(pet) {
-  const sharing = PetDemoData.ownership(pet.id);
-  if (!sharing || !sharing.owner) return 'Chưa có chủ sở hữu';
-  const count = sharing.memberCount;
-  return `Chủ sở hữu: ${sharing.owner.name} · ${count ? `${count} người được chia sẻ` : 'Chưa chia sẻ'}`;
 }
 
 
