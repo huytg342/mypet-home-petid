@@ -101,6 +101,15 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-contact strong { display: block; }
 .exp-contact span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
 .exp-contact a { display: block; margin-top: 2px; font-size: 12px; }
+.exp-activity { display: grid; padding: 4px 18px; }
+.exp-activity article { display: flex; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
+.exp-activity article:last-child { border-bottom: 0; }
+.exp-activity__type { display: grid; place-items: center; flex: none; width: 46px; height: 38px; border-radius: 10px; background: var(--tint); color: var(--navy); font-size: 9px; font-weight: 800; }
+.exp-activity__type--health, .exp-activity__type--vaccine { background: var(--mint); color: var(--green-darker); }
+.exp-activity__type--adoption-post { background: var(--orange-bg); color: var(--orange-text); }
+.exp-activity strong, .exp-activity span { display: block; }
+.exp-activity strong { color: var(--navy); font-size: 13px; }
+.exp-activity span { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .exp-empty { display: grid; min-height: 570px; place-items: center; padding: 40px; color: var(--muted); text-align: center; }
 .exp-empty strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 18px; }
 .exp-dialog { width: min(520px, calc(100% - 28px)); padding: 0; border: 0; border-radius: 18px; color: var(--text); box-shadow: var(--shadow-lg); }

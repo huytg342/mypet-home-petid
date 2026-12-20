@@ -4,6 +4,7 @@ const progress = [...document.querySelectorAll('.pet-process__steps span')];
 let currentStep = 0;
 let selectedPet = null;
 let requestCode = '';
+const knownAccounts = new Set(['0912345678', '0987654321']);
 
 const pets = PetDemoData.all().filter((pet) => pet.status === 'active');
 document.querySelector('#transfer-pets').innerHTML = pets.map((pet) => `
@@ -17,6 +18,17 @@ const initialPet = new URLSearchParams(location.search).get('pet');
 const initialChoice = form.querySelector(`input[name="petId"][value="${CSS.escape(initialPet || '')}"]`) || form.querySelector('input[name="petId"]');
 if (initialChoice) initialChoice.checked = true;
 form.handoverDate.value = new Date().toISOString().slice(0, 10);
+form.addEventListener('change', (event) => {
+  if (event.target.name === 'receiverAccount') paintReceiverMode();
+});
+
+function paintReceiverMode() {
+  const isNew = form.receiverAccount.value === 'new';
+  document.querySelector('#receiver-account-note strong').textContent = isNew ? 'Chưa có MyPet' : 'Đã có MyPet';
+  document.querySelector('#receiver-account-note span').textContent = isNew
+    ? 'Sau khi gửi, MyPet tạo lời mời. Chủ mới đăng ký bằng số điện thoại đã khai báo và xác nhận bàn giao trong tài khoản.'
+    : 'Hệ thống sẽ đối chiếu số điện thoại hoặc email. Nếu chưa tìm thấy tài khoản, yêu cầu sẽ tự chuyển sang lời mời.';
+}
 
 function showStep(index) {
   currentStep = Math.max(0, Math.min(steps.length - 1, index));
@@ -41,15 +53,25 @@ function validateStep() {
   }
   const invalid = [...steps[currentStep].querySelectorAll('[required]')].find((field) => !field.checkValidity());
   if (invalid) { invalid.reportValidity(); return false; }
+  if (currentStep === 1) {
+    const phone = form.receiverPhone.value.replace(/[\s.-]/g, '');
+    const accountMode = form.receiverAccount.value;
+    if (accountMode === 'existing' && !knownAccounts.has(phone)) {
+      form.receiverAccount.value = 'new';
+      paintReceiverMode();
+      showToast('Chưa tìm thấy tài khoản demo. Yêu cầu sẽ dùng luồng mời tạo tài khoản.');
+    }
+    document.querySelector('#transfer-contact-error').textContent = '';
+  }
   return true;
 }
 
 function renderReview() {
-  const type = form.transferType.value === 'gift' ? 'Tặng / bàn giao' : 'Chuyển nhượng';
+  const receiverMode = form.receiverAccount.value === 'new' ? 'Lời mời tạo MyPet' : 'Liên kết tài khoản MyPet';
   const items = [
     ['Thú cưng', `${selectedPet.name} · ${PET_SPECIES_LABELS[selectedPet.species]} · ${selectedPet.breed}`],
     ['PetID', selectedPet.petId],
-    ['Hình thức', type],
+    ['Cách nhận hồ sơ', receiverMode],
     ['Chủ mới', form.receiverName.value.trim()],
     ['Số điện thoại', form.receiverPhone.value.trim()],
     ['Email', form.receiverEmail.value.trim() || 'Không cung cấp'],
@@ -73,8 +95,29 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!validateStep()) return;
   requestCode = `TR-${Date.now().toString(16).slice(-8).toUpperCase()}`;
+  const request = {
+    id: requestCode,
+    petId: selectedPet.id,
+    receiverName: form.receiverName.value.trim(),
+    receiverPhone: form.receiverPhone.value.replace(/[\s.-]/g, ''),
+    receiverEmail: form.receiverEmail.value.trim(),
+    accountMode: form.receiverAccount.value,
+    handoverDate: form.handoverDate.value,
+    note: form.note.value.trim(),
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+  try {
+    const existing = JSON.parse(localStorage.getItem('mypet_transfer_requests') || '[]');
+    if (!Array.isArray(existing)) throw new TypeError('Dữ liệu yêu cầu chuyển chủ không hợp lệ.');
+    localStorage.setItem('mypet_transfer_requests', JSON.stringify([request, ...existing]));
+  } catch (error) {
+    showToast('Trình duyệt không thể lưu yêu cầu chuyển chủ. Hãy bật lưu trữ rồi thử lại.');
+    return;
+  }
   document.querySelector('#transfer-success-text').textContent =
     `${selectedPet.name} sẽ chuyển cho ${form.receiverName.value.trim()} sau khi họ xác nhận yêu cầu ${requestCode}.`;
+  document.querySelector('#transfer-invite-note').hidden = form.receiverAccount.value !== 'new';
   form.closest('.pet-transfer-layout').hidden = true;
   const success = document.querySelector('#transfer-success');
   success.hidden = false;
@@ -92,3 +135,4 @@ document.querySelector('#transfer-copy').addEventListener('click', async () => {
 });
 
 showStep(0);
+paintReceiverMode();

@@ -36,6 +36,13 @@
         <div id="vb-clinic"></div>
         <div class="field" role="group" aria-labelledby="vb-svc-label" aria-describedby="err-services">
           <span id="vb-svc-label">Dịch vụ cần khám <span class="muted">(chọn được nhiều)</span></span>
+          <div class="svc-compare">
+            <div class="svc-compare__head">
+              <div><strong>So sánh nhanh</strong><span>Quyền lợi, đối tượng, chi phí và thời gian</span></div>
+              <span class="svc-compare__legend">Giá hiển thị là khoảng dự kiến</span>
+            </div>
+            <div class="svc-compare__grid" id="vb-service-compare"></div>
+          </div>
           <!-- Tích dịch vụ nào thì chi tiết (giá, thời gian, chuẩn bị, quy trình) mở ngay dưới dịch vụ đó -->
           <div class="svc-list" id="vb-services"></div>
           <p class="f-err" id="err-services" aria-live="polite"></p>
@@ -161,6 +168,7 @@
 <script src="assets/js/data/data.js"></script>
 <script src="assets/js/core/layout.js"></script>
 <script src="assets/js/core/clinic.js"></script>
+<script src="assets/js/data/pet-data.js"></script>
 <script src="assets/js/pages/vets.js"></script>
 </body>
 </html>

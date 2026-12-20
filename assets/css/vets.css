@@ -149,6 +149,23 @@ body.no-scroll { overflow: hidden; }
 .svc:has(input:checked) { background: var(--mint-soft); }
 .svc__row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; color: var(--navy); font-size: calc(14px * var(--fs)); font-weight: 700; cursor: pointer; }
 .svc__row input { width: 18px; height: 18px; accent-color: var(--green-dark); flex: none; }
+.svc-compare { display: grid; gap: 12px; padding: 14px; border-radius: 16px; background: var(--bg); }
+.svc-compare__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.svc-compare__head strong, .svc-compare__head span { display: block; }
+.svc-compare__head span { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.svc-compare__legend { white-space: nowrap; }
+.svc-compare__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.svc-compare-card { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.svc-compare-card__top strong, .svc-compare-card__top small { display: block; }
+.svc-compare-card__top small { margin-top: 5px; color: var(--text-2); font-size: 12px; line-height: 1.45; }
+.svc-compare-card dl { display: grid; gap: 8px; margin: 13px 0; }
+.svc-compare-card dl div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+.svc-compare-card dt { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.svc-compare-card dd { margin: 0; color: var(--text); font-size: 12px; line-height: 1.45; }
+.svc-compare-card__pick { width: 100%; min-height: 38px; margin-top: auto; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--navy); font-weight: 700; cursor: pointer; }
+.svc-compare-card__pick.is-selected { border-color: var(--green-dark); background: var(--mint); color: var(--green-darker); }
+.svc__description, .svc__fit, .svc__extras { font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.svc__includes { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
 .svc__detail {
   display: flex; flex-direction: column; gap: 8px; margin: 0 16px 16px 44px; padding: 14px 16px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
@@ -250,6 +267,9 @@ body.no-scroll { overflow: hidden; }
   .vgrid { grid-template-columns: 1fr; }
   .vfacts { grid-template-columns: 1fr; }
   .svc__detail { margin-left: 16px; }                     /* điện thoại: khung chi tiết dùng hết bề ngang */
+  .svc-compare__head { align-items: flex-start; flex-direction: column; }
+  .svc-compare__legend { white-space: normal; }
+  .svc-compare__grid { grid-template-columns: 1fr; }
   .vb-est__list { grid-template-columns: 1fr; gap: 2px; }  /* tên dịch vụ trên, giá dưới */
   .vb-est__list dd { text-align: left; margin-bottom: 6px; }
   .vhead__body { padding: 18px; }

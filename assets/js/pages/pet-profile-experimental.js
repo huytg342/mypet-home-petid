@@ -231,6 +231,7 @@ class PetDetailPanel {
             <button type="button" class="exp-button exp-button--primary" data-action="edit">Chỉnh sửa nhanh</button>
             <button type="button" class="exp-button ${pet.lost ? '' : 'exp-button--danger'}" data-action="toggle-lost">${pet.lost ? 'Đã tìm thấy' : 'Báo mất'}</button>
             <a class="exp-button exp-button--link" href="pet-transfer.html?pet=${encodeURIComponent(pet.id)}">Chuyển chủ / tặng</a>
+            <a class="exp-button exp-button--link" href="adopt-post.html?pet=${encodeURIComponent(pet.id)}">Đăng tin nhận nuôi</a>
           </div>
         </header>
         <nav class="exp-tabs" role="tablist" aria-label="Nhóm thông tin thú cưng">
@@ -332,6 +333,18 @@ class PetDetailPanel {
               </form>
             </section>
           </div>
+          <div class="exp-tab-panel" id="exp-tab-history" role="tabpanel" data-tab-panel="history" ${this.activeTab === 'history' ? '' : 'hidden'}>
+            <section class="exp-section">
+              <div class="exp-section__head"><h3>Lịch sử hồ sơ</h3><span>Theo thứ tự mới nhất</span></div>
+              <div class="exp-activity">
+                ${PetDemoData.history(pet.id).map((item) => `
+                  <article>
+                    <span class="exp-activity__type exp-activity__type--${esc(item.type)}">${historyIcon(item.type)}</span>
+                    <div><strong>${esc(item.title)}</strong><span>${formatDate(item.date)} · ${esc(item.detail)}</span></div>
+                  </article>`).join('')}
+              </div>
+            </section>
+          </div>
         </div>
       </section>`;
   }
@@ -352,12 +365,16 @@ function formatWeight(value) {
   return value === null ? 'Chưa cập nhật' : `${String(value).replace('.', ',')} kg`;
 }
 
+function historyIcon(type) {
+  return { adoption: 'NHẬN', petid: 'PETID', health: 'KHÁM', vaccine: 'TIÊM', 'adoption-post': 'TIN', transfer: 'CHỦ' }[type] || 'MỚI';
+}
+
 class PetManagementApp extends HTMLElement {
   connectedCallback() {
     this.pets = PetDemoData.all().map((pet) => JSON.parse(JSON.stringify(pet)));
     this.selectedId = new URLSearchParams(location.search).get('pet') || this.pets[0]?.id || null;
     this.detail = new PetDetailPanel();
-    this.detail.tabs = [['overview', 'Tổng quan'], ['health', 'Sức khỏe & tiêm phòng'], ['identity', 'Hồ sơ & định danh']];
+    this.detail.tabs = [['overview', 'Tổng quan'], ['health', 'Sức khỏe & tiêm phòng'], ['identity', 'Hồ sơ & định danh'], ['history', 'Lịch sử hồ sơ']];
     this.detail.activeTab = 'overview';
     this.master = new PetMasterList((id) => {
       if (id) this.selectedId = id;

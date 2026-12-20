@@ -144,6 +144,47 @@ const ADOPT_PETS = [
   }
 ];
 
+try {
+  const localPosts = JSON.parse(localStorage.getItem('mypet_adopt_posts') || '[]');
+  if (!Array.isArray(localPosts)) throw new TypeError('Dữ liệu tin nhận nuôi không hợp lệ.');
+  localPosts.filter((post) => post.status === 'active').forEach((post) => {
+    const pet = PetDemoData.findById(post.petId);
+    if (!pet) return;
+    ADOPT_PETS.unshift({
+      id: post.id,
+      name: pet.name,
+      species: { dog: 'cho', cat: 'meo' }[pet.species] || 'khac',
+      kind: pet.breed,
+      sex: PET_SEX_LABELS[pet.sex],
+      age: petAgeAt(pet.birthDate),
+      ageMonths: Math.max(1, Math.floor((Date.now() - new Date(`${pet.birthDate}T00:00:00`).getTime()) / 2629800000)),
+      weight: `${String(pet.weightKg).replace('.', ',')} kg`,
+      status: 'san-sang',
+      province: post.province,
+      ward: post.ward,
+      bg: pet.backgroundColor,
+      poster: 'caNhan1',
+      applicants: 0,
+      vaccinated: pet.vaccinations.some((item) => item.verified),
+      neutered: false,
+      petid: true,
+      medical: pet.vaccinations.map((item) => `${item.name} · ${item.date}`),
+      monthly: [['Chăm sóc cơ bản', 'Tùy nhu cầu']],
+      monthlyTotal: 'Xem tại hồ sơ',
+      fee: post.fee || 0,
+      feeNote: post.fee ? 'Phí hỗ trợ do bên cho nuôi ghi' : '',
+      care: { shed: 2, groom: 'Theo hướng dẫn hồ sơ', toilet: 'Trao đổi khi liên hệ', move: 'Trao đổi khi liên hệ' },
+      temper: { note: pet.health.condition, kids: 'chua-ro', cats: 'chua-ro', dogs: 'chua-ro', diet: pet.health.allergies },
+      reqs: ['dongY'],
+      story: post.story,
+      adoptionPostRequirements: post.requirements,
+      localDemo: true
+    });
+  });
+} catch (error) {
+  console.warn('[MyPet] Không thể tải tin nhận nuôi demo.', error);
+}
+
 // Thú cưng của người đang đăng nhập (để đính kèm PetID vào đơn). BACKEND: lấy từ tài khoản.
 const ADOPT_MY_PETS = [
   { id: 'milo', name: 'Milo', info: 'Chó · Golden Retriever · 2 tuổi 3 tháng', petid: true },

@@ -176,6 +176,64 @@ function petToProfile(pet) {
   };
 }
 
+function petHistory(pet) {
+  const history = [
+    {
+      id: `${pet.id}-adopted`,
+      type: 'adoption',
+      date: pet.adoptionDate,
+      title: 'Nhận nuôi',
+      detail: `${pet.name} được bàn giao cho chủ hiện tại.`
+    },
+    {
+      id: `${pet.id}-created`,
+      type: 'petid',
+      date: pet.createdAt.slice(0, 10),
+      title: 'Tạo hồ sơ PetID',
+      detail: `Kích hoạt mã ${pet.petId}.`
+    },
+    {
+      id: `${pet.id}-health`,
+      type: 'health',
+      date: pet.health.updatedAt,
+      title: 'Cập nhật sức khỏe',
+      detail: `${pet.health.condition} · ${pet.health.medication}`
+    },
+    ...pet.vaccinations.map((item, index) => ({
+      id: `${pet.id}-vaccine-${index}`,
+      type: 'vaccine',
+      date: item.date,
+      title: item.name,
+      detail: `${item.clinic} · ${item.verified ? 'Đã xác nhận' : 'Tự khai báo'}`
+    }))
+  ];
+  try {
+    const adoptionPosts = JSON.parse(localStorage.getItem('mypet_adopt_posts') || '[]');
+    adoptionPosts.filter((post) => post.petId === pet.id).forEach((post) => {
+      history.push({
+        id: post.id,
+        type: 'adoption-post',
+        date: post.createdAt.slice(0, 10),
+        title: 'Đăng tin cho nhận nuôi',
+        detail: post.status === 'active' ? 'Tin đang hiển thị trong phiên demo.' : 'Tin đã đóng.'
+      });
+    });
+    const transferRequests = JSON.parse(localStorage.getItem('mypet_transfer_requests') || '[]');
+    transferRequests.filter((request) => request.petId === pet.id).forEach((request) => {
+      history.push({
+        id: request.id,
+        type: 'transfer',
+        date: request.createdAt.slice(0, 10),
+        title: 'Yêu cầu chuyển chủ',
+        detail: `Chờ ${request.receiverName} xác nhận · ${request.status === 'pending' ? 'Đang chờ' : 'Hoàn tất'}`
+      });
+    });
+  } catch (error) {
+    console.warn('[MyPet] Không thể đọc lịch sử hồ sơ demo.', error);
+  }
+  return history.sort((a, b) => b.date.localeCompare(a.date));
+}
+
 const PetDemoData = (() => {
   const petIdPattern = /^MP-[0-9A-F]{32}$/;
   const microchipPattern = /^[0-9]{15}$/;
@@ -193,6 +251,10 @@ const PetDemoData = (() => {
       return PET_DEMO_DATA.find((pet) =>
         pet.status === 'active' && (pet.petId === normalized || pet.microchipNumber === normalized)) || null;
     },
-    toProfileList: () => PET_DEMO_DATA.map(petToProfile)
+    toProfileList: () => PET_DEMO_DATA.map(petToProfile),
+    history: (id) => {
+      const pet = PET_DEMO_DATA.find((item) => item.id === id);
+      return pet ? petHistory(pet) : [];
+    }
   };
 })();

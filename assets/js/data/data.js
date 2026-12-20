@@ -180,26 +180,50 @@ const FILTER_OPTIONS = {
 const SERVICE_GUIDE = {
   'kham-tong-quat': {
     time: '~30 phút',
+    description: 'Đánh giá sức khỏe toàn diện, phát hiện sớm bất thường và nhận tư vấn chăm sóc cá nhân.',
+    forWhom: 'Mọi độ tuổi, kiểm tra định kỳ hoặc khi chưa rõ triệu chứng.',
+    includes: ['Khám thể lực', 'Tư vấn dinh dưỡng', 'Hướng dẫn phòng bệnh'],
+    extras: 'Thuốc, xét nghiệm và tái khám tính riêng.',
+    reference: [100000, 180000],
     prep: 'Mang sổ tiêm hoặc sổ khám cũ, thuốc bé đang dùng (nếu có).',
     steps: ['Cân, đo nhiệt độ', 'Bác sĩ hỏi tình trạng, thói quen ăn uống, bệnh sử', 'Khám tai, mắt, răng, da lông, nghe tim phổi', 'Tư vấn, kê đơn nếu cần (thuốc tính riêng)']
   },
   'tiem-phong': {
     time: '~20 phút', unit: 'mũi',
+    description: 'Tư vấn lịch vaccine phù hợp, kiểm tra sức khỏe trước tiêm và theo dõi phản ứng.',
+    forWhom: 'Chó mèo đủ tuổi và sức khỏe ổn định; không áp dụng khi bé đang sốt hoặc bỏ ăn.',
+    includes: ['Khám nhanh trước tiêm', 'Tiêm vaccine', 'Ghi sổ và hẹn mũi tiếp theo'],
+    extras: 'Vaccine đặc biệt, xét nghiệm kháng thể tính riêng.',
+    reference: [150000, 400000],
     prep: 'Mang sổ tiêm. Bé cần khỏe; nếu bé đang ốm, bỏ ăn hoặc sốt, hãy báo cơ sở để dời lịch.',
     steps: ['Khám nhanh, đo nhiệt độ để chắc bé đủ khỏe', 'Bác sĩ tư vấn loại vaccine hợp với tuổi và lịch tiêm', 'Tiêm và ghi vào sổ tiêm', 'Ở lại theo dõi một lúc, cơ sở hẹn lịch mũi tiếp theo']
   },
   'phau-thuat': {
     time: 'Tùy ca', afterExam: true,
+    description: 'Khám và lập kế hoạch phẫu thuật phù hợp với tình trạng của từng bé.',
+    forWhom: 'Bé có chỉ định triệt sản, xử lý chấn thương hoặc can thiệp ngoại khoa.',
+    includes: ['Khám chỉ định', 'Tư vấn quy trình', 'Hướng dẫn chuẩn bị'],
+    extras: 'Xét nghiệm tiền mê, gây mê, thuốc và lưu trú phụ thuộc ca bệnh.',
     prep: 'Bác sĩ khám và xét nghiệm trước mổ. Cơ sở sẽ dặn thời gian cho bé nhịn ăn, uống.',
     steps: ['Khám, xét nghiệm trước mổ', 'Báo giá, ký cam kết phẫu thuật', 'Gây mê, phẫu thuật', 'Theo dõi hồi tỉnh, hướng dẫn chăm sóc, hẹn tái khám']
   },
   'xet-nghiem': {
     time: '~30–60 phút',
+    description: 'Kiểm tra nguyên nhân bệnh hoặc hỗ trợ bác sĩ theo dõi điều trị bằng mẫu sinh học và hình ảnh.',
+    forWhom: 'Bé có triệu chứng, cần khám tiền phẫu hoặc kiểm tra sức khỏe chuyên sâu.',
+    includes: ['Chỉ định xét nghiệm', 'Lấy mẫu hoặc siêu âm', 'Bác sĩ đọc kết quả'],
+    extras: 'Xét nghiệm chuyên sâu, gửi mẫu ngoài hoặc tái khám có thể tính riêng.',
+    reference: [200000, 700000],
     prep: 'Hỏi cơ sở trước xem bé có cần nhịn ăn không (một số xét nghiệm máu, siêu âm bụng cần).',
     steps: ['Bác sĩ khám, chỉ định loại xét nghiệm cần làm', 'Lấy mẫu máu / nước tiểu hoặc siêu âm', 'Chờ kết quả (có loại phải hẹn hôm sau)', 'Bác sĩ đọc kết quả, tư vấn hướng điều trị']
   },
   'spa': {
     time: '~1–2 tiếng',
+    description: 'Chăm sóc vệ sinh và tạo kiểu dựa trên giống, độ dài lông và tình trạng da.',
+    forWhom: 'Bé khỏe, không có vết thương hở hoặc bệnh ngoài da nặng.',
+    includes: ['Tắm, sấy, chải', 'Cắt móng, vệ sinh tai', 'Cắt tỉa cơ bản'],
+    extras: 'Gỡ rối lông, thuốc trị da, tạo kiểu phức tạp tính theo tình trạng.',
+    reference: [150000, 450000],
     prep: 'Báo trước nếu bé sợ nước, hay cắn, hoặc đang có bệnh ngoài da.',
     steps: ['Kiểm tra da lông trước khi làm', 'Tắm, sấy, chải lông', 'Cắt tỉa lông, cắt móng, vệ sinh tai', 'Báo lại tình trạng da lông cho bạn']
   }

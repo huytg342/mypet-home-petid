@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng tin cho nhận nuôi – MyPet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pet-process.css">
+</head>
+<body data-page="congdong">
+  <div id="site-header"></div>
+  <main id="main" class="page-main pet-process">
+    <nav class="container breadcrumb" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a> › <a href="adopt.html">Nhận nuôi</a> › <span aria-current="page">Đăng tin cho nuôi</span>
+    </nav>
+    <section class="container pet-process__hero">
+      <div><span class="eyebrow">TÌM MỘT NGÔI NHÀ MỚI</span><h1>Đăng tin cho nhận nuôi</h1><p>Đính kèm hồ sơ PetID để người xin nhận thấy rõ tình trạng sức khỏe, lịch tiêm và yêu cầu chăm sóc.</p></div>
+    </section>
+    <div class="container pet-transfer-layout">
+      <form class="panel pet-process__form" id="adopt-post-form" novalidate>
+        <h2>Thông tin tin đăng</h2>
+        <label class="field">Thú cưng<select name="petId" id="adopt-post-pet" required></select></label>
+        <div id="adopt-post-summary" class="post-pet-summary"></div>
+        <div class="form-grid">
+          <label class="field">Tỉnh / thành phố<select name="province"><option>Hà Nội</option><option>TP. Hồ Chí Minh</option><option>Đà Nẵng</option><option>Tỉnh / thành khác</option></select></label>
+          <label class="field">Khu vực gần đúng<input name="ward" required placeholder="VD: Phường Cầu Giấy"></label>
+          <label class="field">Phí hỗ trợ (đồng)<input name="fee" type="number" min="0" step="10000" value="0"></label>
+          <label class="field">Ngày muốn bàn giao<input name="handoverDate" type="date"></label>
+        </div>
+        <label class="field">Câu chuyện của bé<textarea name="story" rows="4" maxlength="800" required placeholder="Lý do tìm nhà mới, tính cách và điều bé cần"></textarea><span class="muted">Tối đa 800 ký tự.</span></label>
+        <label class="field">Điều kiện nhận nuôi<textarea name="requirements" rows="3" placeholder="VD: nhà có lưới an toàn, có người ở nhà phần lớn thời gian"></textarea></label>
+        <label class="check"><input name="ownerConsent" type="checkbox" required> Tôi xác nhận thông tin đúng và sẵn sàng trao đổi với người xin nhận trước khi bàn giao.</label>
+        <div class="pet-process__actions"><button type="submit" class="btn btn--primary">Đăng tin mẫu</button></div>
+      </form>
+      <aside class="panel pet-process__aside">
+        <span class="eyebrow">TRƯỚC KHI ĐĂNG</span><h2>Hồ sơ giúp người nhận tin tưởng hơn</h2>
+        <ul class="process-list"><li>Chọn bé đã có PetID và lịch sức khỏe rõ.</li><li>Ghi phí hỗ trợ và điều kiện minh bạch.</li><li>Không công khai địa chỉ nhà hoặc số điện thoại trong tin.</li><li>MyPet dùng tin nhắn nội bộ để hai bên trao đổi.</li></ul>
+      </aside>
+    </div>
+    <section class="container panel transfer-success" id="adopt-post-success" hidden aria-live="polite">
+      <div class="success-mark">✓</div><span class="eyebrow">TIN ĐÃ ĐĂNG</span><h2>Hồ sơ nhận nuôi đã được lưu</h2>
+      <p id="adopt-post-success-text"></p>
+      <div class="btn-row"><a class="btn btn--primary" href="pet-profile-experimental.html">Về hồ sơ thú cưng</a><a class="btn btn--outline" href="adopt.html">Xem trang nhận nuôi</a></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data/data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/data/pet-data.js"></script>
+  <script src="assets/js/pages/adopt-post.js"></script>
+</body>
+</html>

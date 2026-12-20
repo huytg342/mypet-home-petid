@@ -21,13 +21,18 @@
 .pet-choice strong { display: block; }
 .pet-choice span { display: block; color: var(--muted); font-size: 12px; }
 .pet-choice code { display: block; margin-top: 10px; overflow: hidden; color: var(--text-2); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.pet-kind-group { margin-top: 10px; padding: 0; border: 0; }
-.pet-kind-group legend { margin-bottom: 10px; font-weight: 700; }
-.pet-kind-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pet-kind-options label { display: grid; gap: 3px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
-.pet-kind-options label:has(input:checked) { border-color: var(--green-dark); background: var(--mint); }
-.pet-kind-options input { accent-color: var(--green-dark); }
-.pet-kind-options span { color: var(--muted); font-size: 12px; }
+.receiver-account { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.receiver-account__options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.receiver-account__options label { display: grid; grid-template-columns: 18px 1fr; gap: 4px 9px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; }
+.receiver-account__options label:has(input:checked) { border-color: var(--green-dark); box-shadow: inset 0 0 0 1px var(--green-dark); }
+.receiver-account__options input { grid-row: 1 / 3; accent-color: var(--green-dark); }
+.receiver-account__options span { font-weight: 700; }
+.receiver-account__options small { color: var(--muted); line-height: 1.45; }
+.transfer-flow-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.transfer-flow-list li { padding-left: 3px; }
+.transfer-flow-list b, .transfer-flow-list span { display: block; }
+.transfer-flow-list span { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.transfer-invite-note { margin-top: 18px; text-align: left; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pet-process__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .pet-process__actions #transfer-back { margin-right: auto; }
@@ -45,6 +50,13 @@
 .transfer-success p { max-width: 560px; margin: 10px auto 20px; color: var(--text-2); }
 .transfer-success .btn-row { justify-content: center; }
 .success-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%; background: var(--mint); color: var(--green-dark); font-size: 28px; font-weight: 800; }
+.post-pet-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(230px, auto); align-items: center; gap: 13px; padding: 16px; border: 1px solid var(--green-line-2); border-radius: 14px; background: var(--mint-soft); }
+.post-pet-summary strong, .post-pet-summary span, .post-pet-summary code { display: block; }
+.post-pet-summary > div > span { margin-top: 3px; color: var(--text-2); font-size: 13px; }
+.post-pet-summary code { margin-top: 7px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.post-pet-summary dl { display: flex; gap: 20px; margin: 0; }
+.post-pet-summary dt { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.post-pet-summary dd { margin: 4px 0 0; color: var(--navy); font-weight: 600; }
 .declaration-hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .declaration-location { display: flex; align-items: flex-end; gap: 10px; flex: none; }
 .declaration-location select { min-width: 180px; }
@@ -75,7 +87,9 @@
   .pet-process__form, .guide-card, .checklist-card { padding: 20px; }
   .pet-process__steps { width: 100%; justify-content: space-between; }
   .pet-process__steps b { display: none; }
-  .pet-choice-grid, .pet-kind-options, .form-grid { grid-template-columns: 1fr; }
+  .pet-choice-grid, .receiver-account__options, .form-grid { grid-template-columns: 1fr; }
+  .post-pet-summary { grid-template-columns: 48px minmax(0, 1fr); }
+  .post-pet-summary dl { grid-column: 1 / -1; flex-wrap: wrap; }
   .declaration-location { align-items: stretch; flex-direction: column; width: 100%; }
   .declaration-location select, .declaration-location .btn { width: 100%; }
   .guide-card details { margin-left: 0; }
