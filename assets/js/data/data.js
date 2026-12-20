@@ -67,8 +67,9 @@ const MEGA_MENUS = {
    Cơ sở 1–4: tên, địa chỉ, số điện thoại lấy từ trang chủ mypet.com.vn.
      Trường nào không ghi (null) là dữ liệu CHƯA CÓ — cần MyPet bổ sung và xác minh.
      Giao diện hiện [placeholder] và không coi là "có" khi lọc.
-   Cơ sở 5–6 (sample: true): DỮ LIỆU MẪU để xem trước giờ mở cửa, nhãn Cấp cứu 24/7,
-     bảng dịch vụ… Trên giao diện có nhãn "Dữ liệu mẫu". XÓA khi có dữ liệu thật.
+   Cơ sở 5–9 (sample: true): thông tin công khai dùng cho demo, tổng hợp từ
+     petnhaminh.vn/phong-kham-thu-y. Trên giao diện có nhãn "Dữ liệu mẫu";
+     cần đối chiếu lại với cơ sở trước khi dùng trong sản phẩm thật.
 
    id            số trên link: vet-detail.html?id=1
    type          'benh-vien' | 'phong-kham' (tên hiển thị ở FILTER_OPTIONS.types)
@@ -86,7 +87,7 @@ const MEGA_MENUS = {
 const CLINIC_EMPTY = {
   type: null, phone: null, services: [], species: null, rating: null, reviewCount: null, distanceKm: null,
   hours: null, emergency247: null, inpatient: null, verified: null, intro: null, doctors: null, equipment: null,
-  serviceGroups: null, emergencyNote: null, website: null, social: null, prices: null, sample: false, x: null, y: null
+  serviceGroups: null, emergencyNote: null, website: null, social: null, sourceUrl: null, prices: null, sample: false, x: null, y: null
 };
 
 const CLINICS = [
@@ -100,39 +101,58 @@ const CLINICS = [
   { id: 4, name: 'Bệnh viện thú y PetHealth Mỹ Đình', type: 'benh-vien', province: 'Hà Nội', district: 'Từ Liêm',
     address: '87 ngõ 59 Dương Khuê, Từ Liêm, Hà Nội', phone: '0936005882', services: ['Khám tổng quát'], x: 24, y: 52 },
 
-  // ----- DỮ LIỆU MẪU (xóa khi có dữ liệu thật) -----
-  { id: 5, sample: true, name: '[Phòng khám thú y mẫu A]', type: 'phong-kham', province: 'Hà Nội', district: 'Đống Đa',
-    address: '[Số nhà, tên đường], Đống Đa, Hà Nội',
-    services: ['Khám tổng quát', 'Tiêm phòng', 'Xét nghiệm & Siêu âm'], species: ['Chó', 'Mèo'],
-    hours: ['08:00-20:00', '08:00-20:00', '08:00-20:00', '08:00-20:00', '08:00-20:00', '08:00-20:00', '08:00-12:00'],
-    emergency247: true, inpatient: false, verified: true,
-    intro: '[Giới thiệu ngắn do cơ sở cung cấp: năm thành lập, thế mạnh, cam kết với khách hàng.]',
-    doctors: ['[BS. Họ tên] · Nội khoa', '[BS. Họ tên] · Ngoại khoa'],
-    equipment: ['Máy siêu âm', 'Máy xét nghiệm máu', 'Phòng cách ly'],
+  // ----- DỮ LIỆU DEMO TỔNG HỢP TỪ PETNHAMINH.VN -----
+  { id: 5, sample: true, name: 'Bệnh Viện Thú Y PetHealth Hai Bà Trưng', type: 'benh-vien', province: 'Hà Nội', district: 'Hai Bà Trưng',
+    address: '255A Đường Trần Khát Chân, Bạch Mai, Hà Nội',
+    services: ['Khám tổng quát', 'Spa & Làm đẹp'], species: ['Chó', 'Mèo'], rating: 5, reviewCount: 644,
+    hours: Array(7).fill('00:00-24:00'), emergency247: true, inpatient: true,
+    intro: 'Cơ sở thú y phục vụ khám và điều trị bệnh cho chó mèo, đồng thời cung cấp dịch vụ lưu trú và spa.',
     serviceGroups: [
-      { group: 'Khám & điều trị', items: ['Khám tổng quát', 'Khám da liễu', 'Cấp cứu 24/7'] },
-      { group: 'Phòng bệnh', items: ['Tiêm phòng', 'Tẩy giun, phòng ve rận'] },
-      { group: 'Chẩn đoán', items: ['Xét nghiệm máu', 'Siêu âm'] }
+      { group: 'Khám & điều trị', items: ['Khám bệnh', 'Điều trị'] },
+      { group: 'Chăm sóc', items: ['Spa-grooming', 'Lưu trú'] }
     ],
-    emergencyNote: 'Ngoài giờ mở cửa vẫn nhận ca cấp cứu. Gọi trước để bác sĩ trực chuẩn bị.',
-    prices: { 'kham-tong-quat': [100000, 150000], 'tiem-phong': [150000, 350000], 'xet-nghiem': [200000, 600000] },   // GIÁ MẪU
-    x: 52, y: 56 },
-  { id: 6, sample: true, name: '[Phòng khám thú y mẫu B]', type: 'phong-kham', province: 'Hà Nội', district: 'Hai Bà Trưng',
-    address: '[Số nhà, tên đường], Hai Bà Trưng, Hà Nội',
-    services: ['Khám tổng quát', 'Tiêm phòng', 'Phẫu thuật', 'Spa & Làm đẹp'], species: ['Chó', 'Mèo', 'Thú nhỏ khác'],
-    hours: ['07:30-21:00', '07:30-21:00', '07:30-21:00', '07:30-21:00', '07:30-21:00', '07:30-21:00', '07:30-21:00'],
-    emergency247: false, inpatient: true, verified: true,
-    intro: '[Giới thiệu ngắn do cơ sở cung cấp.]',
-    doctors: ['[BS. Họ tên] · Phẫu thuật', '[BS. Họ tên] · Nội khoa'],
-    equipment: ['Phòng mổ vô trùng', 'Khu lưu trú có camera'],
+    sourceUrl: 'https://petnhaminh.vn/phong-kham-thu-y', x: 64, y: 42 },
+  { id: 6, sample: true, name: 'Phòng Khám Thú Y AT Pet Care Thủ Dầu Một', type: 'phong-kham', province: 'TP. Hồ Chí Minh', district: 'Thủ Dầu Một',
+    address: '386 Đường Cách Mạng Tháng Tám, Phường Thủ Dầu Một, TP. Hồ Chí Minh',
+    phone: '0918708179', services: ['Khám tổng quát', 'Tiêm phòng', 'Xét nghiệm & Siêu âm', 'Phẫu thuật'], species: ['Chó', 'Mèo'],
+    rating: 5, reviewCount: 445, hours: Array(7).fill('08:00-20:00'), emergency247: false, inpatient: false,
+    intro: 'Phòng khám cung cấp tư vấn và điều trị, xét nghiệm, siêu âm, phẫu thuật, tiêm ngừa và đồ dùng thú cưng.',
     serviceGroups: [
-      { group: 'Khám & điều trị', items: ['Khám tổng quát', 'Phẫu thuật triệt sản'] },
-      { group: 'Phòng bệnh', items: ['Tiêm phòng'] },
-      { group: 'Chăm sóc & lưu trú', items: ['Tắm, cắt tỉa lông', 'Lưu trú theo ngày'] }
+      { group: 'Khám & điều trị', items: ['Tư vấn và điều trị', 'Phẫu thuật'] },
+      { group: 'Phòng bệnh & chẩn đoán', items: ['Tiêm phòng', 'Xét nghiệm', 'Siêu âm'] }
     ],
-    emergencyNote: 'Không nhận cấp cứu ngoài giờ. Ngoài giờ, hãy tìm cơ sở có nhãn Cấp cứu 24/7.',
-    prices: { 'kham-tong-quat': [120000, 180000], 'tiem-phong': [180000, 400000], 'spa': [150000, 400000] },        // GIÁ MẪU
-    x: 62, y: 70 }
+    sourceUrl: 'https://petnhaminh.vn/phong-kham-thu-y', website: 'https://atpetcare.vn', x: 42, y: 48 },
+  { id: 7, sample: true, name: 'Thú Y PAC - Paws Animal Clinic', type: 'phong-kham', province: 'TP. Hồ Chí Minh', district: 'Thủ Đức',
+    address: '240 Đặng Văn Bi, Thủ Đức, TP. Hồ Chí Minh', phone: '0988585008',
+    services: ['Khám tổng quát', 'Tiêm phòng', 'Xét nghiệm & Siêu âm'], species: ['Chó', 'Mèo', 'Thú nhỏ khác'],
+    rating: 5, reviewCount: 426, hours: Array(7).fill('00:00-24:00'), emergency247: true, inpatient: false,
+    intro: 'Phòng khám nhận cấp cứu 24/7 và tiếp nhận cả một số thú cưng nhỏ, exotic như thỏ và hamster.',
+    serviceGroups: [
+      { group: 'Khám & điều trị', items: ['Khám tổng quát', 'Cấp cứu 24/7'] },
+      { group: 'Loài tiếp nhận', items: ['Chó', 'Mèo', 'Thỏ, hamster và một số thú cưng exotic'] }
+    ],
+    emergencyNote: 'Hotline cấp cứu: 098 8585 008 hoặc 038 8585 1737.',
+    sourceUrl: 'https://petnhaminh.vn/phong-kham-thu-y', x: 68, y: 36 },
+  { id: 8, sample: true, name: 'Phòng Khám Thú Y Sami Pet Clinic', type: 'phong-kham', province: 'TP. Hồ Chí Minh', district: 'Tân Bình',
+    address: '34 Phạm Văn Hai, Tân Sơn Hòa, TP. Hồ Chí Minh',
+    services: ['Khám tổng quát', 'Phẫu thuật'], species: ['Chó', 'Mèo'], rating: 5, reviewCount: 279,
+    hours: Array(7).fill('09:00-20:00'), emergency247: false, inpatient: false,
+    intro: 'Phòng khám nhận khám, điều trị và triệt sản chó mèo.',
+    serviceGroups: [
+      { group: 'Khám & điều trị', items: ['Khám tổng quát', 'Điều trị'] },
+      { group: 'Phẫu thuật', items: ['Triệt sản chó mèo'] }
+    ],
+    sourceUrl: 'https://petnhaminh.vn/phong-kham-thu-y', x: 46, y: 62 },
+  { id: 9, sample: true, name: 'Bệnh viện Thú y PetHealth Ba Đình', type: 'benh-vien', province: 'Hà Nội', district: 'Đống Đa',
+    address: '25 Phố Giảng Võ, Ô Chợ Dừa, Hà Nội', phone: '0986947882',
+    services: ['Khám tổng quát', 'Tiêm phòng'], species: ['Chó', 'Mèo'], rating: 5, reviewCount: 249,
+    hours: Array(7).fill('00:00-24:00'), emergency247: true, inpatient: false,
+    intro: 'Bệnh viện thú y phục vụ khám bệnh, tiêm phòng và điều trị cho thú cưng, mở cửa 24/7.',
+    serviceGroups: [
+      { group: 'Khám & điều trị', items: ['Khám tổng quát', 'Điều trị'] },
+      { group: 'Phòng bệnh', items: ['Tiêm phòng'] }
+    ],
+    sourceUrl: 'https://petnhaminh.vn/phong-kham-thu-y', x: 52, y: 50 }
 ].map((c) => ({ ...CLINIC_EMPTY, ...c }));
 
 /* Lựa chọn của bộ lọc (trang chủ + trang Dịch vụ thú y).
