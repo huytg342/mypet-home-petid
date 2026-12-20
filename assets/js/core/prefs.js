@@ -43,7 +43,7 @@ const UIPrefs = (() => {
     { id: 'mua-sam', label: 'Mua sắm phụ kiện', href: 'petshop.html', icon: 'i-bag' },
     { id: 'kien-thuc', label: 'Kiến thức nuôi thú cưng', href: 'knowledge.html', icon: 'i-book' },
     { id: 'nhan-nuoi', label: 'Nhận nuôi thú cưng', href: 'adopt.html', icon: 'i-heart' },
-    { id: 'thu-cung', label: 'Thú cưng của tôi', href: 'my-pets.html', icon: 'i-paw' },
+    { id: 'thu-cung', label: 'Thú cưng của tôi', href: 'pet-profile-experimental.html', icon: 'i-paw' },
     { id: 'nhat-duoc', label: 'Tôi nhặt được thú cưng', href: 'found-report.html', icon: 'i-flag' },
     { id: 'dai-su', label: 'Đại sứ MyPet', href: 'ambassadors.html', icon: 'i-user' }
   ];
