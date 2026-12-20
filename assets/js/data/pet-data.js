@@ -360,7 +360,7 @@ const PetMembers = (() => {
           members.set(key, {
             id: member.id,
             email: member.email,
-            name: member.name || member.email.split('@')[0],
+            name: member.name || '',
             status: member.status,
             petIds: []
           });

@@ -31,7 +31,7 @@ function renderList() {
   listBox.innerHTML = items.map((member) => `
     <button type="button" class="member-list-item ${member.email === selectedEmail ? 'is-active' : ''}" data-member-email="${esc(member.email)}">
       <span class="member-list-item__avatar">${esc((member.name || member.email).slice(0, 1).toUpperCase())}</span>
-      <span><strong>${esc(member.name)}</strong><span>${esc(member.email)}</span><span>${member.petIds.length} thú cưng</span></span>
+      <span class="member-list-item__body"><strong>${esc(member.name || member.email)}</strong>${member.name ? `<span>${esc(member.email)}</span>` : ''}<span>${member.petIds.length} thú cưng</span></span>
     </button>`).join('');
   listBox.querySelectorAll('[data-member-email]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -62,20 +62,20 @@ function renderDetail() {
     <div class="member-detail-head">
       <div class="member-detail-head__identity">
         <span class="member-list-item__avatar">${esc((draft.name || draft.email).slice(0, 1).toUpperCase())}</span>
-        <div><h2>${esc(draft.name)}</h2><p>${esc(draft.email)} · ${count} thú cưng được chia sẻ</p></div>
+        <div><h2>${esc(draft.name || draft.email)}</h2><p>${draft.name ? `${esc(draft.email)} · ` : ''}${count} thú cưng được chia sẻ</p></div>
       </div>
       <div class="member-detail-actions">
         <button type="button" class="btn btn--outline btn--sm" data-delete-member>Xóa thành viên</button>
       </div>
     </div>
     <form class="member-edit-form" id="member-edit-form">
-      <label class="field">Tên hiển thị<input name="name" value="${esc(draft.name)}" required></label>
+      <label class="field">Tên hiển thị <span class="muted">(không bắt buộc)</span><input name="name" value="${esc(draft.name)}" placeholder="Để trống sẽ dùng email"></label>
       <label class="field">Email<input name="email" type="email" value="${esc(draft.email)}" required></label>
       <button type="submit" class="btn btn--outline">Cập nhật thông tin</button>
     </form>
     <div class="member-tools" aria-label="Thao tác quyền nhanh">
-      <button type="button" class="member-preset" data-preset="viewer">Áp dụng: Người xem</button>
-      <button type="button" class="member-preset" data-preset="editor">Áp dụng: Biên tập viên</button>
+      <button type="button" class="member-preset" data-preset="viewer">Readonly</button>
+      <button type="button" class="member-preset" data-preset="editor">Editor</button>
       <button type="button" class="member-preset" data-bulk="check">Tick tất cả quyền</button>
       <button type="button" class="member-preset" data-bulk="uncheck">Bỏ tick tất cả</button>
       <button type="button" class="member-preset" data-bulk="assign">Chia sẻ tất cả thú cưng</button>
@@ -174,7 +174,7 @@ function bindDetail() {
   document.querySelector('#member-reset').addEventListener('click', () => { draft = null; renderDetail(); });
   document.querySelector('#member-save').addEventListener('click', saveMember);
   document.querySelector('[data-delete-member]').addEventListener('click', () => {
-    if (!window.confirm(`Xóa ${draft.name} khỏi quyền quản lý tất cả thú cưng?`)) return;
+    if (!window.confirm(`Xóa ${draft.name || draft.email} khỏi quyền quản lý tất cả thú cưng?`)) return;
     try {
       PetMembers.removeEverywhere(draft.originalEmail);
       selectedEmail = '';
