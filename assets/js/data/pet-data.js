@@ -27,6 +27,10 @@
  * @property {boolean} verified
  * @property {boolean} lost
  * @property {string} backgroundColor
+ * @property {string} adoptionDate
+ * @property {{condition:string, allergies:string, medication:string, updatedAt:string}} health
+ * @property {{name:string, role:string, phone:string, email:string}}[] contacts
+ * @property {{name:string, date:string, nextDate:string|null, clinic:string, verified:boolean}[]} vaccinations
  * @property {PetPublicVisibility} publicVisibility
  * @property {string} createdAt ISO 8601 date-time
  * @property {string} updatedAt ISO 8601 date-time
@@ -40,6 +44,16 @@ const PET_DEMO_DATA = [
     sex: 'male', birthDate: '2024-09-15', weightKg: 28, coatColor: 'Vàng kem',
     distinguishingMarks: ['Đốm trắng ở ngực', 'Tai chảy xệ'], status: 'active', verified: true, lost: false,
     backgroundColor: '#F4E3C8',
+    adoptionDate: '2025-02-02',
+    health: { condition: 'Khỏe mạnh', allergies: 'Không ghi nhận', medication: 'Phòng ve, rận hàng tháng', updatedAt: '2026-12-10' },
+    contacts: [
+      { name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' },
+      { name: 'Lan Anh', role: 'Người chăm sóc', phone: '0902 111 222', email: 'lan.anh@example.com' }
+    ],
+    vaccinations: [
+      { name: 'Vắc xin dại', date: '2025-12-21', nextDate: '2026-12-21', clinic: 'PetHealth Cầu Giấy', verified: true },
+      { name: 'Vắc xin 5 bệnh', date: '2026-08-02', nextDate: '2027-08-02', clinic: 'PetHealth Cầu Giấy', verified: true }
+    ],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2025-02-02T08:30:00+07:00', updatedAt: '2026-12-10T10:15:00+07:00'
   },
@@ -49,6 +63,12 @@ const PET_DEMO_DATA = [
     sex: 'female', birthDate: '2025-10-10', weightKg: 4.2, coatColor: 'Xám xanh',
     distinguishingMarks: ['Đuôi tròn', 'Mắt xanh lá'], status: 'active', verified: true, lost: false,
     backgroundColor: '#E6EEF8',
+    adoptionDate: '2025-12-20',
+    health: { condition: 'Khỏe mạnh', allergies: 'Không ghi nhận', medication: 'Tẩy giun mỗi 3 tháng', updatedAt: '2026-11-12' },
+    contacts: [{ name: 'Trần Thị Bình', role: 'Chủ nuôi', phone: '0987 654 321', email: 'binh.tran@example.com' }],
+    vaccinations: [
+      { name: 'Vắc xin 4 bệnh mèo', date: '2026-08-10', nextDate: '2027-08-10', clinic: 'AT Pet Care', verified: true }
+    ],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2026-01-05T09:20:00+07:00', updatedAt: '2026-11-12T18:40:00+07:00'
   },
@@ -58,6 +78,10 @@ const PET_DEMO_DATA = [
     sex: 'female', birthDate: '2026-04-10', weightKg: 1.6, coatColor: 'Trắng xám',
     distinguishingMarks: ['Tai đen', 'Vệt nâu ở mũi'], status: 'active', verified: true, lost: false,
     backgroundColor: '#FBE7E1',
+    adoptionDate: '2026-05-03',
+    health: { condition: 'Ổn định', allergies: 'Không ghi nhận', medication: 'Bổ sung vitamin C qua chế độ ăn', updatedAt: '2026-11-20' },
+    contacts: [{ name: 'Trần Thị Bình', role: 'Chủ nuôi', phone: '0987 654 321', email: 'binh.tran@example.com' }],
+    vaccinations: [{ name: 'Tẩy ký sinh trùng', date: '2026-11-15', nextDate: '2027-02-15', clinic: 'Phòng khám Exotic', verified: false }],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2026-05-03T14:00:00+07:00', updatedAt: '2026-11-20T11:25:00+07:00'
   },
@@ -67,6 +91,16 @@ const PET_DEMO_DATA = [
     sex: 'female', birthDate: '2023-05-05', weightKg: 11, coatColor: 'Vàng trắng',
     distinguishingMarks: ['Chân ngắn', 'Ngực trắng'], status: 'active', verified: true, lost: true,
     backgroundColor: '#F7E8D5',
+    adoptionDate: '2023-08-01',
+    health: { condition: 'Đang theo dõi khớp', allergies: 'Không ghi nhận', medication: 'Bổ trợ khớp theo chỉ định', updatedAt: '2026-12-08' },
+    contacts: [
+      { name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' },
+      { name: 'Minh Tuấn', role: 'Người chăm sóc', phone: '0933 444 555', email: 'minh.tuan@example.com' }
+    ],
+    vaccinations: [
+      { name: 'Vắc xin dại', date: '2026-06-18', nextDate: '2027-06-18', clinic: 'Sami Pet Clinic', verified: true },
+      { name: 'Vắc xin 5 bệnh', date: '2026-06-18', nextDate: '2027-06-18', clinic: 'Sami Pet Clinic', verified: true }
+    ],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2024-06-18T16:10:00+07:00', updatedAt: '2026-12-08T09:05:00+07:00'
   },
@@ -76,6 +110,10 @@ const PET_DEMO_DATA = [
     sex: 'male', birthDate: '2025-06-20', weightKg: 3.5, coatColor: 'Xám vằn',
     distinguishingMarks: ['Đuôi dài có vằn'], status: 'active', verified: false, lost: false,
     backgroundColor: '#E8EDF1',
+    adoptionDate: '2025-07-01',
+    health: { condition: 'Khỏe mạnh', allergies: 'Chưa xác định', medication: 'Chưa có', updatedAt: '2026-10-30' },
+    contacts: [{ name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' }],
+    vaccinations: [{ name: 'Vắc xin 4 bệnh mèo', date: '2026-06-20', nextDate: '2027-06-20', clinic: 'Tự khai báo', verified: false }],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2025-07-01T13:45:00+07:00', updatedAt: '2026-10-30T15:20:00+07:00'
   },
@@ -85,6 +123,13 @@ const PET_DEMO_DATA = [
     sex: 'female', birthDate: '2024-04-12', weightKg: 3.8, coatColor: 'Tam thể',
     distinguishingMarks: ['Vệt trắng trên mũi', 'Đuôi đen'], status: 'active', verified: true, lost: false,
     backgroundColor: '#F5E9E5',
+    adoptionDate: '2024-08-20',
+    health: { condition: 'Khỏe mạnh', allergies: 'Dị ứng nhẹ với nước rửa hương nặng', medication: 'Dùng sữa tắm không hương', updatedAt: '2026-12-03' },
+    contacts: [{ name: 'Phạm Thùy Linh', role: 'Chủ nuôi', phone: '0906 777 888', email: 'linh.pham@example.com' }],
+    vaccinations: [
+      { name: 'Vắc xin 4 bệnh mèo', date: '2026-04-12', nextDate: '2027-04-12', clinic: 'Paws Animal Clinic', verified: true },
+      { name: 'Vắc xin dại', date: '2026-04-12', nextDate: '2027-04-12', clinic: 'Paws Animal Clinic', verified: true }
+    ],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: true },
     createdAt: '2024-08-20T10:00:00+07:00', updatedAt: '2026-12-03T14:30:00+07:00'
   },
@@ -94,6 +139,10 @@ const PET_DEMO_DATA = [
     sex: 'male', birthDate: '2025-03-08', weightKg: 0.055, coatColor: 'Xanh vàng',
     distinguishingMarks: ['Vạch đen quanh cổ', 'Đốm đỏ trên mỏ'], status: 'active', verified: true, lost: false,
     backgroundColor: '#EAF5E4',
+    adoptionDate: '2025-06-10',
+    health: { condition: 'Khỏe mạnh', allergies: 'Không ghi nhận', medication: 'Khoáng và vitamin chim định kỳ', updatedAt: '2026-11-28' },
+    contacts: [{ name: 'Phạm Thùy Linh', role: 'Chủ nuôi', phone: '0906 777 888', email: 'linh.pham@example.com' }],
+    vaccinations: [{ name: 'Kiểm tra sức khỏe chim cảnh', date: '2026-10-08', nextDate: '2027-04-08', clinic: 'Cơ sở chim cảnh', verified: true }],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2025-06-10T09:30:00+07:00', updatedAt: '2026-11-28T08:45:00+07:00'
   }

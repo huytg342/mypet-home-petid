@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý thú cưng thử nghiệm – MyPet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pet-profile-experimental.css">
+</head>
+<body data-page="profile">
+  <div id="site-header"></div>
+  <main id="main" class="page-main exp-pet-main">
+    <nav class="container breadcrumb" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a> › <a href="my-pets.html">Hồ sơ thú cưng</a> › <span aria-current="page">Bản thử nghiệm</span>
+    </nav>
+    <div class="container exp-pet-heading">
+      <div>
+        <span class="eyebrow">EXPERIMENTAL · QUẢN LÝ THÚ CƯNG</span>
+        <h1>Một nơi quản lý toàn bộ hồ sơ</h1>
+        <p>Dùng dữ liệu demo để thao tác nhanh với hồ sơ, sức khỏe, lịch tiêm và liên hệ.</p>
+      </div>
+      <span class="exp-badge">Bản thử nghiệm</span>
+    </div>
+    <pet-management-app></pet-management-app>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data/data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/data/pet-data.js"></script>
+  <script src="assets/js/pages/pet-profile-experimental.js"></script>
+</body>
+</html>

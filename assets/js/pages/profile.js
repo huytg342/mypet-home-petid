@@ -1,6 +1,6 @@
 /* =========================================================
    HỒ SƠ THÚ CƯNG – TƯƠNG TÁC (dùng cho 3 trang)
-   my-pets.html (danh sách) · pet-profile.html (hồ sơ 1 bé) · add-pet.html (tạo hồ sơ 3 bước)
+   my-pets.html (danh sách) · pet-profile-experimental.html (hồ sơ 1 bé) · add-pet.html (tạo hồ sơ 3 bước)
    Header/footer, $, esc, showToast… lấy từ assets/js/core/layout.js.
    Dữ liệu dưới đây là mẫu: [placeholder] là chỗ chờ dữ liệu thật từ backend.
    1. Dữ liệu mẫu       3. Trang danh sách     5. Trang tạo hồ sơ
@@ -16,7 +16,7 @@ const KIND = { TIÊM: ['var(--orange-bg)', 'var(--orange-text)'], GIUN: ['var(--
 const DUE = { urgent: ['var(--orange-bg)', 'var(--orange-text)'], soon: ['var(--warn-bg)', 'var(--warn-text)'], ok: ['var(--ok-bg)', 'var(--ok-darker)'], later: ['var(--surface-2)', 'var(--text-2)'] };
 const TODOS = [
   { id: 1, pet: 'milo', kind: 'TIÊM', title: 'Tiêm nhắc lại vắc xin dại', when: 'Hạn [ngày]', due: 'Còn 6 ngày', level: 'urgent', action: 'Đặt lịch', href: 'vet-booking.html?pet=milo' },
-  { id: 2, pet: 'mochi', kind: 'GIUN', title: 'Tẩy giun định kỳ', when: 'Hạn [ngày]', due: 'Còn 12 ngày', level: 'soon', action: 'Ghi lại', href: 'pet-profile.html' },
+  { id: 2, pet: 'mochi', kind: 'GIUN', title: 'Tẩy giun định kỳ', when: 'Hạn [ngày]', due: 'Còn 12 ngày', level: 'soon', action: 'Ghi lại', href: 'pet-profile-experimental.html?pet=mochi' },
   { id: 3, pet: 'milo', kind: 'MUA', title: 'Hạt khô sắp hết (túi 8 kg)', when: 'Mua lần trước [ngày]', due: 'Khoảng 1 tuần', level: 'ok', action: 'Mua lại', href: 'product.html?id=22', done: true },
   { id: 4, pet: 'mochi', kind: 'KHÁM', title: 'Khám sức khỏe định kỳ', when: 'Gợi ý theo hồ sơ', due: 'Tháng sau', level: 'later', action: 'Đặt lịch', href: 'vet-booking.html?pet=mochi' },
   { id: 5, pet: 'milo', kind: 'GIUN', title: 'Tẩy giun định kỳ', when: 'Hạn [ngày]', due: 'Còn 20 ngày', level: 'soon', action: 'Ghi lại', href: '#p-vac' },
@@ -106,7 +106,7 @@ if ($('[data-profile="list"]')) {
           <dt>Cân nặng</dt><dd>${esc(p.weight)}</dd>
           <dt>Mã PetID</dt><dd><strong>${esc(p.code)}</strong></dd>
         </dl>
-        <div class="petc__btns"><a href="pet-profile.html?pet=${p.id}">Xem hồ sơ</a><a href="${p.ctaHref}">${p.cta}</a></div>
+        <div class="petc__btns"><a href="pet-profile-experimental.html?pet=${p.id}">Xem hồ sơ</a><a href="${p.ctaHref}">${p.cta}</a></div>
       </div>
     </article>`).join(''));
   setupTodos();
