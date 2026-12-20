@@ -1,4 +1,4 @@
-const pets = PetDemoData.all();
+const pets = PetDemoData.owned();
 const listBox = document.querySelector('#members-list');
 const detailBox = document.querySelector('#members-detail');
 const dialog = document.querySelector('#member-dialog');

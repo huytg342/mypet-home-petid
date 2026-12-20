@@ -74,14 +74,14 @@ const PET_DEMO_DATA = [
     createdAt: '2025-02-02T08:30:00+07:00', updatedAt: '2026-12-10T10:15:00+07:00'
   },
   {
-    id: 'mochi', ownerId: 'owner-binh', petId: 'MP-2553A3E542D098B28E4C818FEA25CA21',
+    id: 'mochi', ownerId: 'owner-an', petId: 'MP-2553A3E542D098B28E4C818FEA25CA21',
     microchipNumber: '981020036784512', name: 'Mochi', species: 'cat', breed: 'Anh lông ngắn',
     sex: 'female', birthDate: '2025-10-10', weightKg: 4.2, coatColor: 'Xám xanh',
     distinguishingMarks: ['Đuôi tròn', 'Mắt xanh lá'], status: 'active', verified: true, lost: false,
     backgroundColor: '#E6EEF8',
     adoptionDate: '2025-12-20',
     health: { condition: 'Khỏe mạnh', allergies: 'Không ghi nhận', medication: 'Tẩy giun mỗi 3 tháng', updatedAt: '2026-11-12' },
-    contacts: [{ name: 'Trần Thị Bình', role: 'Chủ nuôi', phone: '0987 654 321', email: 'binh.tran@example.com' }],
+    contacts: [{ name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' }],
     vaccinations: [
       { name: 'Vắc xin 4 bệnh mèo', date: '2026-08-10', nextDate: '2027-08-10', clinic: 'AT Pet Care', verified: true }
     ],
@@ -89,14 +89,14 @@ const PET_DEMO_DATA = [
     createdAt: '2026-01-05T09:20:00+07:00', updatedAt: '2026-11-12T18:40:00+07:00'
   },
   {
-    id: 'bong', ownerId: 'owner-binh', petId: 'MP-675BB5B75047379FF9113E89394F60C1',
+    id: 'bong', ownerId: 'owner-an', petId: 'MP-675BB5B75047379FF9113E89394F60C1',
     microchipNumber: null, name: 'Bông', species: 'rabbit', breed: 'Hà Lan',
     sex: 'female', birthDate: '2026-04-10', weightKg: 1.6, coatColor: 'Trắng xám',
     distinguishingMarks: ['Tai đen', 'Vệt nâu ở mũi'], status: 'active', verified: true, lost: false,
     backgroundColor: '#FBE7E1',
     adoptionDate: '2026-05-03',
     health: { condition: 'Ổn định', allergies: 'Không ghi nhận', medication: 'Bổ sung vitamin C qua chế độ ăn', updatedAt: '2026-11-20' },
-    contacts: [{ name: 'Trần Thị Bình', role: 'Chủ nuôi', phone: '0987 654 321', email: 'binh.tran@example.com' }],
+    contacts: [{ name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' }],
     vaccinations: [{ name: 'Tẩy ký sinh trùng', date: '2026-11-15', nextDate: '2027-02-15', clinic: 'Phòng khám Exotic', verified: false }],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2026-05-03T14:00:00+07:00', updatedAt: '2026-11-20T11:25:00+07:00'
@@ -134,14 +134,14 @@ const PET_DEMO_DATA = [
     createdAt: '2025-07-01T13:45:00+07:00', updatedAt: '2026-10-30T15:20:00+07:00'
   },
   {
-    id: 'luna', ownerId: 'owner-linh', petId: 'MP-2E5717F1FC92FF01F9C024FB3308EE23',
+    id: 'luna', ownerId: 'owner-an', petId: 'MP-2E5717F1FC92FF01F9C024FB3308EE23',
     microchipNumber: '643094100012345', name: 'Luna', species: 'cat', breed: 'Mèo ta',
     sex: 'female', birthDate: '2024-04-12', weightKg: 3.8, coatColor: 'Tam thể',
     distinguishingMarks: ['Vệt trắng trên mũi', 'Đuôi đen'], status: 'active', verified: true, lost: false,
     backgroundColor: '#F5E9E5',
     adoptionDate: '2024-08-20',
     health: { condition: 'Khỏe mạnh', allergies: 'Dị ứng nhẹ với nước rửa hương nặng', medication: 'Dùng sữa tắm không hương', updatedAt: '2026-12-03' },
-    contacts: [{ name: 'Phạm Thùy Linh', role: 'Chủ nuôi', phone: '0906 777 888', email: 'linh.pham@example.com' }],
+    contacts: [{ name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' }],
     vaccinations: [
       { name: 'Vắc xin 4 bệnh mèo', date: '2026-04-12', nextDate: '2027-04-12', clinic: 'Paws Animal Clinic', verified: true },
       { name: 'Vắc xin dại', date: '2026-04-12', nextDate: '2027-04-12', clinic: 'Paws Animal Clinic', verified: true }
@@ -150,14 +150,14 @@ const PET_DEMO_DATA = [
     createdAt: '2024-08-20T10:00:00+07:00', updatedAt: '2026-12-03T14:30:00+07:00'
   },
   {
-    id: 'toto', ownerId: 'owner-linh', petId: 'MP-7EAD70AFC7E18306841DFF0314C2AB30',
+    id: 'toto', ownerId: 'owner-an', petId: 'MP-7EAD70AFC7E18306841DFF0314C2AB30',
     microchipNumber: '900085012345678', name: 'Toto', species: 'bird', breed: 'Vẹt Yến Phụng',
     sex: 'male', birthDate: '2025-03-08', weightKg: 0.055, coatColor: 'Xanh vàng',
     distinguishingMarks: ['Vạch đen quanh cổ', 'Đốm đỏ trên mỏ'], status: 'active', verified: true, lost: false,
     backgroundColor: '#EAF5E4',
     adoptionDate: '2025-06-10',
     health: { condition: 'Khỏe mạnh', allergies: 'Không ghi nhận', medication: 'Khoáng và vitamin chim định kỳ', updatedAt: '2026-11-28' },
-    contacts: [{ name: 'Phạm Thùy Linh', role: 'Chủ nuôi', phone: '0906 777 888', email: 'linh.pham@example.com' }],
+    contacts: [{ name: 'Nguyễn Văn An', role: 'Chủ nuôi', phone: '0912 345 678', email: 'an.nguyen@example.com' }],
     vaccinations: [{ name: 'Kiểm tra sức khỏe chim cảnh', date: '2026-10-08', nextDate: '2027-04-08', clinic: 'Cơ sở chim cảnh', verified: true }],
     publicVisibility: { name: true, breed: true, coatColor: true, distinguishingMarks: true, microchipNumber: false },
     createdAt: '2025-06-10T09:30:00+07:00', updatedAt: '2026-11-28T08:45:00+07:00'
@@ -166,6 +166,7 @@ const PET_DEMO_DATA = [
 
 const PET_SPECIES_LABELS = { dog: 'Chó', cat: 'Mèo', rabbit: 'Thỏ', bird: 'Chim', other: 'Khác' };
 const PET_SEX_LABELS = { male: 'Đực', female: 'Cái', unknown: 'Chưa rõ' };
+const PET_DEMO_CURRENT_OWNER_ID = 'owner-an';
 
 function petAgeAt(birthDate, now = new Date()) {
   const birth = new Date(`${birthDate}T00:00:00`);
@@ -275,6 +276,7 @@ const PetDemoData = (() => {
   }
   return {
     all: () => PET_DEMO_DATA.slice(),
+    owned: () => PET_DEMO_DATA.filter((pet) => pet.ownerId === PET_DEMO_CURRENT_OWNER_ID),
     findById: (id) => PET_DEMO_DATA.find((pet) => pet.id === id) || null,
     findByIdentifier: (value) => {
       const normalized = String(value).trim().toUpperCase();
@@ -338,7 +340,16 @@ const PetMembers = (() => {
 
   function list(pet) {
     const stored = readAll()[pet.id];
-    if (Array.isArray(stored)) return stored.map((member) => ({ ...member, permissions: { ...member.permissions } }));
+    if (Array.isArray(stored)) return stored.map((member) => ({
+      ...member,
+      ...(member.role === 'owner' ? {
+        id: `owner-${pet.ownerId}`,
+        email: petOwner(pet)?.email || '',
+        name: petOwner(pet)?.name || 'Chủ sở hữu',
+        status: 'active',
+        permissions: clonePermissions(PET_MEMBER_ROLE_PERMISSIONS.owner)
+      } : { permissions: { ...member.permissions } })
+    }));
     return defaults(pet);
   }
 
@@ -370,7 +381,7 @@ const PetMembers = (() => {
 
   function directory() {
     const members = new Map();
-    PetDemoData.all().forEach((pet) => {
+    PetDemoData.owned().forEach((pet) => {
       list(pet).forEach((member) => {
         if (member.role === 'owner' || !member.email) return;
         const key = member.email.toLocaleLowerCase('vi');
@@ -390,7 +401,7 @@ const PetMembers = (() => {
   }
 
   function permissionsFor(email) {
-    return Object.fromEntries(PetDemoData.all().map((pet) => {
+    return Object.fromEntries(PetDemoData.owned().map((pet) => {
       const member = list(pet).find((item) => item.email.toLocaleLowerCase('vi') === email.toLocaleLowerCase('vi'));
       return [pet.id, member ? { assigned: true, role: member.role, status: member.status, permissions: { ...member.permissions } } : {
         assigned: false,
@@ -402,7 +413,7 @@ const PetMembers = (() => {
   }
 
   function replaceAssignments(email, name, assignments) {
-    PetDemoData.all().forEach((pet) => {
+    PetDemoData.owned().forEach((pet) => {
       const members = list(pet);
       const index = members.findIndex((item) => item.email.toLocaleLowerCase('vi') === email.toLocaleLowerCase('vi'));
       const assignment = assignments[pet.id];
@@ -425,7 +436,7 @@ const PetMembers = (() => {
   }
 
   function removeEverywhere(email) {
-    PetDemoData.all().forEach((pet) => {
+    PetDemoData.owned().forEach((pet) => {
       save(pet.id, list(pet).filter((member) =>
         member.role === 'owner' || member.email.toLocaleLowerCase('vi') !== email.toLocaleLowerCase('vi')));
     });
