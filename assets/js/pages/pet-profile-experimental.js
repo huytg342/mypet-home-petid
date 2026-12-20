@@ -229,7 +229,6 @@ class PetDetailPanel {
               <span class="exp-detail__petid">${esc(pet.petId)}</span>
               <div class="exp-detail__access">
                 <span class="exp-ownership-badge"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-user"></use></svg>Chủ sở hữu: <strong>${esc(ownerName)}</strong></span>
-                <span class="exp-sharing-badge">${sharingSummary(pet)}</span>
               </div>
             </div>
           </div>
@@ -384,11 +383,6 @@ function ownerSummary(pet) {
   return `Chủ sở hữu: ${sharing.owner.name} · ${count ? `${count} người được chia sẻ` : 'Chưa chia sẻ'}`;
 }
 
-function sharingSummary(pet) {
-  const sharing = PetDemoData.ownership(pet.id);
-  if (!sharing.memberCount) return 'Chưa chia sẻ';
-  return `${sharing.memberCount} người có quyền${sharing.invitedCount ? ` · ${sharing.invitedCount} đang chờ` : ''}`;
-}
 
 class PetManagementApp extends HTMLElement {
   connectedCallback() {
