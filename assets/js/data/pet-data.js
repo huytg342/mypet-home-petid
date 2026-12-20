@@ -36,6 +36,22 @@
  * @property {string} updatedAt ISO 8601 date-time
  */
 
+/**
+ * @typedef {Object} PetMemberPermissions
+ * @property {boolean} view
+ * @property {boolean} create
+ * @property {boolean} update
+ * @property {boolean} delete
+ *
+ * @typedef {Object} PetMember
+ * @property {string} id
+ * @property {string} email
+ * @property {string} name
+ * @property {'owner'|'editor'|'viewer'|'custom'} role
+ * @property {'active'|'invited'} status
+ * @property {PetMemberPermissions} permissions
+ */
+
 /** @type {PetRecord[]} */
 const PET_DEMO_DATA = [
   {
@@ -257,4 +273,82 @@ const PetDemoData = (() => {
       return pet ? petHistory(pet) : [];
     }
   };
+})();
+
+const PET_MEMBER_ROLE_PERMISSIONS = {
+  owner: { view: true, create: true, update: true, delete: true },
+  editor: { view: true, create: true, update: true, delete: false },
+  viewer: { view: true, create: false, update: false, delete: false },
+  custom: { view: true, create: false, update: false, delete: false }
+};
+
+const PetMembers = (() => {
+  const KEY = 'mypet_pet_members_v1';
+  const clonePermissions = (permissions) => ({ ...permissions });
+
+  function readAll() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+    } catch (error) {
+      console.warn('[MyPet] Không thể đọc phân quyền thành viên demo.', error);
+      return {};
+    }
+  }
+
+  function defaults(pet) {
+    const owner = pet.contacts[0];
+    return [
+      {
+        id: `owner-${pet.ownerId}`,
+        email: owner?.email || '',
+        name: owner?.name || 'Chủ sở hữu',
+        role: 'owner',
+        status: 'active',
+        permissions: clonePermissions(PET_MEMBER_ROLE_PERMISSIONS.owner)
+      },
+      ...pet.contacts.slice(1).map((contact, index) => ({
+        id: `member-${pet.id}-${index}`,
+        email: contact.email,
+        name: contact.name,
+        role: 'editor',
+        status: 'active',
+        permissions: clonePermissions(PET_MEMBER_ROLE_PERMISSIONS.editor)
+      }))
+    ];
+  }
+
+  function list(pet) {
+    const stored = readAll()[pet.id];
+    if (Array.isArray(stored)) return stored.map((member) => ({ ...member, permissions: { ...member.permissions } }));
+    return defaults(pet);
+  }
+
+  function save(petId, members) {
+    const all = readAll();
+    all[petId] = members;
+    localStorage.setItem(KEY, JSON.stringify(all));
+  }
+
+  function upsert(petIds, member) {
+    petIds.forEach((petId) => {
+      const pet = PetDemoData.findById(petId);
+      if (!pet) return;
+      const members = list(pet);
+      const index = members.findIndex((item) => item.email.toLocaleLowerCase('vi') === member.email.toLocaleLowerCase('vi'));
+      if (index >= 0 && members[index].role === 'owner') return;
+      const saved = { ...member, permissions: clonePermissions(member.permissions) };
+      if (index >= 0) members[index] = { ...members[index], ...saved, status: members[index].role === 'owner' ? 'active' : saved.status };
+      else members.push(saved);
+      save(petId, members);
+    });
+  }
+
+  function remove(petId, memberId) {
+    const pet = PetDemoData.findById(petId);
+    if (!pet) return;
+    save(petId, list(pet).filter((member) => member.id !== memberId || member.role === 'owner'));
+  }
+
+  return { list, save, upsert, remove, roles: PET_MEMBER_ROLE_PERMISSIONS };
 })();

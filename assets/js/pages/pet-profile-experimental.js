@@ -32,7 +32,7 @@ class PetEditDialog {
       event.preventDefault();
       if (!event.currentTarget.reportValidity()) return;
       const data = new FormData(event.currentTarget);
-      this.onSave({
+      const saved = this.onSave({
         name: String(data.get('name')).trim(),
         breed: String(data.get('breed')).trim(),
         weightKg: Number(data.get('weightKg')),
@@ -50,7 +50,7 @@ class PetEditDialog {
           updatedAt: new Date().toISOString().slice(0, 10)
         }
       });
-      this.close();
+      if (saved !== false) this.close();
     });
     this.element.addEventListener('click', (event) => {
       if (event.target === this.element) this.close();
@@ -107,14 +107,14 @@ class PetVaccinationDialog {
       event.preventDefault();
       if (!event.currentTarget.reportValidity()) return;
       const data = new FormData(event.currentTarget);
-      this.onSave({
+      const saved = this.onSave({
         name: String(data.get('name')).trim(),
         date: String(data.get('date')),
         nextDate: String(data.get('nextDate')) || null,
         clinic: String(data.get('clinic')).trim(),
         verified: data.get('verified') === 'on'
       });
-      this.close();
+      if (saved !== false) this.close();
     });
     this.element.addEventListener('click', (event) => {
       if (event.target === this.element) this.close();
@@ -126,6 +126,109 @@ class PetVaccinationDialog {
     form.reset();
     form.elements.date.value = new Date().toISOString().slice(0, 10);
     this.element.showModal();
+  }
+
+  close() {
+    this.element.close();
+  }
+}
+
+class PetMemberDialog {
+  constructor(pets, onSave) {
+    this.pets = pets;
+    this.onSave = onSave;
+    this.element = document.createElement('dialog');
+    this.element.className = 'exp-dialog exp-member-dialog';
+    this.element.innerHTML = `
+      <div class="exp-dialog__head"><h2>Mời thành viên</h2><button type="button" class="exp-dialog__close" aria-label="Đóng">×</button></div>
+      <form method="dialog">
+        <label class="field">Email người được mời<input name="email" type="email" autocomplete="email" required placeholder="ten@example.com"></label>
+        <label class="field">Thú cưng<select name="scope"></select></label>
+        <label class="field">Vai trò<select name="role"><option value="editor">Biên tập viên</option><option value="viewer">Người xem</option><option value="custom">Tùy chỉnh quyền</option></select></label>
+        <fieldset class="exp-permissions">
+          <legend>Quyền hạn</legend>
+          ${[['view', 'Xem'], ['create', 'Thêm'], ['update', 'Sửa'], ['delete', 'Xóa']].map(([id, label]) =>
+            `<label><input type="checkbox" name="permission" value="${id}"> <span>${label}</span></label>`).join('')}
+        </fieldset>
+        <p class="exp-member-permission-note">Quyền xem cho phép theo dõi hồ sơ. Thêm/Sửa/Xóa áp dụng cho hoạt động, lịch tiêm và giấy tờ đã được chia sẻ.</p>
+        <div class="exp-dialog__actions">
+          <button type="button" class="exp-button" data-close>Hủy</button>
+          <button type="submit" class="exp-button exp-button--primary">Gửi lời mời</button>
+        </div>
+      </form>`;
+    document.body.appendChild(this.element);
+    this.form = this.element.querySelector('form');
+    this.form.elements.role.addEventListener('change', () => this.paintPermissions());
+    this.form.elements.scope.addEventListener('change', () => {
+      const isAll = this.form.elements.scope.value === 'all';
+      this.form.querySelector('input[name="email"]').placeholder = isAll ? 'Mời cho tất cả thú cưng' : 'ten@example.com';
+    });
+    this.element.querySelector('.exp-dialog__close').addEventListener('click', () => this.close());
+    this.element.querySelector('[data-close]').addEventListener('click', () => this.close());
+    this.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!this.form.reportValidity()) return;
+      const data = new FormData(this.form);
+      const permissions = Object.fromEntries([...this.form.querySelectorAll('input[name="permission"]')].map((input) =>
+        [input.value, input.checked]));
+      if (!permissions.view) {
+        this.form.querySelector('input[value="view"]').focus();
+        showToast('Thành viên cần ít nhất quyền xem hồ sơ.');
+        return;
+      }
+      const scope = this.form.elements.scope.value;
+      const email = this.form.elements.email.value.trim().toLocaleLowerCase('vi');
+      const saved = this.onSave({
+        petIds: scope === 'all' ? this.pets.map((pet) => pet.id) : [scope],
+        member: {
+          id: this.member?.id || `member-${Date.now().toString(16)}`,
+          email,
+          name: this.member?.name || email.split('@')[0],
+          role: String(data.get('role')),
+          status: this.member?.status || 'invited',
+          permissions
+        }
+      });
+      if (saved !== false) this.close();
+    });
+    this.element.addEventListener('click', (event) => {
+      if (event.target === this.element) this.close();
+    });
+  }
+
+  open(pet, member = null) {
+    this.pet = pet;
+    this.member = member;
+    this.form.reset();
+    this.form.elements.scope.innerHTML = `<option value="${esc(pet.id)}">${esc(pet.name)} · PetID hiện tại</option><option value="all">Tất cả thú cưng</option>`;
+    this.form.elements.email.disabled = !!member;
+    this.form.elements.scope.disabled = !!member;
+    if (member) {
+      this.form.elements.email.value = member.email;
+      this.form.elements.role.value = member.role === 'owner' ? 'viewer' : member.role;
+      this.form.elements.scope.value = pet.id;
+      this.form.querySelectorAll('input[name="permission"]').forEach((input) => {
+        input.checked = member.permissions[input.value];
+        input.disabled = member.role !== 'custom';
+      });
+      this.element.querySelector('h2').textContent = `Quyền của ${member.name}`;
+      this.element.querySelector('button[type="submit"]').textContent = 'Lưu quyền';
+    } else {
+      this.form.elements.role.value = 'editor';
+      this.element.querySelector('h2').textContent = 'Mời thành viên';
+      this.element.querySelector('button[type="submit"]').textContent = 'Gửi lời mời';
+      this.paintPermissions();
+    }
+    this.element.showModal();
+  }
+
+  paintPermissions() {
+    const role = this.form.elements.role.value;
+    const permissions = PetMembers.roles[role];
+    this.form.querySelectorAll('input[name="permission"]').forEach((input) => {
+      input.checked = permissions[input.value];
+      input.disabled = role !== 'custom';
+    });
   }
 
   close() {
@@ -232,6 +335,7 @@ class PetDetailPanel {
             <button type="button" class="exp-button ${pet.lost ? '' : 'exp-button--danger'}" data-action="toggle-lost">${pet.lost ? 'Đã tìm thấy' : 'Báo mất'}</button>
             <a class="exp-button exp-button--link" href="pet-transfer.html?pet=${encodeURIComponent(pet.id)}">Chuyển chủ / tặng</a>
             <a class="exp-button exp-button--link" href="adopt-post.html?pet=${encodeURIComponent(pet.id)}">Đăng tin nhận nuôi</a>
+            <button type="button" class="exp-button" data-action="members">Quản lý thành viên</button>
           </div>
         </header>
         <nav class="exp-tabs" role="tablist" aria-label="Nhóm thông tin thú cưng">
@@ -345,8 +449,34 @@ class PetDetailPanel {
               </div>
             </section>
           </div>
+          <div class="exp-tab-panel" id="exp-tab-members" role="tabpanel" data-tab-panel="members" ${this.activeTab === 'members' ? '' : 'hidden'}>
+            <section class="exp-section exp-section--members">
+              <div class="exp-section__head">
+                <div><h3>Quản lý thành viên</h3><span>Quyền chia sẻ dành riêng cho ${esc(pet.name)}</span></div>
+                <button type="button" class="exp-button exp-button--primary" data-action="invite-member">+ Mời thành viên</button>
+              </div>
+              <div class="exp-member-list">${this.renderMembers(pet)}</div>
+            </section>
+          </div>
         </div>
       </section>`;
+  }
+
+  renderMembers(pet) {
+    return PetMembers.list(pet).map((member) => `
+      <article class="exp-member-card">
+        <span class="exp-member-avatar">${esc((member.name || member.email).slice(0, 1).toUpperCase())}</span>
+        <div class="exp-member-card__main">
+          <div><strong>${esc(member.name || member.email)}</strong><span>${esc(member.email || 'Tài khoản MyPet')}</span></div>
+          <div class="exp-member-badges">
+            <span class="exp-status">${memberRoleLabel(member.role)}</span>
+            ${member.status === 'invited' ? '<span class="exp-status exp-status--review">Chờ chấp nhận</span>' : '<span class="exp-status exp-status--active">Đang hoạt động</span>'}
+          </div>
+        </div>
+        <div class="exp-member-perms">${['view', 'create', 'update', 'delete'].map((key) =>
+          `<span class="${member.permissions[key] ? 'is-on' : ''}">${member.permissions[key] ? '✓' : '–'} ${permissionLabel(key)}</span>`).join('')}</div>
+        ${member.role !== 'owner' ? `<div class="exp-member-actions"><button type="button" class="exp-button" data-member-edit="${esc(member.id)}">Sửa quyền</button><button type="button" class="exp-button exp-button--danger" data-member-remove="${esc(member.id)}">Gỡ</button></div>` : '<span class="exp-member-owner">Chủ sở hữu</span>'}
+      </article>`).join('');
   }
 
   status(pet) {
@@ -374,7 +504,7 @@ class PetManagementApp extends HTMLElement {
     this.pets = PetDemoData.all().map((pet) => JSON.parse(JSON.stringify(pet)));
     this.selectedId = new URLSearchParams(location.search).get('pet') || this.pets[0]?.id || null;
     this.detail = new PetDetailPanel();
-    this.detail.tabs = [['overview', 'Tổng quan'], ['health', 'Sức khỏe & tiêm phòng'], ['identity', 'Hồ sơ & định danh'], ['history', 'Lịch sử hồ sơ']];
+    this.detail.tabs = [['overview', 'Tổng quan'], ['health', 'Sức khỏe & tiêm phòng'], ['identity', 'Hồ sơ & định danh'], ['history', 'Lịch sử hồ sơ'], ['members', 'Thành viên']];
     this.detail.activeTab = 'overview';
     this.master = new PetMasterList((id) => {
       if (id) this.selectedId = id;
@@ -386,6 +516,18 @@ class PetManagementApp extends HTMLElement {
       if (!pet) return;
       this.updateSelected({ vaccinations: [vaccination, ...pet.vaccinations] });
       showToast('Đã thêm mục tiêm phòng demo.');
+    });
+    this.memberDialog = new PetMemberDialog(this.pets, ({ petIds, member }) => {
+      try {
+        PetMembers.upsert(petIds, member);
+        this.render();
+        showToast(member.status === 'invited' ? 'Đã gửi lời mời thành viên.' : 'Đã cập nhật quyền thành viên.');
+        return true;
+      } catch (error) {
+        console.error('[MyPet] Không thể lưu phân quyền thành viên.', error);
+        showToast('Trình duyệt không thể lưu phân quyền. Hãy bật lưu trữ trang web rồi thử lại.');
+        return false;
+      }
     });
     this.render();
   }
@@ -423,6 +565,32 @@ class PetManagementApp extends HTMLElement {
     });
     this.bindTabs();
     this.bindInlineForms(pet);
+    this.bindMembers(pet);
+  }
+
+  bindMembers(pet) {
+    const membersAction = this.querySelector('[data-action="members"]');
+    if (membersAction) membersAction.addEventListener('click', () => {
+      const tab = this.querySelector('[data-tab="members"]');
+      tab.click();
+      tab.scrollIntoView({ block: 'nearest', behavior: UIPrefs.scroll() });
+    });
+    this.querySelector('[data-action="invite-member"]')?.addEventListener('click', () => this.memberDialog.open(pet));
+    this.querySelectorAll('[data-member-edit]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const member = PetMembers.list(pet).find((item) => item.id === button.dataset.memberEdit);
+        if (member) this.memberDialog.open(pet, member);
+      });
+    });
+    this.querySelectorAll('[data-member-remove]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const member = PetMembers.list(pet).find((item) => item.id === button.dataset.memberRemove);
+        if (!member || !window.confirm(`Gỡ quyền của ${member.name || member.email}?`)) return;
+        PetMembers.remove(pet.id, member.id);
+        this.render();
+        showToast('Đã gỡ thành viên khỏi hồ sơ.');
+      });
+    });
   }
 
   bindTabs() {
@@ -483,3 +651,11 @@ class PetManagementApp extends HTMLElement {
 }
 
 customElements.define('pet-management-app', PetManagementApp);
+
+function memberRoleLabel(role) {
+  return { owner: 'Chủ sở hữu', editor: 'Biên tập viên', viewer: 'Người xem', custom: 'Tùy chỉnh' }[role] || role;
+}
+
+function permissionLabel(permission) {
+  return { view: 'Xem', create: 'Thêm', update: 'Sửa', delete: 'Xóa' }[permission] || permission;
+}
