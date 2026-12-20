@@ -22,15 +22,14 @@ if (!cameraSupported) {
 }
 
 function normalizeCode(value) {
-  let code = value.trim();
+  let code = value.trim().toUpperCase();
   if (/^https?:\/\//i.test(code)) {
     const url = new URL(code);
     const parts = url.pathname.split('/').filter(Boolean);
     code = url.searchParams.get('code') || decodeURIComponent(parts[parts.length - 1] || '');
   }
   code = code.replace(/\s+/g, '');
-  if (!code || code.length > 128 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(code) ||
-      (/^\d+$/.test(code) && ![8, 12, 13, 15].includes(code.length))) {
+  if (!/^MP-[0-9A-F]{32}$/.test(code) && !/^[0-9]{15}$/.test(code)) {
     throw new Error('Mã không hợp lệ');
   }
   return code;
@@ -204,15 +203,20 @@ function resetLookup() {
   lookupResult.hidden = true;
 }
 
-function showPet(pet, example) {
+function showPet(pet) {
   if (!pet || typeof pet.name !== 'string' || !pet.name.trim()) throw new Error('Dữ liệu PetID không hợp lệ');
   document.querySelector('#result-name').textContent = pet.name;
-  document.querySelector('#result-details').textContent = typeof pet.species === 'string' ? pet.species : '';
+  document.querySelector('#result-details').textContent = [pet.species, pet.breed]
+    .filter((value) => typeof value === 'string' && value.trim()).join(' · ');
+  document.querySelector('#result-marks').textContent = typeof pet.distinguishingMarks === 'string'
+    ? pet.distinguishingMarks : '';
   document.querySelector('#result-flags').textContent = [
     typeof pet.verified === 'boolean' ? (pet.verified ? 'Đã xác minh' : 'Chưa xác minh') : '',
     typeof pet.lost === 'boolean' ? (pet.lost ? 'Đang báo mất' : 'Không có báo mất') : ''
   ].filter(Boolean).join(' · ');
-  document.querySelector('#result-badge').hidden = !example;
+  const microchip = document.querySelector('#result-microchip');
+  microchip.hidden = !(pet.publicVisibility && pet.publicVisibility.microchipNumber && pet.microchipNumber);
+  microchip.textContent = microchip.hidden ? '' : `Số microchip: ${pet.microchipNumber}`;
   lookupResult.hidden = false;
 }
 
@@ -249,7 +253,7 @@ lookupForm.addEventListener('submit', async (event) => {
     const result = await lookupPetId(code);
     if (request !== lookupRequest) return;
     if (result && result.status === 'found') {
-      showPet(result.pet, false);
+      showPet(result.pet);
       lookupStatus.textContent = 'Đã tìm thấy thông tin công khai.';
     } else if (result && result.status === 'not-found') {
       lookupStatus.textContent = 'Không tìm thấy mã PetID. Vui lòng kiểm tra và thử lại.';
@@ -268,15 +272,6 @@ lookupForm.addEventListener('submit', async (event) => {
       if (focusResult) document.querySelector('#result-title').focus();
     }
   }
-});
-
-document.querySelector('#show-example').addEventListener('click', () => {
-  scanRequest += 1;
-  closeCamera();
-  resetLookup();
-  lookupError.textContent = '';
-  showPet({ name: 'Bé Mẫu', species: 'Chó' }, true);
-  lookupStatus.textContent = 'Kết quả minh họa';
 });
 
 const initialCode = new URLSearchParams(location.search).get('code');

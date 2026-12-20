@@ -35,10 +35,7 @@
 .petid-lookup__result-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--mint); color: var(--green-dark); }
 .petid-lookup__status { color: var(--text-2); }
 .petid-lookup__result article { display: flex; flex-direction: column; gap: 12px; }
-.petid-lookup__badge { padding: 8px 10px; background: var(--orange-bg); border-radius: 8px; color: var(--orange-text); font-size: 13px; font-weight: 700; }
 .petid-lookup__pet h3 { font-size: 20px; }
-.petid-lookup__demo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.petid-lookup__example { border: 0; padding: 0; background: none; color: var(--green-darker); font: inherit; font-weight: 700; text-decoration: underline; }
 .petid-lookup__next { margin-top: 20px; color: var(--text-2); font-size: 14px; }
 @media (max-width: 1050px) {
   .petid-lookup__hero-inner { display: block; min-height: 0; padding-top: 40px; padding-bottom: 40px; }
