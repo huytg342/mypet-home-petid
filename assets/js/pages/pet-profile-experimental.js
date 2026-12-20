@@ -176,6 +176,7 @@ class PetMasterList {
               <span class="exp-pet-item__body">
                 <span class="exp-pet-item__top"><strong>${esc(pet.name)}</strong>${this.status(pet)}</span>
                 <span class="exp-pet-item__meta">${esc(PET_SPECIES_LABELS[pet.species])} · ${esc(pet.breed)}</span>
+                <span class="exp-pet-item__owner">${ownerSummary(pet)}</span>
                 <span class="exp-pet-item__id">${esc(pet.petId)}</span>
               </span>
             </button>`).join('') : '<div class="exp-empty"><div><strong>Không có thú cưng phù hợp</strong>Đổi từ khóa hoặc bộ lọc để tìm lại.</div></div>'}
@@ -215,6 +216,8 @@ class PetDetailPanel {
       <section class="exp-detail exp-empty" aria-live="polite">
         <div><strong>Chọn một thú cưng</strong>Danh sách bên trái hiển thị hồ sơ demo. Chọn một bé để xem và cập nhật dữ liệu.</div>
       </section>`;
+    const sharing = PetDemoData.ownership(pet.id);
+    const ownerName = sharing.owner ? sharing.owner.name : 'Chưa xác định';
     return `
       <section class="exp-detail" aria-live="polite">
         <header class="exp-detail__head">
@@ -224,6 +227,10 @@ class PetDetailPanel {
               <div class="exp-detail__name-row"><h2>${esc(pet.name)}</h2>${this.status(pet)}</div>
               <p>${esc(PET_SPECIES_LABELS[pet.species])} · ${esc(pet.breed)} · ${petAgeAt(pet.birthDate)}</p>
               <span class="exp-detail__petid">${esc(pet.petId)}</span>
+              <div class="exp-detail__access">
+                <span class="exp-ownership-badge"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-user"></use></svg>Chủ sở hữu: <strong>${esc(ownerName)}</strong></span>
+                <span class="exp-sharing-badge">${sharingSummary(pet)}</span>
+              </div>
             </div>
           </div>
           <div class="exp-detail__actions">
@@ -368,6 +375,19 @@ function formatWeight(value) {
 
 function historyIcon(type) {
   return { adoption: 'NHẬN', petid: 'PETID', health: 'KHÁM', vaccine: 'TIÊM', 'adoption-post': 'TIN', transfer: 'CHỦ' }[type] || 'MỚI';
+}
+
+function ownerSummary(pet) {
+  const sharing = PetDemoData.ownership(pet.id);
+  if (!sharing || !sharing.owner) return 'Chưa có chủ sở hữu';
+  const count = sharing.memberCount;
+  return `Chủ sở hữu: ${sharing.owner.name} · ${count ? `${count} người được chia sẻ` : 'Chưa chia sẻ'}`;
+}
+
+function sharingSummary(pet) {
+  const sharing = PetDemoData.ownership(pet.id);
+  if (!sharing.memberCount) return 'Chưa chia sẻ';
+  return `${sharing.memberCount} người có quyền${sharing.invitedCount ? ` · ${sharing.invitedCount} đang chờ` : ''}`;
 }
 
 class PetManagementApp extends HTMLElement {

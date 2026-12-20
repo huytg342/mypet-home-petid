@@ -26,6 +26,7 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-pet-item__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .exp-pet-item__top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .exp-pet-item__meta { display: block; margin-top: 2px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.exp-pet-item__owner { display: block; margin-top: 4px; overflow: hidden; color: var(--green-darker); font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .exp-pet-item__id { display: block; margin-top: 5px; overflow: hidden; color: var(--text-2); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .exp-status { padding: 4px 7px; background: var(--mint); color: var(--green-darker); }
 .exp-status--lost { background: var(--orange-bg); color: var(--orange-text); }
@@ -37,6 +38,10 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-detail__identity p { margin-top: 4px; color: var(--text-2); font-size: 14px; }
 .exp-detail__name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .exp-detail__petid { display: block; max-width: 520px; margin-top: 8px; overflow: hidden; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.exp-detail__access { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
+.exp-ownership-badge, .exp-sharing-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text-2); font-size: 11px; }
+.exp-ownership-badge { border-color: var(--green-line-2); background: var(--mint-soft); color: var(--green-darker); }
+.exp-ownership-badge strong { font-weight: 800; }
 .exp-detail__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .exp-button { min-height: 38px; padding: 0 13px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--navy); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .exp-button:hover { border-color: var(--green-dark); }

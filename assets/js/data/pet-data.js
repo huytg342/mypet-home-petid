@@ -192,6 +192,20 @@ function petToProfile(pet) {
   };
 }
 
+function petOwner(pet) {
+  return pet.contacts.find((contact) => contact.role === 'Chủ nuôi') || pet.contacts[0] || null;
+}
+
+function petSharing(pet) {
+  const members = PetMembers.list(pet).filter((member) => member.role !== 'owner');
+  return {
+    owner: petOwner(pet),
+    memberCount: members.length,
+    invitedCount: members.filter((member) => member.status === 'invited').length,
+    members
+  };
+}
+
 function petHistory(pet) {
   const history = [
     {
@@ -268,6 +282,10 @@ const PetDemoData = (() => {
         pet.status === 'active' && (pet.petId === normalized || pet.microchipNumber === normalized)) || null;
     },
     toProfileList: () => PET_DEMO_DATA.map(petToProfile),
+    ownership: (id) => {
+      const pet = PET_DEMO_DATA.find((item) => item.id === id);
+      return pet ? petSharing(pet) : null;
+    },
     history: (id) => {
       const pet = PET_DEMO_DATA.find((item) => item.id === id);
       return pet ? petHistory(pet) : [];
