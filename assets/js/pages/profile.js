@@ -8,14 +8,7 @@
    ========================================================= */
 
 /* ---------- 1. DỮ LIỆU MẪU ---------- */
-const PETS = [
-  { id: 'milo', name: 'Milo', species: 'Chó', breed: 'Golden Retriever', age: '2 tuổi 3 tháng', weight: '28 kg', code: '[Mã PetID]',
-    bg: '#F4E3C8', hasId: true, cta: 'Đặt lịch khám', ctaHref: 'vet-booking.html?pet=milo' },
-  { id: 'mochi', name: 'Mochi', species: 'Mèo', breed: 'Anh lông ngắn', age: '1 tuổi', weight: '4,2 kg', code: 'Chưa có',
-    bg: '#E6EEF8', hasId: false, cta: 'Đăng ký PetID', ctaHref: 'add-pet.html' },
-  { id: 'bong', name: 'Bông', species: 'Thỏ', breed: 'Hà Lan', age: '8 tháng', weight: '1,6 kg', code: 'Chưa có',
-    bg: '#FBE7E1', hasId: false, cta: 'Đăng ký PetID', ctaHref: 'add-pet.html' }
-];
+const PETS = PetDemoData.toProfileList();
 
 // kind: màu nhãn bên trái · due: mức gấp (màu nhãn hạn)
 // [nền, chữ] – dùng biến màu ở đầu style.css nên chế độ tối tự đổi theo

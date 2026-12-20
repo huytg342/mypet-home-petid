@@ -24,9 +24,18 @@ const LOST_STATUS = {
 };
 
 // Hồ sơ thú cưng của người dùng (để điền sẵn khi báo mất). Bản thật lấy từ tài khoản.
-const MY_PETS = [
-  { id: 'milo', name: 'Milo', info: 'Chó · [Giống] · [Tuổi] · PetID [Mã]', traits: ['Chó', '[Giống]', '[Màu lông]', '[Cân nặng]', 'Đã gắn thẻ PetID'] }
-];
+const MY_PETS = PetDemoData.all().slice(0, 1).map((pet) => ({
+  id: pet.id,
+  name: pet.name,
+  info: `${PET_SPECIES_LABELS[pet.species]} · ${pet.breed} · ${petAgeAt(pet.birthDate)} · PetID ${pet.petId}`,
+  traits: [
+    PET_SPECIES_LABELS[pet.species],
+    pet.breed,
+    pet.coatColor,
+    `${String(pet.weightKg).replace('.', ',')} kg`,
+    'Đã gắn thẻ PetID'
+  ]
+}));
 
 // Các lần có người báo đã thấy bé (trang chi tiết)
 const SIGHTINGS = [
