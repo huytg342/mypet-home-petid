@@ -459,7 +459,7 @@ if ($('[data-vets="booking"]')) {
           <div><dt>Thời gian</dt><dd>${esc(g.time || 'Cơ sở tư vấn')}</dd></div>
           <div><dt>Phát sinh</dt><dd>${esc(g.extras || 'Cơ sở báo trước khi thực hiện.')}</dd></div>
         </dl>
-        <button type="button" class="svc-compare-card__pick" data-compare-pick="${s.id}">Chọn dịch vụ</button>
+        <button type="button" class="svc-compare-card__pick" data-compare-pick="${s.id}" aria-pressed="false">Chọn dịch vụ</button>
       </article>`;
   }).join('');
   $('#vb-services').innerHTML = SVC.map((s) => {
@@ -479,6 +479,7 @@ if ($('[data-vets="booking"]')) {
       </div>
     </div>`;
   }).join('');
+  // Nhập checkbox ẩn giữ tương thích validation/form hiện có; người dùng chọn qua thẻ so sánh.
 
   // Giá 1 dịch vụ ở cơ sở đang chọn → { text: chữ hiện, range: [thấp, cao] hoặc null nếu chưa có số }
   const money = (n) => `${n.toLocaleString('vi-VN')}đ`;   // 150000 → 150.000đ
@@ -526,6 +527,7 @@ if ($('[data-vets="booking"]')) {
       const comparePick = $(`[data-compare-pick="${i.dataset.svc}"]`);
       if (comparePick) {
         comparePick.textContent = i.checked ? 'Đã chọn' : 'Chọn dịch vụ';
+        comparePick.setAttribute('aria-pressed', String(i.checked));
         comparePick.classList.toggle('is-selected', i.checked);
       }
     });

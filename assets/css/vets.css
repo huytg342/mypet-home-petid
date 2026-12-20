@@ -145,6 +145,7 @@ body.no-scroll { overflow: hidden; }
 .vb-clinic__text strong { color: var(--navy); }
 /* Dịch vụ cần khám: danh sách dọc, mỗi dịch vụ 1 dòng. Tích vào → khung chi tiết mở ngay dưới dòng đó */
 .svc-list { display: flex; flex-direction: column; border: 1.5px solid var(--line-2); border-radius: 14px; overflow: hidden; font-weight: 400; }
+#vb-services { display: none; }
 .svc + .svc { border-top: 1px solid var(--line-2); }
 .svc:has(input:checked) { background: var(--mint-soft); }
 .svc__row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; color: var(--navy); font-size: calc(14px * var(--fs)); font-weight: 700; cursor: pointer; }
