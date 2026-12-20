@@ -42,6 +42,7 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-button:hover { border-color: var(--green-dark); }
 .exp-button--primary { border-color: var(--green-dark); background: var(--green-dark); color: white; }
 .exp-button--danger { border-color: #e5a390; background: var(--orange-bg); color: var(--orange-text); }
+.exp-button--link { display: inline-flex; align-items: center; text-decoration: none; }
 .exp-detail__body { display: grid; gap: 16px; padding: 22px 28px 28px; }
 .exp-tabs { display: flex; gap: 22px; padding: 0 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .exp-tab { height: 48px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }

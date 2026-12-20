@@ -230,6 +230,7 @@ class PetDetailPanel {
             <button type="button" class="exp-button" data-action="copy">Sao chép PetID</button>
             <button type="button" class="exp-button exp-button--primary" data-action="edit">Chỉnh sửa nhanh</button>
             <button type="button" class="exp-button ${pet.lost ? '' : 'exp-button--danger'}" data-action="toggle-lost">${pet.lost ? 'Đã tìm thấy' : 'Báo mất'}</button>
+            <a class="exp-button exp-button--link" href="pet-transfer.html?pet=${encodeURIComponent(pet.id)}">Chuyển chủ / tặng</a>
           </div>
         </header>
         <nav class="exp-tabs" role="tablist" aria-label="Nhóm thông tin thú cưng">
