@@ -350,5 +350,68 @@ const PetMembers = (() => {
     save(petId, list(pet).filter((member) => member.id !== memberId || member.role === 'owner'));
   }
 
-  return { list, save, upsert, remove, roles: PET_MEMBER_ROLE_PERMISSIONS };
+  function directory() {
+    const members = new Map();
+    PetDemoData.all().forEach((pet) => {
+      list(pet).forEach((member) => {
+        if (member.role === 'owner' || !member.email) return;
+        const key = member.email.toLocaleLowerCase('vi');
+        if (!members.has(key)) {
+          members.set(key, {
+            id: member.id,
+            email: member.email,
+            name: member.name || member.email.split('@')[0],
+            status: member.status,
+            petIds: []
+          });
+        }
+        members.get(key).petIds.push(pet.id);
+      });
+    });
+    return [...members.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  }
+
+  function permissionsFor(email) {
+    return Object.fromEntries(PetDemoData.all().map((pet) => {
+      const member = list(pet).find((item) => item.email.toLocaleLowerCase('vi') === email.toLocaleLowerCase('vi'));
+      return [pet.id, member ? { assigned: true, role: member.role, status: member.status, permissions: { ...member.permissions } } : {
+        assigned: false,
+        role: 'viewer',
+        status: 'invited',
+        permissions: { ...PET_MEMBER_ROLE_PERMISSIONS.viewer }
+      }];
+    }));
+  }
+
+  function replaceAssignments(email, name, assignments) {
+    PetDemoData.all().forEach((pet) => {
+      const members = list(pet);
+      const index = members.findIndex((item) => item.email.toLocaleLowerCase('vi') === email.toLocaleLowerCase('vi'));
+      const assignment = assignments[pet.id];
+      if (!assignment || !assignment.assigned) {
+        if (index >= 0 && members[index].role !== 'owner') members.splice(index, 1);
+      } else if (index < 0) {
+        members.push({
+          id: `member-${pet.id}-${Date.now().toString(16)}`,
+          email,
+          name,
+          role: assignment.role,
+          status: assignment.status || 'invited',
+          permissions: { ...assignment.permissions }
+        });
+      } else if (members[index].role !== 'owner') {
+        members[index] = { ...members[index], name, role: assignment.role, status: assignment.status || members[index].status, permissions: { ...assignment.permissions } };
+      }
+      save(pet.id, members);
+    });
+  }
+
+  function removeEverywhere(email) {
+    PetDemoData.all().forEach((pet) => {
+      save(pet.id, list(pet).filter((member) =>
+        member.role === 'owner' || member.email.toLocaleLowerCase('vi') !== email.toLocaleLowerCase('vi')));
+    });
+  }
+
+  return { list, save, upsert, remove, directory, permissionsFor, replaceAssignments, removeEverywhere, roles: PET_MEMBER_ROLE_PERMISSIONS };
 })();

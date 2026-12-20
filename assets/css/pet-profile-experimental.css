@@ -121,29 +121,6 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
 .exp-dialog__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .exp-dialog .field input, .exp-dialog .field select { width: 100%; }
 .exp-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
-.exp-member-dialog { width: min(480px, calc(100% - 28px)); }
-.exp-permissions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
-.exp-permissions legend { padding: 0 6px; font-weight: 700; }
-.exp-permissions label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
-.exp-permissions label:has(input:checked) { border-color: var(--green-dark); background: var(--mint-soft); }
-.exp-permissions input { width: 17px; height: 17px; accent-color: var(--green-dark); }
-.exp-permissions input:disabled { opacity: .65; }
-.exp-member-permission-note { color: var(--muted); font-size: 12px; line-height: 1.55; }
-.exp-section--members .exp-section__head > div span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-.exp-member-list { display: grid; }
-.exp-member-card { display: grid; grid-template-columns: 46px minmax(220px, 1fr) minmax(250px, auto) auto; align-items: center; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line-soft); }
-.exp-member-card:last-child { border-bottom: 0; }
-.exp-member-avatar { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--tint); color: var(--navy); font-weight: 800; }
-.exp-member-card__main { min-width: 0; }
-.exp-member-card__main strong, .exp-member-card__main > div > span { display: block; }
-.exp-member-card__main > div > span { margin-top: 2px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; }
-.exp-member-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-.exp-status--active { background: var(--ok-bg); color: var(--ok-darker); }
-.exp-member-perms { display: flex; flex-wrap: wrap; gap: 6px; }
-.exp-member-perms span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 700; }
-.exp-member-perms span.is-on { border-color: var(--green-line-2); background: var(--mint-soft); color: var(--green-darker); }
-.exp-member-actions { display: flex; justify-content: flex-end; gap: 7px; }
-.exp-member-owner { color: var(--muted); font-size: 12px; font-weight: 700; }
 @media (max-width: 1000px) {
   .exp-shell { grid-template-columns: 300px minmax(0, 1fr); }
   .exp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -152,8 +129,6 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
   .exp-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exp-metric--wide { grid-column: 1 / -1; }
   .exp-main-grid { grid-template-columns: 1fr; }
-  .exp-member-card { grid-template-columns: 46px minmax(0, 1fr); }
-  .exp-member-perms, .exp-member-actions, .exp-member-owner { grid-column: 2; justify-content: flex-start; }
 }
 @media (max-width: 720px) {
   .exp-pet-heading { display: block; }
@@ -170,8 +145,6 @@ pet-management-app { display: block; padding: 0 var(--gutter); }
   .exp-edit-grid .field:last-child { grid-column: auto; }
   .exp-table { min-width: 620px; }
   .exp-section { overflow-x: auto; }
-  .exp-member-card { padding: 16px; }
-  .exp-section--members .exp-section__head { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 420px) {
   .exp-facts { grid-template-columns: 1fr; }

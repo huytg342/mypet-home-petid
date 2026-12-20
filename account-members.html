@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thành viên & quyền – MyPet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="assets/js/core/prefs.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <link rel="stylesheet" href="assets/css/account-members.css">
+</head>
+<body data-page="account">
+  <div id="site-header"></div>
+  <main id="main" class="container page-main">
+    <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> › <a href="account.html">Tài khoản</a> › <span aria-current="page">Thành viên & quyền</span></nav>
+    <section class="members-page">
+      <aside class="panel members-master" aria-label="Thành viên đã mời">
+        <div class="members-master__head">
+          <div><span class="eyebrow">CHIA SẺ HỒ SƠ</span><h1>Thành viên</h1></div>
+          <button type="button" class="btn btn--primary btn--sm" id="member-add">+ Thêm</button>
+        </div>
+        <label class="members-search"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="member-search" placeholder="Tìm email, tên" aria-label="Tìm thành viên"></label>
+        <div class="members-list" id="members-list"></div>
+      </aside>
+
+      <section class="panel members-detail" id="members-detail" aria-live="polite"></section>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <dialog class="member-dialog" id="member-dialog">
+    <form method="dialog" id="member-form" novalidate>
+      <div class="member-dialog__head"><h2>Thêm thành viên</h2><button type="button" class="member-dialog__close" id="member-dialog-close" aria-label="Đóng">×</button></div>
+      <div class="member-dialog__body">
+        <label class="field">Họ và tên<input name="name" required autocomplete="name" maxlength="80" placeholder="VD: Nguyễn Minh Châu"></label>
+        <label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="ten@example.com"></label>
+        <p class="muted">Lời mời ban đầu chỉ có quyền xem. Sau khi thêm, hãy cấu hình quyền trên từng thú cưng.</p>
+        <p class="f-err" id="member-form-error" role="alert"></p>
+      </div>
+      <div class="member-dialog__actions"><button type="button" class="btn btn--outline" id="member-dialog-cancel">Hủy</button><button type="submit" class="btn btn--primary">Thêm thành viên</button></div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/data/data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/data/pet-data.js"></script>
+  <script src="assets/js/pages/account-members.js"></script>
+</body>
+</html>
